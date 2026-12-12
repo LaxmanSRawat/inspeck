@@ -3,7 +3,7 @@ import { cached, cacheGet } from "@/lib/cache";
 import { buildingScore, checkClaims } from "@/lib/claims";
 import { floorCounts, getBuilding } from "@/lib/opendata/building";
 import { geocode, reverse } from "@/lib/opendata/geo";
-import { getListing, NEIGHBORHOODS, searchArea, type SearchListing } from "@/lib/streeteasy";
+import { getListing, NEIGHBORHOODS, searchStreetEasy, type SearchListing } from "@/lib/streeteasy";
 
 const boroughFor = (zip: string | null) =>
   !zip ? "New York" : /^112/.test(zip) ? "Brooklyn" : /^11[0-6]/.test(zip) ? "Queens" : /^104/.test(zip) ? "Bronx" : /^103/.test(zip) ? "Staten Island" : "Manhattan";
@@ -65,7 +65,7 @@ export async function scoredArea(slug: string): Promise<{ area: (typeof NEIGHBOR
   const area = NEIGHBORHOODS[slug];
   if (!area) throw new Error("Unknown neighborhood");
   return cached("areas", slug, 12 * 3600_000, async () => {
-    const listings = await searchArea(slug);
+    const listings = await searchStreetEasy(slug);
     const scored = await pool(listings, 4, async (l0) => {
       let l = l0;
       try {

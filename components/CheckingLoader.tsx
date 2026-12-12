@@ -7,7 +7,7 @@ import { AppHeader } from "@/components/AppHeader";
 const WINDOWS = [58, 98, 138, 178, 218, 258];
 
 /** S2b: "checking the record" loader. Steps tick by on a timer; the page swaps in when data is ready. */
-export function CheckingLoader({ title, kicker, lines }: { title: string; kicker?: string; lines: string[] }) {
+export function CheckingLoader({ title, kicker, lines, bare = false }: { title: string; kicker?: string; lines: string[]; bare?: boolean }) {
   const [step, setStep] = useState(0);
   useEffect(() => {
     const t = setInterval(() => setStep((s) => Math.min(s + 1, lines.length - 1)), 1400);
@@ -15,10 +15,10 @@ export function CheckingLoader({ title, kicker, lines }: { title: string; kicker
   }, [lines.length]);
 
   return (
-    <div className="flex min-h-dvh flex-col">
-      <AppHeader />
-      <main className="grid flex-1 grid-cols-1 items-center gap-12 px-6 py-10 md:grid-cols-2 md:px-16" aria-busy="true" aria-live="polite">
-        <div className="relative mx-auto flex size-[360px] items-center justify-center">
+    <div className={bare ? "flex flex-col" : "flex min-h-dvh flex-col"}>
+      {!bare && <AppHeader />}
+      <main className={bare ? "flex flex-col items-center gap-10 px-6 py-10" : "grid flex-1 grid-cols-1 items-center gap-12 px-6 py-10 md:grid-cols-2 md:px-16"} aria-busy="true" aria-live="polite">
+        <div className={bare ? "relative mx-auto flex size-[280px] items-center justify-center" : "relative mx-auto flex size-[360px] items-center justify-center"}>
           {[0, 1, 2].map((i) => (
             <span key={i} aria-hidden className="loader-ring absolute inset-0 rounded-full border-[1.5px] border-mint" style={{ animationDelay: `${i}s` }} />
           ))}

@@ -15,7 +15,12 @@ export type SearchListing = {
   baths: number | null;
   price: number | null;
   images: string[];
+  sources: Source[];
+  /** "unit" for a specific apartment, "building" for a building-level result ("from $X") */
+  kind: "unit" | "building";
 };
+
+export type Source = { name: "StreetEasy" | "Zillow" | "Craigslist"; url: string };
 
 export type Listing = {
   url: string;
@@ -94,6 +99,8 @@ export function parseSearch(html: string): SearchListing[] {
         baths: o.numberOfBathroomsTotal != null ? Number(o.numberOfBathroomsTotal) : null,
         price: null,
         images: imgs(o.image),
+        sources: [{ name: "StreetEasy", url }],
+        kind: "unit",
       });
     });
   // price: first "$x,xxx" after each card's link
@@ -147,6 +154,17 @@ export const NEIGHBORHOODS: Record<string, { label: string; slug: string; center
   "williamsburg": { label: "Williamsburg", slug: "williamsburg", center: [-73.9571, 40.7144] },
   "astoria": { label: "Astoria", slug: "astoria", center: [-73.9235, 40.7644] },
 };
+
+/** StreetEasy pages 1..pages for a neighborhood, merged. */
+export async function searchStreetEasy(slug: string, pages = 3) {
+  const all: SearchListing[] = [];
+  for (let p = 1; p <= pages; p++) {
+    const got = await searchArea(slug, p).catch(() => [] as SearchListing[]);
+    for (const l of got) if (!all.some((x) => x.url === l.url)) all.push(l);
+    if (got.length < 5) break;
+  }
+  return all;
+}
 
 export function searchArea(slug: string, page = 1) {
   return cached("search", `${slug}-p${page}`, 12 * 3600_000, async () => {
