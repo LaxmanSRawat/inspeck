@@ -33,7 +33,7 @@ export default async function BlockPage({ searchParams }: PageProps<"/block">) {
 
   return (
     <div className="flex h-dvh flex-col">
-      <Header step="block" hrefs={{ search: "/search", report: `/report${q}`, building: `/building${q}`, sign: `/before-sign${q}`, movein: `/move-in${q}` }} />
+      <Header step="block" hrefs={{ search: `/search${q}`, report: `/report${q}`, building: `/building${q}`, sign: `/before-sign${q}`, movein: `/move-in${q}` }} />
       <main className="flex min-h-0 flex-1 flex-col gap-5 px-6 py-6 md:px-10">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div className="flex flex-col gap-1">

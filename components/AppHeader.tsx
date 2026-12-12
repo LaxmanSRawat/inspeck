@@ -6,10 +6,7 @@ import { cn } from "@/lib/utils";
 export type Step = "search" | "report" | "building" | "sign" | "movein" | "block" | "none";
 
 const STEPS: { key: Step; label: string }[] = [
-  { key: "search", label: "Search" },
-  { key: "report", label: "Report" },
-  { key: "building", label: "Building" },
-  { key: "sign", label: "Before you sign" },
+  { key: "search", label: "Find and check" },
   { key: "movein", label: "Move in" },
   { key: "block", label: "The block" },
 ];

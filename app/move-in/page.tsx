@@ -12,7 +12,7 @@ export default async function MoveInPage({ searchParams }: PageProps<"/move-in">
   const q = `?url=${encodeURIComponent(url)}`;
   return (
     <div className="flex min-h-dvh flex-col">
-      <Header step="movein" hrefs={{ search: "/search", report: `/report${q}`, building: `/building${q}`, sign: `/before-sign${q}` }} />
+      <Header step="movein" hrefs={{ search: `/search${q}`, report: `/report${q}`, building: `/building${q}`, sign: `/before-sign${q}` }} />
       <main className="flex flex-1 flex-col gap-8 px-6 py-8 md:px-10">
         <div className="flex items-end justify-between gap-6">
           <div className="flex flex-col gap-2">

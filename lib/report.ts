@@ -3,7 +3,43 @@ import { cached, cacheGet } from "@/lib/cache";
 import { buildingScore, checkClaims } from "@/lib/claims";
 import { floorCounts, getBuilding } from "@/lib/opendata/building";
 import { geocode, reverse } from "@/lib/opendata/geo";
-import { getListing, NEIGHBORHOODS, searchStreetEasy, type SearchListing } from "@/lib/streeteasy";
+import { getListing, NEIGHBORHOODS, searchStreetEasy, type Listing, type SearchListing } from "@/lib/streeteasy";
+import { getZillowListing, searchZillow } from "@/lib/zillow";
+
+export const isZillow = (url: string) => /^https:\/\/www\.zillow\.com\//.test(url);
+export const isSupportedUrl = (url: string) => /^https:\/\/streeteasy\.com\/(building|rental)\//.test(url) || isZillow(url);
+
+/** Listing page for any supported source. */
+export function listingFor(url: string, hint?: Partial<SearchListing>): Promise<Listing> {
+  return isZillow(url) ? getZillowListing(url, hint) : getListing(url);
+}
+
+// "96 E 7th St" and "96 East 7th Street" -> "96 east 7 street"
+const normStreet = (s: string) =>
+  s
+    .toLowerCase()
+    .replace(/\b(\d+)(st|nd|rd|th)\b/g, "$1")
+    .replace(/\be\b\.?/g, "east")
+    .replace(/\bw\b\.?/g, "west")
+    .replace(/\bst\b\.?/g, "street")
+    .replace(/\bave?\b\.?/g, "avenue")
+    .replace(/[^a-z0-9 ]/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+const keyOf = (l: SearchListing) => `${normStreet(l.street)}#${(l.unit ?? "").toLowerCase().replace(/^apt/, "")}`;
+
+/** StreetEasy + Zillow, merged: a listing on both sites keeps every source tag. */
+async function areaListings(slug: string) {
+  const [se, z] = await Promise.all([searchStreetEasy(slug), searchZillow(slug).catch(() => [] as SearchListing[])]);
+  const byKey = new Map<string, SearchListing>();
+  for (const l of [...se, ...z]) {
+    const k = keyOf(l);
+    const hit = byKey.get(k);
+    if (hit && l.kind === "unit") hit.sources = [...hit.sources, ...l.sources.filter((s) => !hit.sources.some((x) => x.name === s.name))];
+    else if (!hit) byKey.set(k, { ...l, sources: [...l.sources] });
+  }
+  return [...byKey.values()];
+}
 
 const boroughFor = (zip: string | null) =>
   !zip ? "New York" : /^112/.test(zip) ? "Brooklyn" : /^11[0-6]/.test(zip) ? "Queens" : /^104/.test(zip) ? "Bronx" : /^103/.test(zip) ? "Staten Island" : "Manhattan";
@@ -24,9 +60,10 @@ export async function placeFor(street: string, zip: string | null, near?: { lat:
   });
 }
 
-export async function buildReport(url: string) {
-  const listing = await getListing(url);
-  const place = await placeFor(listing.street, listing.zip);
+export async function buildReport(url: string, hint?: Partial<SearchListing>) {
+  const listing = await listingFor(url, hint ?? (await hintFor(url)) ?? undefined);
+  const h = hint ?? (await hintFor(url));
+  const place = await placeFor(listing.street, listing.zip, h?.lat != null && h?.lng != null ? { lat: h.lat, lng: h.lng } : undefined);
   const building = await getBuilding(place.bbl, place.bin);
   return {
     listing,
@@ -65,12 +102,12 @@ export async function scoredArea(slug: string): Promise<{ area: (typeof NEIGHBOR
   const area = NEIGHBORHOODS[slug];
   if (!area) throw new Error("Unknown neighborhood");
   return cached("areas", slug, 12 * 3600_000, async () => {
-    const listings = await searchStreetEasy(slug);
+    const listings = await areaListings(slug);
     const scored = await pool(listings, 4, async (l0) => {
       let l = l0;
       try {
         // the listing page has the price and description; fetching it here also warms the report
-        const full = await getListing(l.url.split("?")[0]).catch(() => null);
+        const full = await listingFor(l.url.split("?")[0], l).catch(() => null);
         if (full?.price) l = { ...l, price: full.price };
         const p = await placeFor(l.street, l.zip, { lat: l.lat, lng: l.lng });
         const b = await getBuilding(p.bbl, p.bin);
@@ -109,6 +146,25 @@ export async function comparables(url: string, price: number | null) {
     peers.sort((a, b) => a - b);
     const median = peers[Math.floor(peers.length / 2)];
     return { area: area.area.label, beds: me.beds, near: !!near, count: peers.length, min: peers[0], max: peers[peers.length - 1], median, diff: (price - median) / median };
+  }
+  return null;
+}
+
+/** Which cached neighborhood a listing URL came from, if any. */
+export async function areaFor(url: string): Promise<string | null> {
+  for (const slug of Object.keys(NEIGHBORHOODS)) {
+    const a = await cacheGet<{ listings: ScoredListing[] }>("areas", slug);
+    if (a?.listings.some((l) => l.url.split("?")[0] === url)) return slug;
+  }
+  return null;
+}
+
+/** The search-result entry for a listing URL from any cached neighborhood (coordinates, source, kind). */
+export async function hintFor(url: string): Promise<ScoredListing | null> {
+  for (const slug of Object.keys(NEIGHBORHOODS)) {
+    const a = await cacheGet<{ listings: ScoredListing[] }>("areas", slug);
+    const l = a?.listings.find((x) => x.url.split("?")[0] === url);
+    if (l) return l;
   }
   return null;
 }
