@@ -2,6 +2,7 @@
 
 import { useCallback, useState } from "react";
 import { BlockMap, type BlockPin } from "@/components/BlockMap";
+import { Quests } from "@/components/Quests";
 import type { DiningSpot } from "@/lib/bilt/member";
 import { cn } from "@/lib/utils";
 
@@ -20,7 +21,8 @@ export function BlockView({ home, homeLabel, spots }: { home: [number, number]; 
         </div>
       </div>
       <aside className="flex min-h-0 flex-col gap-3 overflow-y-auto pr-1">
-        <h2 className="text-[13px] tracking-wide text-muted-foreground uppercase">Bilt Dining near you</h2>
+        <Quests />
+        <h2 className="pt-2 text-[13px] tracking-wide text-muted-foreground uppercase">Bilt Dining near you</h2>
         {spots.length === 0 && <p className="text-sm text-muted-foreground">Sign in with Bilt to see Bilt Dining spots on your block.</p>}
         {spots.map((s) => (
           <button
