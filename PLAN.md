@@ -6,16 +6,19 @@ Deadline: **Sunday 2026-12-13, 8:00 AM ET** (Devpost + 3-minute video). All time
 
 One unbroken path, recorded on Dev's journey (relocating professional, already a Bilt member):
 
-S1 sign in with Bilt → S2 paste a Craigslist link → S2b "checking the record" loader → S3 claims light up green/red → S4 3D building with complaints by floor → S5 before you sign (if built) → S6 move-in bundle via Bilt Checkout → S7 camera pulls back to the block (Block Passport) → S8 first quest → S9 unlock Block Pass with Whop, premium opens when the webhook lands.
+S1 sign in with Bilt → S2c search a neighborhood (map with price pins + listing cards, each with a building score badge) → tap a listing → S2b "checking the record" loader → S3 claims light up green/red → S4 3D building with complaints by floor → S5 before you sign (if built) → S6 move-in bundle via Bilt Checkout → S7 camera pulls back to the block (Block Passport) → S8 first quest → S9 unlock Block Pass with Whop, premium opens when the webhook lands.
 
 Every step must work live on the deployed Netlify site, except where noted under Risks.
+
+**Decision 2026-12-12 (Laxman): area search is the primary path; pasting a link (S2) is secondary, for users who already have a listing.** StreetEasy is the source for both, because its pages carry the exact address and unit (see docs/PROBES.md). Craigslist becomes a Could.
 
 ## 2. Architecture
 
 ```
 Browser (Next.js 16 App Router, Tailwind, shadcn/ui, Mapbox GL JS)
    │
-   ├── /api/listing      → String POST https://request.usestring.ai/v1/fetch  → parse listing (price, address, unit, floor, text, photos)
+   ├── /api/search       → String fetch of a StreetEasy area search → JSON-LD listings (address, unit, lat/lng, beds, price) → cached per neighborhood + filters in Blobs
+   ├── /api/listing      → String fetch of one StreetEasy listing → parse (price, address, unit, floor, description, photos)
    ├── /api/building     → NYC GeoSearch (address → BBL, BIN, lat/lng)
    │                        → Socrata: HPD violations + complaints, 311, DOB permits + complaints, PLUTO (floors, year built)
    │                        → cached per BBL in Netlify Blobs
@@ -28,7 +31,9 @@ Browser (Next.js 16 App Router, Tailwind, shadcn/ui, Mapbox GL JS)
    └── netlify/functions/alerts (Scheduled Function, Could) → re-check saved buildings nightly
 ```
 
-Route handlers run as Netlify Functions in production. Blobs stores three things: building records by BBL, area search results by neighborhood, and member state (premium flag, saved buildings).
+Route handlers run as Netlify Functions in production. Blobs stores four things: area search results by neighborhood, parsed listings by URL, building records by BBL, and member state (premium flag, saved buildings).
+
+Area search budget: a StreetEasy search page took about 20 s through String in the probe, so searches are never live on page load. Demo neighborhoods (East Village first, then 2 or 3 more) are pre-scraped into Blobs and refreshed by a Scheduled Function; an uncached neighborhood shows the loader while the scrape runs once. Building score badges come from a light query (open HPD violations + 311 heat/noise counts per BBL), computed when the search is cached, not per card view.
 
 ### Data sources (NYC Open Data, free, no key needed; an app token raises rate limits)
 
@@ -102,7 +107,9 @@ data/fixtures/       cached demo listing + building JSON (offline fallback)
 - F5. Probe Bilt Checkout staging: create one session from the CLI.
 
 ### Saturday until 6 PM: Must tier
-- S2 paste → `/api/listing` → S2b loader → S3 report with claims and score.
+- S2c area search: `/api/search` + Blobs cache, East Village pre-scraped, Mapbox map with price pins next to listing cards, score badge per card, filters for price and beds. Tapping a card opens S3.
+- S2 paste a StreetEasy link: same parser and report as a tapped card, so it adds about an hour, not a separate pipeline.
+- `/api/listing` → S2b loader → S3 report with claims and score.
 - Open Data adapters + Blobs cache + claim checker.
 - S4 3D building (or 2D fallback by 3 PM if 3D is not converging).
 - S1 Bilt sign-in + context bar; S6 Bilt Checkout bundle.
@@ -112,7 +119,7 @@ data/fixtures/       cached demo listing + building JSON (offline fallback)
 - Whop Block Pass + webhook first (Whop has nothing in Must).
 - S7 Block Passport: building-to-block camera move, Bilt Dining partners pinned, String menus.
 - S8 three quests with self check-in.
-- S2c area search for East Village from the Blobs cache.
+- Two or three more cached neighborhoods, move-in date filter.
 - "What this means" notes on red claims.
 
 ### Sunday midnight to 4 AM: Could tier and polish
@@ -123,12 +130,20 @@ data/fixtures/       cached demo listing + building JSON (offline fallback)
 ### Sunday 4 AM to 8 AM: ship
 - Freeze features. Record the 3-minute video (script in the combined plan doc). Write the Devpost page, list the gaps, submit by 7:30 AM with buffer.
 
+### Scope change from making area search primary
+
+Area search moves from Should to Must, which adds about 3 to 4 hours on Saturday (map with pins and cards, search parsing, badge scoring, caching). To keep the 6 PM cut line, these move down:
+- S8 quests: from three to one quest with self check-in (Should).
+- S5 broker questions and rent comparables stay Could; comparables now come free from the cached area search.
+- Craigslist as a second site drops to Could (it was a Should source for search).
+If Saturday runs late, the order of cuts is: extra neighborhoods, then the building-to-block camera move (replace with a plain map transition), then S8.
+
 ## 5. Risks and fallbacks
 
 | Risk | Fallback |
 |---|---|
-| String blocked on StreetEasy/Zillow | Craigslist only (already the plan); say so in Devpost |
-| Live scrape slow or failing during demo | cached listing in Blobs + `data/fixtures` |
+| String blocked on StreetEasy later | cached East Village search + listings in Blobs and `data/fixtures`; Craigslist as backup source |
+| Live scrape slow or failing during demo (search took ~20 s) | demo only uses pre-cached neighborhoods and listings |
 | Listing has no floor | ask the user to pick the floor on S4 |
 | Bilt redirect is localhost-only | record the demo on localhost:45454; guest mode on Netlify; name it as a gap |
 | Member MCP lacks rent or dining data | show what exists, label the rest as "not exposed by MCP", add to gaps |
