@@ -147,7 +147,8 @@ export function ExploreMap({
       return;
     }
     const c = focus.footprint ? centroid(focus.footprint) : ([focus.lng, focus.lat] as [number, number]);
-    m.flyTo({ center: c, zoom: 18.4, pitch: 60, bearing: -20, duration: 2200, essential: true, padding: { top: 40, bottom: 40, left: 0, right: 0 } });
+    const tall = focus.floors.length > 9 ? 0.9 : focus.floors.length > 6 ? 0.4 : 0;
+    m.flyTo({ center: c, zoom: 18.4 - tall, pitch: 60, bearing: -20, duration: 2200, essential: true, padding: { top: 40, bottom: 40, left: 0, right: 0 } });
     if (!focus.footprint) return;
     m.setConfigProperty("basemap", "show3dObjects", false);
     const bands = bandsOf(focus.floors);

@@ -18,6 +18,8 @@ export function listingFor(url: string, hint?: Partial<SearchListing>): Promise<
 const normStreet = (s: string) =>
   s
     .toLowerCase()
+    .replace(/\b(first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth)\b/g, (w) => String(["first", "second", "third", "fourth", "fifth", "sixth", "seventh", "eighth", "ninth", "tenth"].indexOf(w) + 1))
+    .replace(/\bsaint\b/g, "st")
     .replace(/\b(\d+)(st|nd|rd|th)\b/g, "$1")
     .replace(/\be\b\.?/g, "east")
     .replace(/\bw\b\.?/g, "west")
