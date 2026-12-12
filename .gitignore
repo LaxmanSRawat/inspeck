@@ -9,3 +9,11 @@ out/
 secrets/
 .DS_Store
 *.log
+/coverage
+/build
+*.pem
+*.tsbuildinfo
+next-env.d.ts
+.vercel
+npm-debug.log*
+data/fixtures/*.raw.json

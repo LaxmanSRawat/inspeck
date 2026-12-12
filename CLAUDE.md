@@ -48,3 +48,5 @@ All keys live in `.env.local` (git-ignored). `.env.example` lists the names. Nev
 ## Compute
 
 No GPU needed for this project.
+
+@AGENTS.md
