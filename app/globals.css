@@ -166,3 +166,8 @@
 .block-pin-home { width: 18px; height: 18px; background: var(--brand-mint); box-shadow: 0 0 0 6px rgb(79 224 182 / 0.25); animation: pulse-ring 2s infinite; }
 .area-pin[data-dim="true"] { opacity: 0.35; }
 .area-pin[data-hidden="true"] { display: none; }
+
+/* Pidge breathes slowly (ASSETS.md implementation notes) */
+@keyframes pidge-breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.02); } }
+.pidge { animation: pidge-breathe 3s ease-in-out infinite; transform-origin: 50% 100%; }
+@media (prefers-reduced-motion: reduce) { .pidge { animation: none; } }

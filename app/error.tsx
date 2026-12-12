@@ -33,7 +33,7 @@ export default function Error({ error, reset }: { error: Error; reset: () => voi
 
   return (
     <main className="flex min-h-dvh flex-col items-center justify-center gap-4 px-6 text-center">
-      <Pidge pose="look" size={120} />
+      <Pidge pose="confused" size={120} />
       <h1 className="font-heading text-4xl">{auto ? "One sec, retrying…" : "The city records are being slow."}</h1>
       <p className="flex items-center gap-2 text-muted-foreground">
         {auto ? <span className="pulse-dot size-2 rounded-full bg-mint" /> : null}

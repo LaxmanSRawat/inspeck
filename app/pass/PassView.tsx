@@ -76,7 +76,7 @@ export function PassView({ initial, welcome }: { initial: Pass; welcome: boolean
         </div>
         {saved.length === 0 ? (
           <div className="flex items-center gap-4 rounded-3xl border border-dashed border-line p-8 text-muted-foreground">
-            <Pidge pose="rest" size={64} />
+            <Pidge pose="sleep" size={64} />
             <p>
               Nothing saved yet. Open a <Link href="/search" className="text-mint hover:underline">listing report</Link> and tap &ldquo;Save building&rdquo;.
             </p>
