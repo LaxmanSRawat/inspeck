@@ -173,3 +173,23 @@ Live at https://eeg-rental-finder.netlify.app.
 | S9 Block Pass via Whop (live $4.99 plan, signed webhook) | done; needs one real end-to-end purchase |
 
 Left: app name, final font/background and mascot art, nightly alert Scheduled Function (Could), demo recording and Devpost page.
+
+## 8. Phase 2 plan (requested by Laxman, Saturday about 2:30 AM ET)
+
+**Data**
+1. StreetEasy: scrape pages 1 to 3 per neighborhood (about 40 listings each, up from 14).
+2. Zillow: its search page carries structured results (address, zip, coordinates, price, beds, photos), checked through String. Many results are whole buildings with a "from $X" price and no unit.
+3. Craigslist: has coordinates but no street address, so its building match would be approximate.
+4. A source tag on every pin, card and report ("StreetEasy", "Zillow", "Craigslist"); duplicates merged by address and unit, showing every source.
+
+**Search and report redesign (one page)**
+1. Themed dropdowns, replacing the native macOS select.
+2. Full-screen map, no listing images on the left. Price pins sit on their buildings; clicking a pin opens a small building card; "View report" on the card starts the transition.
+3. Transition: the map flies to the building and switches to the 3D floor view, shrinks to the left half, and the report slides in on the right. The checking loader plays inside that right panel only.
+4. 3D panel: the listing's floor border blinks; hovering a floor shows that floor's issues in a card.
+5. Report panel, top to bottom: photo carousel; address and rent with a bookmark icon; an info icon on the rent that shows the comparison with nearby listings on hover; a color-coded score with good and bad tags; a condensed table of claims and records; an "Ask the broker" button with Pidge pointing at it (Pidge says "all good" or "not much on record" when there's nothing to flag).
+6. Report, Building and Before-you-sign merge into this one view; Move in and The block stay as their own steps.
+
+**Order and time** (estimates): data sources and tags 2 h → themed controls and full map with pin cards 1.5 h → split view, transition and in-panel loader 2 h → 3D hover cards and blinking floor 1 h → condensed report panel 2 h → deploy and test 0.5 h. About 9 hours, done by early Saturday afternoon, before the 6 PM cut line.
+
+**Risks:** Zillow and Craigslist give building-level or approximate locations, which weakens the floor highlight; the map-to-3D transition is the trickiest piece (fallback: a fade between the two map views).
