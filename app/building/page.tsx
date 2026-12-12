@@ -31,7 +31,7 @@ export default async function BuildingPage({ searchParams }: PageProps<"/buildin
 
   return (
     <div className="flex h-dvh flex-col">
-      <Header step="building" hrefs={{ search: "/search", report: `/report${q}`, movein: `/move-in${q}` }} />
+      <Header step="building" hrefs={{ search: "/search", report: `/report${q}`, sign: `/before-sign${q}`, movein: `/move-in${q}` }} />
       <main className="flex min-h-0 flex-1 flex-col gap-5 px-6 py-6 md:px-10">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
@@ -44,8 +44,8 @@ export default async function BuildingPage({ searchParams }: PageProps<"/buildin
             <Link href={`/report${q}`} className="rounded-full border border-input px-5 py-2.5 text-sm hover:border-foreground">
               Back to the report
             </Link>
-            <Link href={`/move-in${q}`} className="rounded-full bg-mint px-5 py-2.5 text-sm font-semibold text-background hover:brightness-110">
-              I want this one
+            <Link href={`/before-sign${q}`} className="rounded-full bg-mint px-5 py-2.5 text-sm font-semibold text-background hover:brightness-110">
+              Before you sign
             </Link>
           </div>
         </div>

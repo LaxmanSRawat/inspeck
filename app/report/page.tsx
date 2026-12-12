@@ -33,7 +33,7 @@ export default async function ReportPage({ searchParams }: PageProps<"/report">)
 
   return (
     <div className="flex min-h-dvh flex-col">
-      <Header step="report" hrefs={{ search: "/search", building: `/building${q}`, movein: `/move-in${q}` }} />
+      <Header step="report" hrefs={{ search: "/search", building: `/building${q}`, sign: `/before-sign${q}`, movein: `/move-in${q}` }} />
       <main className="grid flex-1 grid-cols-1 gap-10 px-6 py-8 md:px-10 lg:grid-cols-[440px_minmax(0,1fr)]">
         <aside className="flex flex-col gap-5">
           <div className="relative aspect-[4/3] overflow-hidden rounded-3xl border border-line bg-card">
@@ -91,8 +91,8 @@ export default async function ReportPage({ searchParams }: PageProps<"/report">)
                 <path d="M3 8 H13 M9 4 L13 8 L9 12" />
               </svg>
             </Link>
-            <Link href={`/move-in${q}`} className="rounded-full border border-input px-6 py-3.5 hover:border-foreground">
-              I want this one
+            <Link href={`/before-sign${q}`} className="rounded-full border border-input px-6 py-3.5 hover:border-foreground">
+              Before you sign
             </Link>
             <SaveButton item={{ url, name: l.name, score: score.score, records: b.records.length }} />
           </div>

@@ -1,5 +1,5 @@
 import "server-only";
-import { cached } from "@/lib/cache";
+import { cached, cacheGet } from "@/lib/cache";
 import { buildingScore, checkClaims } from "@/lib/claims";
 import { floorCounts, getBuilding } from "@/lib/opendata/building";
 import { geocode, reverse } from "@/lib/opendata/geo";
@@ -90,4 +90,25 @@ export async function scoredArea(slug: string): Promise<{ area: (typeof NEIGHBOR
     });
     return { area, listings: scored };
   });
+}
+
+/** Rent vs. same-size listings from the cached area search the listing appears in. */
+export async function comparables(url: string, price: number | null) {
+  if (!price) return null;
+  for (const slug of Object.keys(NEIGHBORHOODS)) {
+    const area = await cacheGet<{ area: { label: string }; listings: ScoredListing[] }>("areas", slug);
+    const me = area?.listings.find((l) => l.url.split("?")[0] === url);
+    if (!area || !me) continue;
+    let near = 0;
+    let peers = area.listings.filter((l) => l.price && l.beds === me.beds && l.url !== me.url).map((l) => l.price!);
+    if (peers.length < 3) {
+      near = 1;
+      peers = area.listings.filter((l) => l.price && l.beds != null && me.beds != null && Math.abs(l.beds - me.beds) <= 1 && l.url !== me.url).map((l) => l.price!);
+    }
+    if (peers.length < 2) return null;
+    peers.sort((a, b) => a - b);
+    const median = peers[Math.floor(peers.length / 2)];
+    return { area: area.area.label, beds: me.beds, near: !!near, count: peers.length, min: peers[0], max: peers[peers.length - 1], median, diff: (price - median) / median };
+  }
+  return null;
 }

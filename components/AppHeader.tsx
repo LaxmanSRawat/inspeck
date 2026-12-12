@@ -3,12 +3,13 @@ import type { ReactNode } from "react";
 import { APP_NAME, Logo } from "@/components/brand/Logo";
 import { cn } from "@/lib/utils";
 
-export type Step = "search" | "report" | "building" | "movein" | "block" | "none";
+export type Step = "search" | "report" | "building" | "sign" | "movein" | "block" | "none";
 
 const STEPS: { key: Step; label: string }[] = [
   { key: "search", label: "Search" },
   { key: "report", label: "Report" },
   { key: "building", label: "Building" },
+  { key: "sign", label: "Before you sign" },
   { key: "movein", label: "Move in" },
   { key: "block", label: "The block" },
 ];
@@ -28,7 +29,7 @@ export function AppHeader({ step = "none", hrefs = {}, right }: { step?: Step; h
         <Logo />
         <span className="font-semibold">{APP_NAME}</span>
       </Link>
-      <nav aria-label="Your move" className="hidden items-center gap-1 text-sm md:flex">
+      <nav aria-label="Your move" className="hidden items-center gap-1 text-sm whitespace-nowrap lg:flex">
         {STEPS.map((s) => {
           const href = hrefs[s.key];
           const cls = cn(
