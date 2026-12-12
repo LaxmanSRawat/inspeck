@@ -1,4 +1,5 @@
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { APP_NAME, Logo } from "@/components/brand/Logo";
 import { cn } from "@/lib/utils";
 
@@ -12,7 +13,15 @@ const STEPS: { key: Step; label: string }[] = [
   { key: "block", label: "The block" },
 ];
 
-export function AppHeader({ step = "none", hrefs = {}, member }: { step?: Step; hrefs?: Partial<Record<Step, string>>; member?: { initial: string; label: string } | null }) {
+export function SignInLink() {
+  return (
+    <a href="/api/bilt/login" className="rounded-full border border-line px-3.5 py-1.5 text-[13px] text-muted-foreground hover:text-foreground">
+      Sign in with Bilt
+    </a>
+  );
+}
+
+export function AppHeader({ step = "none", hrefs = {}, right }: { step?: Step; hrefs?: Partial<Record<Step, string>>; right?: ReactNode }) {
   return (
     <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-line bg-background/85 px-6 backdrop-blur md:px-10">
       <Link href="/" className="flex w-56 items-center gap-2.5 text-foreground">
@@ -37,18 +46,7 @@ export function AppHeader({ step = "none", hrefs = {}, member }: { step?: Step; 
           );
         })}
       </nav>
-      <div className="flex w-56 justify-end">
-        {member ? (
-          <span className="flex items-center gap-2 rounded-full border border-line py-1.5 pr-3 pl-1.5 text-[13px] text-muted-foreground">
-            <span className="flex size-6 items-center justify-center rounded-full bg-violet text-xs font-semibold text-background">{member.initial}</span>
-            {member.label}
-          </span>
-        ) : (
-          <Link href="/" className="rounded-full border border-line px-3.5 py-1.5 text-[13px] text-muted-foreground hover:text-foreground">
-            Sign in with Bilt
-          </Link>
-        )}
-      </div>
+      <div className="flex w-56 justify-end">{right ?? <SignInLink />}</div>
     </header>
   );
 }

@@ -159,3 +159,8 @@
 
 @keyframes ring-draw { from { stroke-dashoffset: var(--ring-from); } }
 .score-ring { animation: ring-draw 1.4s ease-out both; }
+
+/* S7 block pins */
+.block-pin { width: 14px; height: 14px; border-radius: 999px; background: var(--brand-violet); border: 2px solid var(--brand-paper); cursor: pointer; box-shadow: 0 0 0 4px rgb(139 123 255 / 0.25); transition: transform .15s; }
+.block-pin[data-active="true"], .block-pin:hover { transform: scale(1.5); }
+.block-pin-home { width: 18px; height: 18px; background: var(--brand-mint); box-shadow: 0 0 0 6px rgb(79 224 182 / 0.25); animation: pulse-ring 2s infinite; }

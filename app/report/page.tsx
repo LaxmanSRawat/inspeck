@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { AppHeader } from "@/components/AppHeader";
+import { Header } from "@/components/Header";
 import { Pidge } from "@/components/brand/Pidge";
 import { ClaimList } from "@/components/ClaimList";
 import { ScoreRing } from "@/components/ScoreRing";
@@ -32,7 +32,7 @@ export default async function ReportPage({ searchParams }: PageProps<"/report">)
 
   return (
     <div className="flex min-h-dvh flex-col">
-      <AppHeader step="report" hrefs={{ search: "/search", building: `/building${q}`, movein: `/move-in${q}` }} />
+      <Header step="report" hrefs={{ search: "/search", building: `/building${q}`, movein: `/move-in${q}` }} />
       <main className="grid flex-1 grid-cols-1 gap-10 px-6 py-8 md:px-10 lg:grid-cols-[440px_minmax(0,1fr)]">
         <aside className="flex flex-col gap-5">
           <div className="relative aspect-[4/3] overflow-hidden rounded-3xl border border-line bg-card">
@@ -101,7 +101,7 @@ export default async function ReportPage({ searchParams }: PageProps<"/report">)
 function ReportError({ message }: { message: string }) {
   return (
     <div className="flex min-h-dvh flex-col">
-      <AppHeader step="report" hrefs={{ search: "/search" }} />
+      <Header step="report" hrefs={{ search: "/search" }} />
       <main className="flex flex-1 flex-col items-center justify-center gap-4 px-6 text-center">
         <Pidge pose="look" size={120} />
         <h1 className="font-heading text-4xl">I couldn&apos;t read that listing.</h1>

@@ -1,4 +1,4 @@
-import { AppHeader } from "@/components/AppHeader";
+import { Header } from "@/components/Header";
 import { scoredArea } from "@/lib/report";
 import { NEIGHBORHOODS } from "@/lib/streeteasy";
 import { SearchView } from "./SearchView";
@@ -11,7 +11,7 @@ export default async function SearchPage({ searchParams }: PageProps<"/search">)
   const { area, listings } = await scoredArea(slug);
   return (
     <div className="flex h-dvh flex-col">
-      <AppHeader step="search" />
+      <Header step="search" />
       <SearchView area={area} areas={Object.values(NEIGHBORHOODS)} listings={listings} />
     </div>
   );
