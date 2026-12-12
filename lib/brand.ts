@@ -8,3 +8,7 @@ const SUFFIX: Record<BrandSet, string> = { bird: "d", cat: "a" };
 const SWAP: Record<BrandSet, Record<string, string>> = { cat: { flying: "walk", pecking: "thumbsup" }, bird: { walk: "flying", thumbsup: "pecking" } };
 export const mascotSrc = (pose: string) => `/mascot/${MASCOT_SET}-${SWAP[MASCOT_SET][pose] ?? pose}.png`;
 export const logoSrc = () => `/brand/logo-mark-${SUFFIX[MASCOT_SET]}.png`;
+
+// Browser tab and home-screen icons are app/icon.png and app/apple-icon.png (Next.js file metadata).
+// They're copies of public/brand/icon-512-<d|a>.png and apple-touch-icon-<d|a>.png: copy the other set's
+// files over them when switching brands.

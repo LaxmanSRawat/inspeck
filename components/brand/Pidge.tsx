@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { mascotSrc } from "@/lib/brand";
 import { cn } from "@/lib/utils";
 import { PidgeSvg, type SvgPose } from "./PidgeSvg";
@@ -47,8 +48,7 @@ export function Pidge({ pose = "wave", size = 96, className }: { pose?: PidgePos
   return (
     <span className={cn("pidge relative inline-block shrink-0", className)} style={{ width: size, height: h }}>
       {png ? (
-        // eslint-disable-next-line @next/next/no-img-element -- local art
-        <img src={src} alt="" width={size} height={h} className="absolute inset-0 size-full object-contain" />
+        <Image src={src} alt="" width={size * 2} height={h * 2} sizes={`${size}px`} className="absolute inset-0 size-full object-contain" />
       ) : (
         <PidgeSvg pose={FALLBACK[pose]} size={size} className="absolute inset-0" />
       )}

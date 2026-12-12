@@ -1,9 +1,11 @@
+import { SkylineStrip } from "@/components/brand/SkylineStrip";
 import { Header } from "@/components/Header";
 import { Pidge } from "@/components/brand/Pidge";
 
 export default function CheckPage() {
   return (
-    <div className="flex min-h-dvh flex-col">
+    <div className="relative isolate flex min-h-dvh flex-col">
+      <SkylineStrip />
       <Header step="search" hrefs={{ search: "/search" }} />
       <main className="flex flex-1 flex-col items-center justify-center gap-8 px-6 pb-24 text-center">
         <Pidge pose="clipboard" size={96} />

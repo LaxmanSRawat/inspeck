@@ -26,8 +26,8 @@ export default function Home() {
           <MemberActions />
         </Suspense>
       </main>
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-0 h-[36vh]">
-        <Art src="/backgrounds/skyline-hero.webp" fallback="/brand/skyline.svg" className="absolute inset-0 size-full object-cover object-bottom opacity-90 mix-blend-screen" />
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-0 h-[36vh] mix-blend-screen">
+        <Art src="/backgrounds/skyline-hero.webp" fallback="/brand/skyline.svg" className="absolute inset-0 size-full object-cover object-bottom opacity-90" />
       </div>
       <div className="absolute bottom-28 left-[6%] z-10 hidden flex-col items-start gap-2 md:flex">
         <span className="rounded-2xl rounded-bl-sm bg-foreground px-3.5 py-2 font-hand text-lg leading-tight text-background">

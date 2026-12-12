@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { logoSrc } from "@/lib/brand";
 import { useAsset } from "./useAsset";
 
@@ -7,8 +8,7 @@ import { useAsset } from "./useAsset";
 export function Logo({ size = 22 }: { size?: number }) {
   const png = useAsset(logoSrc());
   if (png)
-    // eslint-disable-next-line @next/next/no-img-element -- local art
-    return <img src={logoSrc()} alt="" width={size + 6} height={size + 6} />;
+    return <Image src={logoSrc()} alt="" width={size + 8} height={size + 8} />;
   return (
     <svg width={size} height={(size * 30) / 26} viewBox="0 0 26 30" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" aria-hidden="true">
       <path d="M2 10 L13 2 L24 10 Z" />
