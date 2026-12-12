@@ -143,7 +143,7 @@ export function parseListing(html: string, url: string): Listing | null {
 
 export const NEIGHBORHOODS: Record<string, { label: string; slug: string; center: [number, number] }> = {
   "east-village": { label: "East Village", slug: "east-village", center: [-73.9836, 40.7265] },
-  "lower-east-side": { label: "Lower East Side", slug: "lower-east-side", center: [-73.9862, 40.7153] },
+  "les": { label: "Lower East Side", slug: "les", center: [-73.9862, 40.7153] },
   "williamsburg": { label: "Williamsburg", slug: "williamsburg", center: [-73.9571, 40.7144] },
   "astoria": { label: "Astoria", slug: "astoria", center: [-73.9235, 40.7644] },
 };

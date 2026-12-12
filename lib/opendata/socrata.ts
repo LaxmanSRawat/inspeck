@@ -18,7 +18,11 @@ export async function soql<T = Record<string, string>>(
   const qs = new URLSearchParams(Object.entries(params).map(([k, v]) => [k, String(v)]));
   const headers: Record<string, string> = { accept: "application/json" };
   if (process.env.SOCRATA_APP_TOKEN) headers["X-App-Token"] = process.env.SOCRATA_APP_TOKEN;
-  const r = await fetch(`https://data.cityofnewyork.us/resource/${dataset}.json?${qs}`, { headers });
+  let r = await fetch(`https://data.cityofnewyork.us/resource/${dataset}.json?${qs}`, { headers });
+  for (let i = 1; i <= 3 && (r.status === 429 || r.status >= 500); i++) {
+    await new Promise((res) => setTimeout(res, 600 * i));
+    r = await fetch(`https://data.cityofnewyork.us/resource/${dataset}.json?${qs}`, { headers });
+  }
   if (!r.ok) throw new Error(`Open Data ${dataset} ${r.status}: ${(await r.text()).slice(0, 200)}`);
   return r.json();
 }

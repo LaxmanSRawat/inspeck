@@ -2,23 +2,25 @@ import "server-only";
 import { cached } from "@/lib/cache";
 import { buildingScore, checkClaims } from "@/lib/claims";
 import { floorCounts, getBuilding } from "@/lib/opendata/building";
-import { geocode } from "@/lib/opendata/geo";
+import { geocode, reverse } from "@/lib/opendata/geo";
 import { getListing, NEIGHBORHOODS, searchArea, type SearchListing } from "@/lib/streeteasy";
 
 const boroughFor = (zip: string | null) =>
-  !zip ? "New York" : /^11[0-2]/.test(zip) ? "Brooklyn" : /^11[3-6]|^110/.test(zip) ? "Queens" : /^104/.test(zip) ? "Bronx" : /^103/.test(zip) ? "Staten Island" : "Manhattan";
+  !zip ? "New York" : /^112/.test(zip) ? "Brooklyn" : /^11[0-6]/.test(zip) ? "Queens" : /^104/.test(zip) ? "Bronx" : /^103/.test(zip) ? "Staten Island" : "Manhattan";
 
 // "East 2nd Street" -> "East 2 Street": GeoSearch mismatches ordinals ("2nd" -> "2 Avenue").
 const plainStreet = (s: string) => s.replace(/\b(\d+)(st|nd|rd|th)\b/gi, "$1");
 
-export async function placeFor(street: string, zip: string | null) {
+export async function placeFor(street: string, zip: string | null, near?: { lat: number; lng: number }) {
   return cached("places", `${street}-${zip}`, 30 * 24 * 3600_000, async () => {
     const q = plainStreet(street);
     const p = await geocode(`${q}, ${boroughFor(zip)}${zip ? " " + zip : ""}`);
     const house = q.match(/^[\d-]+/)?.[0];
-    if (!p || (house && !p.label.startsWith(house.split("-")[0]) && !p.label.includes(house)))
-      throw new Error(`Couldn't match ${street} to a building in city records.`);
-    return p;
+    if (p && (!house || p.label.startsWith(house + " "))) return p;
+    // new buildings and Queens hyphen addresses: fall back to the listing's map point
+    const r = near ? await reverse(near.lat, near.lng) : null;
+    if (r) return r;
+    throw new Error(`Couldn't match ${street} to a building in city records.`);
   });
 }
 
@@ -70,7 +72,7 @@ export async function scoredArea(slug: string): Promise<{ area: (typeof NEIGHBOR
         // the listing page has the price and description; fetching it here also warms the report
         const full = await getListing(l.url.split("?")[0]).catch(() => null);
         if (full?.price) l = { ...l, price: full.price };
-        const p = await placeFor(l.street, l.zip);
+        const p = await placeFor(l.street, l.zip, { lat: l.lat, lng: l.lng });
         const b = await getBuilding(p.bbl, p.bin);
         const s = buildingScore(b);
         return {
@@ -81,7 +83,8 @@ export async function scoredArea(slug: string): Promise<{ area: (typeof NEIGHBOR
           flags: full ? checkClaims(full.description, b).filter((c) => c.verdict !== "supported").length : null,
           floor: full?.floor ?? null,
         };
-      } catch {
+      } catch (e) {
+        console.error(`score failed for ${l0.street}: ${(e as Error).message}`);
         return { ...l0, score: null, grade: null, openViolations: null, flags: null, floor: null };
       }
     });
