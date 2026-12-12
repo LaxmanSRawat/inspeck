@@ -94,7 +94,7 @@ function ToileHome() {
         <Pidge pose="wave" size={92} />
       </div>
       <div className="relative z-10 flex h-10 items-center overflow-hidden border-t border-line bg-background text-sm text-mint">
-        <span className="flex shrink-0 items-center gap-2 border-r border-line bg-background px-5 font-heading text-base italic">Live from NYC Open Data</span>
+        <span className="relative z-10 flex h-full shrink-0 items-center gap-2 border-r border-line bg-background px-5 font-heading text-base italic">Live from NYC Open Data</span>
         <div className="ticker-track flex shrink-0 whitespace-nowrap" aria-hidden>
           {[0, 1].map((k) => (
             <span key={k} className="flex shrink-0">
