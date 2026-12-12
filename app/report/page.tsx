@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { Header } from "@/components/Header";
 import { Pidge } from "@/components/brand/Pidge";
 import { ClaimList } from "@/components/ClaimList";
+import { SaveButton } from "@/components/SaveButton";
 import { ScoreRing } from "@/components/ScoreRing";
 import { buildReport } from "@/lib/report";
 import { CATEGORY_LABEL, headline, ordinal } from "@/lib/verdict";
@@ -91,6 +92,7 @@ export default async function ReportPage({ searchParams }: PageProps<"/report">)
             <Link href={`/move-in${q}`} className="rounded-full border border-input px-6 py-3.5 hover:border-foreground">
               I want this one
             </Link>
+            <SaveButton item={{ url, name: l.name, score: score.score, records: b.records.length }} />
           </div>
         </section>
       </main>
