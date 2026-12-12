@@ -1,10 +1,11 @@
 "use client";
 
+import { mascotSrc } from "@/lib/brand";
 import { cn } from "@/lib/utils";
 import { PidgeSvg, type SvgPose } from "./PidgeSvg";
 import { useAsset } from "./useAsset";
 
-// Pidge the pigeon. Each pose maps to /mascot/pidge-<pose>.png (see design-assets/ASSETS.md, section 4.3).
+// The mascot. Each pose maps to /mascot/<set>-<pose>.png for the active brand set (lib/brand.ts, design-assets/ASSETS.md).
 // Until a pose's PNG exists, the placeholder line art for the closest pose shows instead.
 export type PidgePose =
   | "wave"
@@ -40,14 +41,14 @@ const FALLBACK: Record<PidgePose, SvgPose> = {
 };
 
 export function Pidge({ pose = "wave", size = 96, className }: { pose?: PidgePose; size?: number; className?: string }) {
-  const src = `/mascot/pidge-${pose}.png`;
+  const src = mascotSrc(pose);
   const png = useAsset(src);
   const h = (size * 176) / 160;
   return (
     <span className={cn("pidge relative inline-block shrink-0", className)} style={{ width: size, height: h }}>
       {png ? (
         // eslint-disable-next-line @next/next/no-img-element -- local art
-        <img src={src} alt="Pidge, a New York pigeon" width={size} height={h} className="absolute inset-0 size-full object-contain" />
+        <img src={src} alt="" width={size} height={h} className="absolute inset-0 size-full object-contain" />
       ) : (
         <PidgeSvg pose={FALLBACK[pose]} size={size} className="absolute inset-0" />
       )}
