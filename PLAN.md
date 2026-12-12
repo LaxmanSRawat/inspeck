@@ -156,3 +156,20 @@ If Saturday runs late, the order of cuts is: extra neighborhoods, then the build
 2. Background color and font replacements (tokens are ready to swap).
 3. Whether you have an Anthropic API key for broker questions (otherwise they are template-based).
 4. GitHub repo: private now, public before submission? (Devpost usually wants a public repo link.)
+
+## 7. Status (Saturday 2026-12-12, about 2 AM ET)
+
+Live at https://eeg-rental-finder.netlify.app.
+
+| Screen | Status |
+|---|---|
+| S1 home + Bilt member context | done (member data works on a local run; tokens stay local by Laxman's choice) |
+| S2 paste a StreetEasy link | done |
+| S2c area search (East Village, LES, Williamsburg, Astoria cached) | done |
+| S2b loader, S3 report, S4 3D building | done |
+| S5 broker questions + rent comparables | done |
+| S6 move-in bundle, Bilt Checkout staging | done; staging checkout page is password-protected (gap 5) |
+| S7 block guide with Bilt Dining, S8 quests | done |
+| S9 Block Pass via Whop (live $4.99 plan, signed webhook) | done; needs one real end-to-end purchase |
+
+Left: app name, final font/background and mascot art, nightly alert Scheduled Function (Could), demo recording and Devpost page.
