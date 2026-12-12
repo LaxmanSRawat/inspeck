@@ -17,3 +17,5 @@ next-env.d.ts
 .vercel
 npm-debug.log*
 data/fixtures/*.raw.json
+.bilt-token.json
+.cache/
