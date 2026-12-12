@@ -12,15 +12,55 @@ const ICONS: Record<BundleItem["icon"], string> = {
   key: "M7 14.5 a4 4 0 1 1 3.2 -6.4 L20 8 V11 H17 V13 H14 L12.5 14.5 M7 12.5 V12.6",
 };
 
-export function BundlePicker({ listingUrl, listingName, details, preset }: { listingUrl: string; listingName: string; details?: Record<string, string>; preset?: string[] }) {
-  const [picked, setPicked] = useState(() => new Set(preset ?? BUNDLE.filter((b) => b.preset).map((b) => b.sku)));
+// Estimate only: Bilt doesn't publish an earn rate for Checkout purchases, so we assume 1 point per $1.
+export const estPoints = (cents: number) => Math.floor(cents / 100);
+
+/** Pick the move-in services (controlled). */
+export function BundleGrid({ picked, onToggle, why }: { picked: Set<string>; onToggle: (sku: string) => void; why?: Record<string, string> }) {
+  return (
+    <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+      {BUNDLE.map((b, i) => {
+        const on = picked.has(b.sku);
+        return (
+          <li key={b.sku} className="rise" style={{ animationDelay: `${i * 60}ms` }}>
+            <button
+              type="button"
+              aria-pressed={on}
+              onClick={() => onToggle(b.sku)}
+              className={cn("flex w-full items-start gap-4 rounded-2xl border p-4 text-left transition-colors", on ? "border-mint bg-background" : "border-line hover:border-input")}
+            >
+              <span className={cn("flex size-11 shrink-0 items-center justify-center rounded-xl border", on ? "border-mint text-mint" : "border-line text-muted-foreground")}>
+                <svg viewBox="0 0 22 22" className="size-5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                  <path d={ICONS[b.icon]} />
+                </svg>
+              </span>
+              <span className="flex flex-1 flex-col gap-0.5">
+                <span className="font-semibold">{b.name}</span>
+                <span className="text-sm text-muted-foreground">{b.sub}</span>
+                {why?.[b.sku] && <span className="text-xs text-amber">{why[b.sku]}</span>}
+              </span>
+              <span className="flex flex-col items-end text-sm tabular-nums">
+                {usd(b.cents)}
+                <span className="text-[11px] text-violet">+{estPoints(b.cents).toLocaleString()} pts</span>
+              </span>
+            </button>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
+/** Order summary and the Bilt Checkout hand-off (checkout opens in its own tab; we poll the session). */
+export function CheckoutPanel({ picked, listingUrl, listingName, details }: { picked: Set<string>; listingUrl: string; listingName: string; details: Record<string, string> }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [session, setSession] = useState<{ id: string; url: string } | null>(null);
   const [status, setStatus] = useState<string | null>(null);
   const blockHref = (id: string) => `/block?url=${encodeURIComponent(listingUrl)}&sessionId=${id}`;
+  const chosen = BUNDLE.filter((b) => picked.has(b.sku));
+  const total = chosen.reduce((s, b) => s + b.cents, 0);
 
-  // Bilt Checkout runs in its own tab; poll the session until Bilt reports it done.
   useEffect(() => {
     if (!session) return;
     const t = setInterval(async () => {
@@ -32,16 +72,6 @@ export function BundlePicker({ listingUrl, listingName, details, preset }: { lis
     return () => clearInterval(t);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [session]);
-  const chosen = BUNDLE.filter((b) => picked.has(b.sku));
-  const total = chosen.reduce((s, b) => s + b.cents, 0);
-
-  const toggle = (sku: string) =>
-    setPicked((p) => {
-      const n = new Set(p);
-      if (n.has(sku)) n.delete(sku);
-      else n.add(sku);
-      return n;
-    });
 
   async function checkout() {
     setBusy(true);
@@ -60,76 +90,55 @@ export function BundlePicker({ listingUrl, listingName, details, preset }: { lis
   }
 
   return (
-    <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_380px]">
-      <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-        {BUNDLE.map((b, i) => {
-          const on = picked.has(b.sku);
-          return (
-            <li key={b.sku} className="rise" style={{ animationDelay: `${i * 70}ms` }}>
-              <button
-                type="button"
-                aria-pressed={on}
-                onClick={() => toggle(b.sku)}
-                className={cn("flex w-full items-start gap-4 rounded-2xl border p-4 text-left transition-colors", on ? "border-mint bg-card" : "border-line hover:border-input")}
-              >
-                <span className={cn("flex size-11 shrink-0 items-center justify-center rounded-xl border", on ? "border-mint text-mint" : "border-line text-muted-foreground")}>
-                  <svg viewBox="0 0 22 22" className="size-5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                    <path d={ICONS[b.icon]} />
-                  </svg>
-                </span>
-                <span className="flex flex-1 flex-col gap-0.5">
-                  <span className="font-semibold">{b.name}</span>
-                  <span className="text-sm text-muted-foreground">{b.sub}</span>
-                </span>
-                <span className="text-sm tabular-nums">{usd(b.cents)}</span>
-              </button>
-            </li>
-          );
-        })}
+    <div className="flex flex-col gap-4 rounded-2xl border border-line bg-background p-5">
+      <h3 className="font-heading text-2xl">Your move-in bundle</h3>
+      <ul className="flex flex-col gap-2 text-sm">
+        {chosen.map((b) => (
+          <li key={b.sku} className="flex justify-between">
+            <span>{b.name}</span>
+            <span className="tabular-nums text-muted-foreground">{usd(b.cents)}</span>
+          </li>
+        ))}
+        {!chosen.length && <li className="text-muted-foreground">Nothing picked yet.</li>}
       </ul>
-      <aside className="flex h-fit flex-col gap-4 rounded-3xl border border-line bg-card p-6">
-        <h2 className="font-heading text-2xl">Your move-in bundle</h2>
-        <ul className="flex flex-col gap-2 text-sm">
-          {chosen.map((b) => (
-            <li key={b.sku} className="flex justify-between">
-              <span>{b.name}</span>
-              <span className="tabular-nums text-muted-foreground">{usd(b.cents)}</span>
-            </li>
-          ))}
-          {!chosen.length && <li className="text-muted-foreground">Nothing picked yet.</li>}
-        </ul>
-        <div className="flex justify-between border-t border-line pt-3 text-lg">
-          <span>Total</span>
-          <b className="font-semibold tabular-nums">{usd(total)}</b>
-        </div>
-        {session ? (
-          <div className="flex flex-col gap-3 rounded-2xl border border-line p-4 text-sm" aria-live="polite">
-            <p className="flex items-center gap-3">
-              <span className="pulse-dot size-2.5 rounded-full bg-mint" />
-              {status === "COMPLETED" ? "Paid. Heading to your block…" : "Bilt Checkout is open in a new tab. Waiting for your payment…"}
-            </p>
-            <div className="flex flex-wrap gap-x-4 gap-y-1">
-              <a href={session.url} target="_blank" rel="noreferrer" className="text-mint hover:underline">
-                Reopen checkout
-              </a>
-              <a href={blockHref(session.id)} className="text-muted-foreground hover:text-foreground">
-                Skip to the block
-              </a>
-            </div>
+      <div className="flex items-baseline justify-between border-t border-line pt-3 text-lg">
+        <span>Total</span>
+        <b className="font-semibold tabular-nums">{usd(total)}</b>
+      </div>
+      {total > 0 && (
+        <p className="flex items-center justify-between text-sm">
+          <span className="text-muted-foreground">Bilt points on this purchase</span>
+          <span className="text-violet" title="Estimate: about 1 point per $1. Bilt hasn't published an earn rate for Checkout purchases.">
+            ~{estPoints(total).toLocaleString()} pts (est.)
+          </span>
+        </p>
+      )}
+      {session ? (
+        <div className="flex flex-col gap-3 rounded-2xl border border-line p-4 text-sm" aria-live="polite">
+          <p className="flex items-center gap-3">
+            <span className="pulse-dot size-2.5 rounded-full bg-mint" />
+            {status === "COMPLETED" ? "Paid. Heading to your block…" : "Bilt Checkout is open in a new tab. Waiting for your payment…"}
+          </p>
+          <div className="flex flex-wrap gap-x-4 gap-y-1">
+            <a href={session.url} target="_blank" rel="noreferrer" className="text-mint hover:underline">
+              Reopen checkout
+            </a>
+            <a href={blockHref(session.id)} className="text-muted-foreground hover:text-foreground">
+              Skip to the block
+            </a>
           </div>
-        ) : null}
-        <button
-          type="button"
-          disabled={!chosen.length || busy || !!session}
-          onClick={checkout}
-          className="flex items-center justify-center gap-2 rounded-full bg-foreground py-3.5 font-semibold text-background transition hover:brightness-95 disabled:opacity-50"
-        >
-          {busy ? <span className="pulse-dot size-2.5 rounded-full bg-mint" /> : null}
-          {busy ? "Opening Bilt Checkout…" : "Check out with Bilt"}
-        </button>
-        {error && <p className="text-sm text-flag">{error}</p>}
-        <p className="text-xs text-muted-foreground">Bilt Checkout, staging. Use a test card; no real money moves. Then we&apos;ll show you around the block.</p>
-      </aside>
+        </div>
+      ) : null}
+      <button
+        type="button"
+        disabled={!chosen.length || busy || !!session}
+        onClick={checkout}
+        className="flex items-center justify-center gap-2 rounded-full bg-foreground py-3.5 font-semibold text-background transition hover:brightness-95 disabled:opacity-50"
+      >
+        {busy ? <span className="pulse-dot size-2.5 rounded-full bg-mint" /> : null}
+        {busy ? "Opening Bilt Checkout…" : "Check out with Bilt"}
+      </button>
+      {error && <p className="text-sm text-flag">{error}</p>}
     </div>
   );
 }

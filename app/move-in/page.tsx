@@ -69,7 +69,7 @@ export default async function MoveInPage({ searchParams }: PageProps<"/move-in">
     <div className="flex min-h-dvh flex-col">
       <Header step="movein" hrefs={{ search: `/search${q}` }} />
       <main className="flex flex-1 flex-col gap-8 px-6 py-10 md:px-10">
-        <MoveInFlow listingUrl={url} listingName={r.listing.name} sourceName={hint?.sources?.[0]?.name ?? (isZillow(url) ? "Zillow" : "StreetEasy")} beds={hint?.beds ?? null} perks={perks} reasons={reasons} />
+        <MoveInFlow listingUrl={url} listingName={r.listing.name} sourceName={hint?.sources?.[0]?.name ?? (isZillow(url) ? "Zillow" : "StreetEasy")} beds={hint?.beds ?? null} perks={perks} reasons={reasons} home={{ lat: r.place.lat, lng: r.place.lng }} why={{ ...(pests ? { "deep-clean": `${pests} pest records here in two years` } : {}), ...(water ? { "renters-ins": `${water} leak or mold reports in two years` } : {}) }} />
       </main>
     </div>
   );

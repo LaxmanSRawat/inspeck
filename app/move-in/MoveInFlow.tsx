@@ -3,13 +3,16 @@
 import { useState } from "react";
 import { Pidge } from "@/components/brand/Pidge";
 import { cn } from "@/lib/utils";
-import { BundlePicker } from "./BundlePicker";
+import { BUNDLE } from "@/lib/movein";
+import { BundleGrid, CheckoutPanel } from "./BundlePicker";
+import { LocationInput, milesBetween, type Place } from "./LocationInput";
 
 type Perk = { title: string; value: string; note: string };
 export type Reason = { title: string; body: string };
 
 // The sequential part (got it? → details) lives in one block with Back and Next.
-type Step = 0 | 1;
+type Step = 0 | 1 | 2;
+const STEPS = ["Got it?", "Your bundle", "Move details"];
 
 export function MoveInFlow({
   listingUrl,
@@ -18,6 +21,8 @@ export function MoveInFlow({
   beds,
   perks,
   reasons,
+  home,
+  why,
 }: {
   listingUrl: string;
   listingName: string;
@@ -25,18 +30,25 @@ export function MoveInFlow({
   beds: number | null;
   perks: Perk[];
   reasons: Reason[];
+  home: { lat: number; lng: number };
+  why: Record<string, string>;
 }) {
   const [step, setStep] = useState<Step>(0);
   const [got, setGot] = useState<boolean | null>(null);
   const [date, setDate] = useState("");
-  const [from, setFrom] = useState("");
+  const [from, setFrom] = useState<Place | null>(null);
   const [size, setSize] = useState(beds == null ? "1" : String(Math.min(beds, 3)));
   const [access, setAccess] = useState("elevator");
-  const [done, setDone] = useState(false);
-
-  // pre-pick the bundle from the details: anything beyond a studio's worth gets movers
-  const preset = ["deep-clean", "renters-ins", "lock-change", ...(Number(size) >= 1 ? ["movers-2br"] : [])];
-  const detailsOk = !!date && !!from.trim();
+  const [picked, setPicked] = useState(() => new Set(BUNDLE.filter((b) => b.preset).map((b) => b.sku)));
+  const toggle = (sku: string) =>
+    setPicked((p) => {
+      const n = new Set(p);
+      if (n.has(sku)) n.delete(sku);
+      else n.add(sku);
+      return n;
+    });
+  const miles = from ? Math.round(milesBetween(from, home)) : null;
+  const detailsOk = !!date && !!from;
 
   return (
     <div className="flex flex-col gap-12">
@@ -78,16 +90,17 @@ export function MoveInFlow({
         </ul>
       </section>
 
-      {/* 3. Sequential steps in one block */}
+      {/* 3. Sequential steps in one block: got it → bundle → move details + checkout */}
       <section aria-label="Plan your move" className="flex flex-col gap-5 rounded-3xl border border-line bg-card p-6">
-        <div className="flex items-center justify-between text-sm text-muted-foreground">
-          <span>Step {step + 1} of 2</span>
-          <span className="flex gap-1.5" aria-hidden>
-            {[0, 1].map((i) => (
-              <span key={i} className={cn("h-1.5 w-8 rounded-full", i <= step ? "bg-mint" : "bg-line")} />
-            ))}
-          </span>
-        </div>
+        <ol className="flex flex-wrap items-center gap-2 text-sm" aria-label="Steps">
+          {STEPS.map((t, i) => (
+            <li key={t} className={cn("flex items-center gap-2", i === step ? "text-foreground" : "text-muted-foreground")}>
+              <span className={cn("flex size-6 items-center justify-center rounded-full border text-xs", i < step ? "border-mint bg-mint text-background" : i === step ? "border-mint text-mint" : "border-line")}>{i + 1}</span>
+              {t}
+              {i < STEPS.length - 1 && <span className="mx-1 h-px w-6 bg-line" aria-hidden />}
+            </li>
+          ))}
+        </ol>
 
         {step === 0 && (
           <div className="flex flex-col gap-4">
@@ -122,104 +135,105 @@ export function MoveInFlow({
         )}
 
         {step === 1 && (
-          <div className="flex flex-col gap-5">
-            <h2 className="font-heading text-3xl leading-tight">Congrats! Tell us about the move.</h2>
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <label className="flex flex-col gap-1.5 text-sm">
-                <span className="text-muted-foreground">Move-in date</span>
-                <input type="date" required value={date} onChange={(e) => setDate(e.target.value)} className="rounded-2xl border border-input bg-background px-4 py-3 text-base outline-none [color-scheme:dark] focus:border-mint" />
-              </label>
-              <label className="flex flex-col gap-1.5 text-sm">
-                <span className="text-muted-foreground">Moving from</span>
-                <input type="text" required placeholder="City or neighborhood" value={from} onChange={(e) => setFrom(e.target.value)} className="rounded-2xl border border-input bg-background px-4 py-3 text-base outline-none focus:border-mint" />
-              </label>
+          <div className="flex flex-col gap-4">
+            <div className="flex flex-col gap-1">
+              <h2 className="font-heading text-3xl leading-tight">Congrats! What do you need for the move?</h2>
+              <p className="text-sm text-muted-foreground">Picked for this building&apos;s record; tap to add or remove. Points shown are estimates.</p>
             </div>
-            <Choice
-              label="How much are you moving?"
-              value={size}
-              onChange={setSize}
-              options={[
-                ["0", "A studio's worth"],
-                ["1", "One bedroom"],
-                ["2", "Two bedrooms"],
-                ["3", "Three or more"],
-              ]}
-            />
-            <Choice
-              label="Building access"
-              value={access}
-              onChange={setAccess}
-              options={[
-                ["elevator", "Elevator"],
-                ["walkup", "Walk-up"],
-              ]}
-            />
+            <BundleGrid picked={picked} onToggle={toggle} why={why} />
+          </div>
+        )}
+
+        {step === 2 && (
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_360px]">
+            <div className="flex flex-col gap-5">
+              <h2 className="font-heading text-3xl leading-tight">When and from where?</h2>
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <label className="flex flex-col gap-1.5 text-sm">
+                  <span className="text-muted-foreground">Move-in date</span>
+                  <input
+                    type="date"
+                    required
+                    min={new Date().toISOString().slice(0, 10)}
+                    value={date}
+                    onChange={(e) => setDate(e.target.value)}
+                    className="rounded-2xl border border-input bg-background px-4 py-3 text-base outline-none [color-scheme:dark] focus:border-mint"
+                  />
+                </label>
+                <div className="flex flex-col gap-1.5 text-sm">
+                  <span className="text-muted-foreground">Moving from</span>
+                  <LocationInput value={from} onChange={setFrom} />
+                  {miles != null && (
+                    <span className="text-xs text-muted-foreground">
+                      {miles < 50 ? `About ${miles} miles away: a local move.` : `About ${miles.toLocaleString()} miles away: a long-distance move, and the movers will know that up front.`}
+                    </span>
+                  )}
+                </div>
+              </div>
+              <Choice
+                label="How much are you moving?"
+                value={size}
+                onChange={setSize}
+                options={[
+                  ["0", "A studio's worth"],
+                  ["1", "One bedroom"],
+                  ["2", "Two bedrooms"],
+                  ["3", "Three or more"],
+                ]}
+              />
+              <Choice
+                label="Building access"
+                value={access}
+                onChange={setAccess}
+                options={[
+                  ["elevator", "Elevator"],
+                  ["walkup", "Walk-up"],
+                ]}
+              />
+            </div>
+            {detailsOk ? (
+              <CheckoutPanel
+                picked={picked}
+                listingUrl={listingUrl}
+                listingName={listingName}
+                details={{
+                  moveIn: date,
+                  movingFrom: from!.full,
+                  distanceMiles: String(miles),
+                  size: size === "3" ? "3+ bedrooms" : size === "0" ? "studio" : `${size} bedroom`,
+                  access,
+                }}
+              />
+            ) : (
+              <div className="flex flex-col items-center justify-center gap-3 rounded-2xl border border-dashed border-line p-6 text-center text-sm text-muted-foreground">
+                <Pidge pose="box" size={64} />
+                Add your move-in date and where you&apos;re moving from, and your checkout appears here.
+              </div>
+            )}
           </div>
         )}
 
         <div className="flex items-center justify-between border-t border-line pt-4">
           <button
             type="button"
-            onClick={() => setStep(0)}
+            onClick={() => setStep((s) => (s > 0 ? ((s - 1) as Step) : s))}
             disabled={step === 0}
             className="rounded-full border border-input px-5 py-2.5 text-sm hover:border-foreground disabled:opacity-0"
           >
             Back
           </button>
-          {step === 0 ? (
+          {step < 2 && (
             <button
               type="button"
-              disabled={got !== true}
-              onClick={() => setStep(1)}
+              disabled={(step === 0 && got !== true) || (step === 1 && picked.size === 0)}
+              onClick={() => setStep((s) => (s + 1) as Step)}
               className="rounded-full bg-mint px-6 py-2.5 font-semibold text-background hover:brightness-110 disabled:opacity-40"
             >
               Next
             </button>
-          ) : (
-            <button
-              type="button"
-              disabled={!detailsOk}
-              onClick={() => {
-                setDone(true);
-                setTimeout(() => document.getElementById("bundle")?.scrollIntoView({ behavior: "smooth", block: "start" }), 50);
-              }}
-              className="rounded-full bg-mint px-6 py-2.5 font-semibold text-background hover:brightness-110 disabled:opacity-40"
-            >
-              {done ? "Update my bundle" : "Build my move-in bundle"}
-            </button>
           )}
         </div>
       </section>
-
-      {/* 4. The bundle, once the details are in */}
-      {done && (
-        <section id="bundle" className="rise flex scroll-mt-24 flex-col gap-5">
-          <div className="flex items-end justify-between gap-6">
-            <div className="flex flex-col gap-1">
-              <h2 className="font-heading text-3xl leading-tight md:text-4xl">Your move-in, sorted.</h2>
-              <p className="text-muted-foreground">
-                {date ? `Moving in ${new Date(date + "T12:00").toLocaleDateString(undefined, { month: "long", day: "numeric" })}` : "Moving in soon"}
-                {from ? ` from ${from}` : ""}. Pick what you need; one checkout with Bilt.
-              </p>
-            </div>
-            <div className="hidden items-end gap-2 md:flex">
-              <span className="rounded-2xl rounded-br-sm bg-foreground px-3.5 py-2 font-hand text-lg leading-tight text-background">
-                I&apos;ll carry
-                <br />
-                the light ones.
-              </span>
-              <Pidge pose="box" size={80} />
-            </div>
-          </div>
-          <BundlePicker
-            key={preset.join()}
-            listingUrl={listingUrl}
-            listingName={listingName}
-            preset={preset}
-            details={{ moveIn: date, movingFrom: from, size: size === "3" ? "3+ bedrooms" : size === "0" ? "studio" : `${size} bedroom`, access }}
-          />
-        </section>
-      )}
     </div>
   );
 }
