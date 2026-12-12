@@ -126,3 +126,36 @@
 @keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
 .rise { animation: rise .7s ease-out both; }
 @media (prefers-reduced-motion: reduce) { .pulse-dot, .rise { animation: none; } }
+
+/* Map price pins (Mapbox HTML markers) */
+.area-pin {
+  font: 600 12px/1 var(--font-body), sans-serif;
+  color: var(--brand-night);
+  background: var(--brand-paper);
+  border: 2px solid var(--pin);
+  border-radius: 999px;
+  padding: 6px 9px;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgb(0 0 0 / 0.45);
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+.area-pin[data-active="true"],
+.area-pin:hover {
+  background: var(--pin);
+  transform: scale(1.12);
+  z-index: 2;
+}
+.mapboxgl-ctrl-attrib { background: rgb(15 18 38 / 0.6) !important; }
+.mapboxgl-ctrl-attrib a { color: var(--brand-paper-2) !important; }
+
+/* S2b loader */
+@keyframes loader-ring { from { transform: scale(0.4); opacity: 0.7; } to { transform: scale(1.5); opacity: 0; } }
+.loader-ring { animation: loader-ring 3s ease-out infinite; }
+@keyframes loader-scan { 0%, 100% { top: 8%; } 50% { top: 92%; } }
+.loader-scan { animation: loader-scan 3.2s ease-in-out infinite; }
+@keyframes window-lit { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
+.window-lit { animation: window-lit 1.6s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .loader-ring, .loader-scan, .window-lit { animation: none; } }
+
+@keyframes ring-draw { from { stroke-dashoffset: var(--ring-from); } }
+.score-ring { animation: ring-draw 1.4s ease-out both; }

@@ -1,0 +1,86 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { Pidge } from "@/components/brand/Pidge";
+import { AppHeader } from "@/components/AppHeader";
+
+const WINDOWS = [58, 98, 138, 178, 218, 258];
+
+/** S2b: "checking the record" loader. Steps tick by on a timer; the page swaps in when data is ready. */
+export function CheckingLoader({ title, kicker, lines }: { title: string; kicker?: string; lines: string[] }) {
+  const [step, setStep] = useState(0);
+  useEffect(() => {
+    const t = setInterval(() => setStep((s) => Math.min(s + 1, lines.length - 1)), 1400);
+    return () => clearInterval(t);
+  }, [lines.length]);
+
+  return (
+    <div className="flex min-h-dvh flex-col">
+      <AppHeader />
+      <main className="grid flex-1 grid-cols-1 items-center gap-12 px-6 py-10 md:grid-cols-2 md:px-16" aria-busy="true" aria-live="polite">
+        <div className="relative mx-auto flex size-[360px] items-center justify-center">
+          {[0, 1, 2].map((i) => (
+            <span key={i} aria-hidden className="loader-ring absolute inset-0 rounded-full border-[1.5px] border-mint" style={{ animationDelay: `${i}s` }} />
+          ))}
+          <div className="relative h-[280px] w-[190px]">
+            <svg viewBox="0 -12 220 340" className="size-full overflow-visible" fill="none" stroke="var(--brand-paper)" strokeWidth="2" strokeLinejoin="round" aria-hidden>
+              <path d="M96 40 L98 24 M124 40 L122 24" />
+              <rect x="92" y="2" width="36" height="22" rx="3" fill="var(--brand-night)" />
+              <path d="M90 2 L110 -10 L130 2" fill="var(--brand-night)" />
+              <rect x="30" y="40" width="160" height="282" fill="var(--brand-night)" />
+              <path d="M24 40 H196 M24 48 H196" />
+              {WINDOWS.map((y, r) =>
+                [52, 96, 140].map((x, c) => (
+                  <rect key={`${x}-${y}`} x={x} y={y} width="28" height="24" rx="2" stroke="none" fill={r === step % WINDOWS.length ? "var(--brand-amber)" : "var(--brand-night-3)"} className={r === step % WINDOWS.length ? "window-lit" : undefined} style={{ animationDelay: `${c * 0.2}s` }} />
+                )),
+              )}
+              <path d="M30 300 H190" opacity=".5" />
+              <rect x="96" y="290" width="28" height="32" fill="var(--brand-night-3)" />
+              <path d="M84 322 H136" />
+            </svg>
+            <div aria-hidden className="loader-scan absolute -inset-x-8 h-0.5 bg-mint shadow-[0_0_18px_4px_color-mix(in_oklab,var(--brand-mint)_55%,transparent)]" />
+          </div>
+          <div className="absolute -bottom-6 -left-10 flex flex-col items-start gap-2">
+            <span className="rounded-2xl rounded-bl-sm bg-foreground px-3.5 py-2 font-hand text-lg leading-tight text-background">
+              Hold on, checking
+              <br />
+              with the city…
+            </span>
+            <Pidge pose="look" size={110} />
+          </div>
+        </div>
+        <div className="flex max-w-md flex-col gap-6">
+          <div className="flex flex-col gap-2">
+            {kicker && <span className="text-[13px] text-muted-foreground">{kicker}</span>}
+            <h1 className="font-heading text-5xl leading-[1.05]">
+              {title.split(" ").slice(0, -2).join(" ")} <em className="text-mint">{title.split(" ").slice(-2).join(" ")}</em>
+            </h1>
+          </div>
+          <ol className="flex flex-col">
+            {lines.map((l, i) => (
+              <li key={l} className="flex items-center gap-3.5 border-b border-line py-3 text-base">
+                <span
+                  className={
+                    i < step
+                      ? "flex size-5 items-center justify-center rounded-full bg-mint text-background"
+                      : i === step
+                        ? "pulse-dot size-2.5 rounded-full bg-mint"
+                        : "size-2.5 rounded-full bg-line"
+                  }
+                  aria-hidden
+                >
+                  {i < step ? (
+                    <svg viewBox="0 0 12 12" className="size-3" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
+                      <path d="M2.5 6.2 L5 8.5 L9.5 3.5" />
+                    </svg>
+                  ) : null}
+                </span>
+                <span className={i <= step ? "text-foreground" : "text-muted-foreground/60"}>{l}</span>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </main>
+    </div>
+  );
+}

@@ -51,7 +51,13 @@ async function pool<T, R>(items: T[], n: number, fn: (t: T) => Promise<R>): Prom
   return out;
 }
 
-export type ScoredListing = SearchListing & { score: number | null; grade: string | null; openViolations: number | null };
+export type ScoredListing = SearchListing & {
+  score: number | null;
+  grade: string | null;
+  openViolations: number | null;
+  flags: number | null;
+  floor: number | null;
+};
 
 export async function scoredArea(slug: string): Promise<{ area: (typeof NEIGHBORHOODS)[string]; listings: ScoredListing[] }> {
   const area = NEIGHBORHOODS[slug];
@@ -67,9 +73,16 @@ export async function scoredArea(slug: string): Promise<{ area: (typeof NEIGHBOR
         const p = await placeFor(l.street, l.zip);
         const b = await getBuilding(p.bbl, p.bin);
         const s = buildingScore(b);
-        return { ...l, score: s.score, grade: s.grade, openViolations: b.records.filter((r) => r.source === "HPD violation" && r.open).length };
+        return {
+          ...l,
+          score: s.score,
+          grade: s.grade,
+          openViolations: b.records.filter((r) => r.source === "HPD violation" && r.open).length,
+          flags: full ? checkClaims(full.description, b).filter((c) => c.verdict !== "supported").length : null,
+          floor: full?.floor ?? null,
+        };
       } catch {
-        return { ...l0, score: null, grade: null, openViolations: null };
+        return { ...l0, score: null, grade: null, openViolations: null, flags: null, floor: null };
       }
     });
     return { area, listings: scored };
