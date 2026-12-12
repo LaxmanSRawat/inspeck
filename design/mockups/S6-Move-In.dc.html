@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>S6 Move-in bundle</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Instrument+Sans:wght@400;500;600&amp;family=Patrick+Hand&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#4FE0B6}a:hover{color:#8af0d2}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes ping{0%{transform:scale(1);opacity:.7}100%{transform:scale(2.6);opacity:0}}
+.rise{animation:rise .6s ease-out both}
+.ping{animation:ping 1.8s ease-out infinite}
+</style>
+</helmet>
+<div style="width:1280px;height:800px;position:relative;overflow:hidden;background:#0F1226;color:#F1EDE4;font-family:'Instrument Sans',sans-serif">
+<div style="position:absolute;left:0;right:0;bottom:0">
+<dc-import name="Skyline" fade="{{ 0.16 }}" hint-size="1280px,360px"></dc-import>
+</div>
+<dc-import name="AppHeader" step="movein" hint-size="1280px,68px"></dc-import>
+<div style="position:absolute;left:40px;top:100px;width:720px;display:flex;flex-direction:column;gap:16px">
+<h1 class="rise" style="margin:0;font-family:'Instrument Serif',serif;font-weight:400;font-size:44px;line-height:1.05">Chicago to E 7th St, <span style="font-style:italic;color:#4FE0B6">sorted.</span></h1>
+<p style="margin:0;font-size:15px;color:#A9A8BF">Pick what you need. One checkout with Bilt, points on all of it.</p>
+<div style="display:flex;flex-direction:column;gap:10px">
+<sc-for list="{{ items }}" as="it" hint-placeholder-count="3">
+<button onClick="{{ it.toggle }}" style="{{ it.css }}">
+<span style="width:52px;height:52px;border-radius:14px;background:#0F1226;border:1px solid #2A2F4D;display:flex;align-items:center;justify-content:center;flex:none">
+<sc-if value="{{ it.isMovers }}" hint-placeholder-val="{{ true }}"><svg width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="#F1EDE4" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M2 9 H19 V23 H2 Z M19 13 H25 L30 18 V23 H19"></path><circle cx="8" cy="24" r="3" fill="#0F1226"></circle><circle cx="24" cy="24" r="3" fill="#0F1226"></circle></svg></sc-if>
+<sc-if value="{{ it.isClean }}" hint-placeholder-val="{{ false }}"><svg width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="#F1EDE4" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M20 3 L14 15 M10 15 H20 L22 29 H8 Z M12 21 V26 M16 21 V26"></path><path d="M25 8 l1 -2 l1 2 l2 1 l-2 1 l-1 2 l-1 -2 l-2 -1 Z" stroke="#FFC845"></path></svg></sc-if>
+<sc-if value="{{ it.isIns }}" hint-placeholder-val="{{ false }}"><svg width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="#F1EDE4" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M16 3 L27 7 V15 Q27 24 16 29 Q5 24 5 15 V7 Z"></path><path d="M11 16 L15 20 L21 12" stroke="#4FE0B6"></path></svg></sc-if>
+</span>
+<span style="flex:1;display:flex;flex-direction:column;gap:3px;text-align:left"><span style="font-size:17px;font-weight:600">{{ it.name }}</span><span style="font-size:14px;color:#A9A8BF">{{ it.sub }}</span></span>
+<span style="font-size:15px;color:#C9C6D6;margin-right:8px">[PRICE]</span>
+<span style="{{ it.check }}"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#0F1226" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5 L6.5 12 L13 4.5"></path></svg></span>
+</button>
+</sc-for>
+</div>
+</div>
+
+<div style="position:absolute;right:40px;top:100px;width:400px;background:#171B33;border:1px solid #2A2F4D;border-radius:22px;padding:22px;box-sizing:border-box;display:flex;flex-direction:column;gap:14px">
+<strong style="font-family:'Instrument Serif',serif;font-weight:400;font-size:28px">Your move-in bundle</strong>
+<div style="display:flex;flex-direction:column;gap:8px;font-size:15px">
+<sc-for list="{{ chosen }}" as="c" hint-placeholder-count="3">
+<div style="display:flex;justify-content:space-between"><span>{{ c.name }}</span><span style="color:#A9A8BF">[PRICE]</span></div>
+</sc-for>
+</div>
+<div style="display:flex;justify-content:space-between;border-top:1px solid #2A2F4D;padding-top:12px;font-size:17px;font-weight:600"><span>Total</span><span>[TOTAL]</span></div>
+<div style="display:flex;align-items:center;gap:8px;font-size:14px;color:#C9C6D6"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#FFC845" stroke-width="1.8" aria-hidden="true"><path d="M8 2 L10 6 L14 6.5 L11 9.5 L12 14 L8 11.5 L4 14 L5 9.5 L2 6.5 L6 6 Z"></path></svg>Earn about [N] Bilt points</div>
+<a href="S7-Block.dc.html" style="display:flex;justify-content:center;align-items:center;gap:8px;background:#4FE0B6;color:#0F1226;text-decoration:none;font-weight:600;font-size:16px;border-radius:999px;padding:14px 20px">Check out with Bilt</a>
+<span style="font-size:12px;color:#6B6F9A;text-align:center">Then we'll show you around the block.</span>
+</div>
+
+<div style="position:absolute;left:930px;top:520px">
+<dc-import name="Pidge" pose="box" size="{{ 160 }}" bg="transparent" hint-size="160px,176px"></dc-import>
+</div>
+<div style="position:absolute;left:840px;top:470px;font-family:'Patrick Hand',cursive;font-size:20px;line-height:1.2;color:#0F1226;background:#F1EDE4;border-radius:16px 16px 4px 16px;padding:10px 14px;white-space:nowrap">I'll carry the light ones.</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+constructor(p) { super(p); this.state = { on: { movers: true, clean: true, ins: false } }; }
+renderVals() {
+const on = this.state.on;
+const defs = [
+{ id: 'movers', name: 'Long-distance movers', sub: 'Chicago to NYC, 2BR, pickup on your dates' },
+{ id: 'clean', name: 'Deep clean before you arrive', sub: 'The day before your keys, so you walk into a clean place' },
+{ id: 'ins', name: 'Renters insurance', sub: 'Most NYC leases ask for it on day one' }
+];
+const items = defs.map((d) => ({
+...d,
+isMovers: d.id === 'movers', isClean: d.id === 'clean', isIns: d.id === 'ins',
+toggle: () => this.setState({ on: { ...on, [d.id]: !on[d.id] } }),
+css: 'font:inherit;color:#F1EDE4;width:100%;display:flex;align-items:center;gap:16px;border-radius:18px;padding:14px 16px;cursor:pointer;' + (on[d.id] ? 'background:#1B2340;border:1.5px solid #4FE0B6' : 'background:#171B33;border:1.5px solid #2A2F4D'),
+check: 'width:26px;height:26px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex:none;' + (on[d.id] ? 'background:#4FE0B6;border:1.5px solid #4FE0B6' : 'background:transparent;border:1.5px solid #3A3F63')
+}));
+return { items, chosen: defs.filter((d) => on[d.id]) };
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>S2 Paste a listing</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Instrument+Sans:wght@400;500;600&amp;family=Patrick+Hand&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#4FE0B6}a:hover{color:#8af0d2}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.rise{animation:rise .7s ease-out both}
+</style>
+</helmet>
+<div style="width:1280px;height:800px;position:relative;overflow:hidden;background:#0F1226;color:#F1EDE4;font-family:'Instrument Sans',sans-serif">
+<div style="position:absolute;left:0;right:0;bottom:0">
+<dc-import name="Skyline" fade="{{ 0.22 }}" hint-size="1280px,360px"></dc-import>
+</div>
+<dc-import name="AppHeader" step="none" hint-size="1280px,68px"></dc-import>
+
+<div class="rise" style="position:absolute;left:0;right:0;top:150px;display:flex;flex-direction:column;align-items:center;gap:18px">
+<h1 style="margin:0;font-family:'Instrument Serif',serif;font-weight:400;font-size:56px;line-height:1.05;text-align:center">Which apartment are we<br><span style="font-style:italic;color:#4FE0B6">checking today?</span></h1>
+<p style="margin:0;font-size:17px;color:#C9C6D6">Paste a link from StreetEasy, Craigslist or Zillow. We'll read it for you.</p>
+<form style="margin-top:10px;width:760px;display:flex;gap:10px;background:#171B33;border:1px solid #3A3F63;border-radius:20px;padding:10px">
+<label style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:2px;padding:0 12px">
+<span style="font-size:12px;color:#A9A8BF">Listing link</span>
+<input value="streeteasy.com/building/sample-e-7th-st/4r" style="background:transparent;border:0;outline:none;color:#F1EDE4;font:inherit;font-size:17px;caret-color:#4FE0B6;padding:0">
+</label>
+<a href="S2b-Checking.dc.html" style="display:flex;align-items:center;gap:8px;background:#4FE0B6;color:#0F1226;text-decoration:none;font-weight:600;font-size:16px;border-radius:14px;padding:16px 22px">Check it
+<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#0F1226" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 8 H13 M9 4 L13 8 L9 12"></path></svg></a>
+</form>
+<div style="display:flex;gap:10px;margin-top:4px;font-size:13px;color:#A9A8BF">
+<span style="display:flex;align-items:center;gap:8px;border:1px solid #2A2F4D;border-radius:999px;padding:7px 12px">
+<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#8B7BFF" stroke-width="1.8" aria-hidden="true"><rect x="2" y="4" width="12" height="9" rx="2"></rect><path d="M2 7 H14"></path></svg>Budget $3,200/mo</span>
+<span style="display:flex;align-items:center;gap:8px;border:1px solid #2A2F4D;border-radius:999px;padding:7px 12px">
+<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#FFC845" stroke-width="1.8" aria-hidden="true"><path d="M8 2 L10 6 L14 6.5 L11 9.5 L12 14 L8 11.5 L4 14 L5 9.5 L2 6.5 L6 6 Z"></path></svg>12,400 Bilt points</span>
+<span style="display:flex;align-items:center;gap:8px;border:1px solid #2A2F4D;border-radius:999px;padding:7px 12px">
+<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#4FE0B6" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M2 12 L6 8 L9 10 L14 4 M10 4 H14 V8"></path></svg>Moving from Chicago</span>
+</div>
+</div>
+
+<div style="position:absolute;left:150px;top:470px">
+<dc-import name="Pidge" pose="map" size="{{ 120 }}" bg="transparent" hint-size="120px,132px"></dc-import>
+</div>
+<div style="position:absolute;left:276px;top:452px;font-family:'Patrick Hand',cursive;font-size:20px;line-height:1.2;color:#0F1226;background:#F1EDE4;border-radius:16px 16px 16px 4px;padding:10px 14px;white-space:nowrap">Paste it. I'll read<br>the fine print.</div>
+
+<div style="position:absolute;right:120px;top:500px;width:280px;display:flex;flex-direction:column;gap:10px">
+<div style="font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#A9A8BF">Recently checked</div>
+<a href="S3-Report.dc.html" style="display:flex;justify-content:space-between;align-items:center;background:#171B33;border:1px solid #2A2F4D;border-radius:14px;padding:12px 14px;text-decoration:none;color:#F1EDE4;font-size:14px">2BR · E 7th St<span style="color:#FF7A66;font-size:13px">2 flags</span></a>
+<a href="S3-Report.dc.html" style="display:flex;justify-content:space-between;align-items:center;background:#171B33;border:1px solid #2A2F4D;border-radius:14px;padding:12px 14px;text-decoration:none;color:#F1EDE4;font-size:14px">1BR · Bedford Ave<span style="color:#4FE0B6;font-size:13px">Looks clean</span></a>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

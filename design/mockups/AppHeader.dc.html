@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>App header</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<header style="width:1280px;height:68px;box-sizing:border-box;padding:0 40px;display:flex;align-items:center;justify-content:space-between;background:#0F1226;border-bottom:1px solid #22274A;font-family:'Instrument Sans',sans-serif;color:#F1EDE4">
+<a href="S1-Home.dc.html" style="display:flex;align-items:center;gap:10px;color:#F1EDE4;text-decoration:none;width:220px">
+<svg width="22" height="26" viewBox="0 0 26 30" fill="none" stroke="#F1EDE4" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M2 10 L13 2 L24 10 Z"></path><rect x="3" y="10" width="20" height="12" rx="2"></rect><path d="M6 22 L5 29 M20 22 L21 29 M3 16 H23"></path></svg>
+<span style="font-size:16px;font-weight:600">[App name]</span>
+</a>
+<nav aria-label="Your move" style="display:flex;align-items:center;gap:4px;font-size:14px">
+<sc-for list="{{ steps }}" as="s" hint-placeholder-count="5">
+<a href="{{ s.href }}" style="{{ s.css }}">{{ s.label }}</a>
+</sc-for>
+</nav>
+<div style="width:220px;display:flex;justify-content:flex-end">
+<a href="S9-Block-Pass.dc.html" style="display:flex;align-items:center;gap:8px;font-size:13px;color:#C9C6D6;text-decoration:none;border:1px solid #2A2F4D;border-radius:999px;padding:7px 12px 7px 8px">
+<span style="width:22px;height:22px;border-radius:50%;background:#8B7BFF;color:#0F1226;font-weight:600;font-size:12px;display:flex;align-items:center;justify-content:center">D</span>Dev · Bilt member</a>
+</div>
+</header>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"step":{"editor":"enum","options":["none","report","building","sign","movein","block"],"default":"report"},"$preview":{"width":1280,"height":68}}'>
+class Component extends DCLogic {
+renderVals() {
+const cur = this.props.step ?? 'report';
+const all = [['report','Report','S3-Report.dc.html'],['building','Building','S4-Building.dc.html'],['sign','Before you sign','S5-Before-Sign.dc.html'],['movein','Move in','S6-Move-In.dc.html'],['block','The block','S7-Block.dc.html']];
+const on = 'color:#0F1226;background:#F1EDE4;text-decoration:none;border-radius:999px;padding:8px 14px;font-weight:600';
+const off = 'color:#C9C6D6;text-decoration:none;border-radius:999px;padding:8px 14px';
+return { steps: all.map(([k,l,h]) => ({ label: l, href: h, css: k === cur ? on : off })) };
+}
+}
+</script>
+</body>
+</html>

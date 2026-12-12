@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>S2b Checking the record</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Instrument+Sans:wght@400;500;600&amp;family=Patrick+Hand&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#4FE0B6}a:hover{color:#8af0d2}
+@keyframes ring{from{transform:scale(.4);opacity:.7}to{transform:scale(1.5);opacity:0}}
+@keyframes scan{0%{top:30px}50%{top:320px}100%{top:30px}}
+@keyframes blink{0%,100%{opacity:.3}50%{opacity:1}}
+.ring{position:absolute;left:50%;top:50%;width:420px;height:420px;margin:-210px 0 0 -210px;border:1.5px solid #4FE0B6;border-radius:50%;animation:ring 3s ease-out infinite}
+.r2{animation-delay:1s}.r3{animation-delay:2s}
+.scan{animation:scan 3.2s ease-in-out infinite}
+.blink{animation:blink 1.2s ease-in-out infinite}
+</style>
+</helmet>
+<div style="width:1280px;height:800px;position:relative;overflow:hidden;background:#0F1226;color:#F1EDE4;font-family:'Instrument Sans',sans-serif">
+<dc-import name="AppHeader" step="none" hint-size="1280px,68px"></dc-import>
+
+<div style="position:absolute;left:300px;top:150px;width:420px;height:420px;display:flex;align-items:center;justify-content:center">
+<div class="ring" aria-hidden="true"></div><div class="ring r2" aria-hidden="true"></div><div class="ring r3" aria-hidden="true"></div>
+<div style="position:relative;width:220px;height:330px">
+<svg viewBox="0 0 220 330" width="220" height="330" aria-hidden="true" fill="none" stroke="#F1EDE4" stroke-width="2" stroke-linejoin="round" style="position:relative;overflow:visible">
+<path d="M96 40 L98 24 M124 40 L122 24" ></path><rect x="92" y="2" width="36" height="22" rx="3" fill="#0F1226"></rect><path d="M90 2 L110 -10 L130 2" fill="#0F1226"></path>
+<rect x="30" y="40" width="160" height="282" fill="#0F1226"></rect><path d="M24 40 H196 M24 48 H196"></path>
+<rect x="52" y="58" width="28" height="24" rx="2" fill="#1C2140"></rect>
+<rect x="96" y="58" width="28" height="24" rx="2" fill="#1C2140"></rect>
+<rect x="140" y="58" width="28" height="24" rx="2" fill="#1C2140"></rect>
+<rect x="52" y="98" width="28" height="24" rx="2" fill="#1C2140"></rect>
+<rect x="96" y="98" width="28" height="24" rx="2" fill="#1C2140"></rect>
+<rect x="140" y="98" width="28" height="24" rx="2" fill="#1C2140"></rect>
+<rect x="52" y="138" width="28" height="24" rx="2" fill="#FFC845" stroke="none"><animate attributeName="opacity" values=".35;1;.35" dur="1.6s" begin="0.0s" repeatCount="indefinite"></animate></rect>
+<rect x="96" y="138" width="28" height="24" rx="2" fill="#FFC845" stroke="none"><animate attributeName="opacity" values=".35;1;.35" dur="1.6s" begin="0.2s" repeatCount="indefinite"></animate></rect>
+<rect x="140" y="138" width="28" height="24" rx="2" fill="#FFC845" stroke="none"><animate attributeName="opacity" values=".35;1;.35" dur="1.6s" begin="0.4s" repeatCount="indefinite"></animate></rect>
+<rect x="52" y="178" width="28" height="24" rx="2" fill="#1C2140"></rect>
+<rect x="96" y="178" width="28" height="24" rx="2" fill="#1C2140"></rect>
+<rect x="140" y="178" width="28" height="24" rx="2" fill="#1C2140"></rect>
+<rect x="52" y="218" width="28" height="24" rx="2" fill="#1C2140"></rect>
+<rect x="96" y="218" width="28" height="24" rx="2" fill="#1C2140"></rect>
+<rect x="140" y="218" width="28" height="24" rx="2" fill="#1C2140"></rect>
+<rect x="52" y="258" width="28" height="24" rx="2" fill="#1C2140"></rect>
+<rect x="96" y="258" width="28" height="24" rx="2" fill="#1C2140"></rect>
+<rect x="140" y="258" width="28" height="24" rx="2" fill="#1C2140"></rect>
+<path d="M30 300 H190" opacity=".5"></path><rect x="96" y="290" width="28" height="32" fill="#1C2140"></rect><path d="M84 322 H136"></path>
+</svg>
+<div class="scan" aria-hidden="true" style="position:absolute;left:-30px;right:-30px;height:2px;background:#4FE0B6;box-shadow:0 0 18px 4px rgba(79,224,182,.55)"></div>
+</div>
+</div>
+
+<div style="position:absolute;left:96px;top:520px">
+<dc-import name="Pidge" pose="look" size="{{ 140 }}" bg="transparent" hint-size="140px,154px"></dc-import>
+</div>
+<div style="position:absolute;left:84px;top:440px;font-family:'Patrick Hand',cursive;font-size:20px;line-height:1.2;color:#0F1226;background:#F1EDE4;border-radius:16px 16px 4px 16px;padding:10px 14px;white-space:nowrap">Hold on, checking<br>with the city...</div>
+
+<div style="position:absolute;left:780px;top:170px;width:400px;display:flex;flex-direction:column;gap:22px">
+<div style="display:flex;flex-direction:column;gap:8px">
+<div style="font-size:13px;color:#A9A8BF">2BR · E 7th St · Apt 4R</div>
+<h1 style="margin:0;font-family:'Instrument Serif',serif;font-weight:400;font-size:44px;line-height:1.05">Reading the building's<br><span style="font-style:italic;color:#4FE0B6">public record</span></h1>
+</div>
+<ol style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px;font-size:16px">
+<li style="display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid #22274A"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="10" fill="#4FE0B6"></circle><path d="M6.5 11.5 L9.5 14.5 L15.5 8" stroke="#0F1226" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg><span style="flex:1">Reading the listing</span><span style="font-size:13px;color:#A9A8BF">4 claims found</span></li>
+<li style="display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid #22274A"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="10" fill="#4FE0B6"></circle><path d="M6.5 11.5 L9.5 14.5 L15.5 8" stroke="#0F1226" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg><span style="flex:1">HPD complaints and violations</span><span style="font-size:13px;color:#A9A8BF">23 records</span></li>
+<li style="display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid #22274A"><span class="blink" aria-hidden="true" style="width:22px;height:22px;border-radius:50%;border:2px solid #4FE0B6;box-sizing:border-box;display:flex;align-items:center;justify-content:center"><span style="width:8px;height:8px;border-radius:50%;background:#4FE0B6"></span></span><span style="flex:1">311 calls near the building</span><span style="font-size:13px;color:#4FE0B6">checking</span></li>
+<li style="display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid #22274A;color:#A9A8BF"><span aria-hidden="true" style="width:22px;height:22px;border-radius:50%;border:2px dashed #3A3F63;box-sizing:border-box"></span><span style="flex:1">DOB permits</span><span style="font-size:13px">next</span></li>
+</ol>
+<a href="S3-Report.dc.html" style="align-self:flex-start;font-size:15px;color:#4FE0B6;text-decoration:none;border-bottom:1px solid #4FE0B6;padding-bottom:2px">See the report when it's ready</a>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

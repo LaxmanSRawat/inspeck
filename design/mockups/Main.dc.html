@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Stack options and recommendation</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1d4ed8}a:hover{color:#1e3a8a}
+.t{width:100%;border-collapse:separate;border-spacing:0;overflow:clip;border:1px solid #d9d6cf;border-radius:10px;font-size:14px;line-height:1.45}
+.t th,.t td{padding:12px 14px;text-align:left;vertical-align:top;border-bottom:1px solid #e7e4dd}
+.t thead th{background:#f1efe9;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#4b4a46;font-weight:600}
+.t tbody tr:last-child th,.t tbody tr:last-child td{border-bottom:0}
+</style>
+</helmet>
+<div style="width:1280px;box-sizing:border-box;padding:56px 64px 64px;background:#fbfaf7;color:#17171a;font-family:Inter,system-ui,sans-serif;display:flex;flex-direction:column;gap:36px">
+<div style="display:flex;flex-direction:column;gap:10px">
+<div style="font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#5b5a55;font-weight:600">EEG/HACK · NYC rental finder · Best UI/UX track</div>
+<h1 style="margin:0;font-family:'Space Grotesk',sans-serif;font-size:52px;line-height:1.05;letter-spacing:-.02em">Pick a stack and a look</h1>
+<p style="margin:0;font-size:18px;line-height:1.5;color:#3d3c38;max-width:900px">Weekend build, hosted on Netlify, with a 3D building view and a zoom-out to the block. Below are the framework, component and 3D/map options with tradeoffs. The four visual directions are the boards to the right, each showing the same listing screen so you can compare like for like.</p>
+</div>
+
+<div style="background:#17171a;color:#f4f3ef;border-radius:14px;padding:28px 32px;display:flex;flex-direction:column;gap:18px">
+<div style="display:flex;align-items:baseline;gap:14px;flex-wrap:wrap">
+<span style="background:#f59e0b;color:#17171a;font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:5px 10px;border-radius:6px">Recommended</span>
+<h2 style="margin:0;font-family:'Space Grotesk',sans-serif;font-size:28px">Next.js + Tailwind + shadcn/ui + Mapbox GL, styled as Civic Record</h2>
+</div>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;font-size:15px;line-height:1.5">
+<div style="display:flex;flex-direction:column;gap:6px"><strong style="color:#fcd34d">One repo, keys stay secret</strong><span style="color:#d6d4ce">Next.js route handlers call String, Bilt and NYC Open Data on the server, so no API key ships to the browser. Next.js 16 deploys on Netlify with no adapter setup.</span></div>
+<div style="display:flex;flex-direction:column;gap:6px"><strong style="color:#fcd34d">Polish you own</strong><span style="color:#d6d4ce">shadcn/ui copies accessible Radix components into the repo, so they take any of the four looks fully. Motion handles the building-to-block transition.</span></div>
+<div style="display:flex;flex-direction:column;gap:6px"><strong style="color:#fcd34d">One continuous 3D camera</strong><span style="color:#d6d4ce">Mapbox fill-extrusion can stack one segment per floor (base and height per feature), colored by complaints. Then flyTo pulls back to the block guide in the same map.</span></div>
+</div>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:14px">
+<h2 style="margin:0;font-family:'Space Grotesk',sans-serif;font-size:24px">1. App framework</h2>
+<table class="t">
+<thead><tr><th scope="col" style="width:24%">Option</th><th scope="col" style="width:30%">Good for</th><th scope="col" style="width:30%">Watch out</th><th scope="col" style="width:16%">Verdict</th></tr></thead>
+<tbody>
+<tr><th scope="row" style="font-weight:600;background:#fff8e6">Next.js 16 + Tailwind v4 + shadcn/ui</th><td style="background:#fff8e6">Server routes for API keys, huge example base, first-class on Netlify</td><td style="background:#fff8e6">Load the map and 3D client-only to avoid SSR errors</td><td style="background:#fff8e6;font-weight:600">Recommended</td></tr>
+<tr><th scope="row" style="font-weight:600">Vite + React + Tailwind + shadcn/ui</th><td>Fastest dev loop, simplest model, pure single-page app</td><td>Keys need a separate Netlify Functions folder; no server-rendered share previews</td><td>Strong fallback</td></tr>
+<tr><th scope="row" style="font-weight:600">SvelteKit + Threlte + Bits UI</th><td>Least code, lovely built-in transitions</td><td>Smaller ecosystem, fewer Mapbox and 3D examples to lean on</td><td>Only if you already know Svelte</td></tr>
+<tr><th scope="row" style="font-weight:600">Astro + React islands</th><td>Very fast content pages</td><td>Made for content sites, awkward for a stateful app flow</td><td>Skip</td></tr>
+</tbody>
+</table>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:14px">
+<h2 style="margin:0;font-family:'Space Grotesk',sans-serif;font-size:24px">2. Component library</h2>
+<table class="t">
+<thead><tr><th scope="col" style="width:24%">Option</th><th scope="col" style="width:30%">Good for</th><th scope="col" style="width:30%">Watch out</th><th scope="col" style="width:16%">Verdict</th></tr></thead>
+<tbody>
+<tr><th scope="row" style="font-weight:600;background:#fff8e6">shadcn/ui (Radix + Tailwind)</th><td style="background:#fff8e6">Accessible, you own the code, restyles to any direction</td><td style="background:#fff8e6">You assemble some pieces (charts, steppers) yourself</td><td style="background:#fff8e6;font-weight:600">Recommended</td></tr>
+<tr><th scope="row" style="font-weight:600">Mantine</th><td>Batteries included: dates, notifications, spotlight search</td><td>Harder to make it look custom, which judges notice</td><td>Good if short on time</td></tr>
+<tr><th scope="row" style="font-weight:600">HeroUI</th><td>Pretty defaults with motion built in</td><td>Looks like every HeroUI app unless reworked</td><td>Maybe</td></tr>
+<tr><th scope="row" style="font-weight:600">Radix Themes</th><td>Consistent, accessible, low effort</td><td>Fewer components, less distinctive look</td><td>Maybe</td></tr>
+</tbody>
+</table>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:14px">
+<h2 style="margin:0;font-family:'Space Grotesk',sans-serif;font-size:24px">3. 3D building and block map</h2>
+<table class="t">
+<thead><tr><th scope="col" style="width:24%">Option</th><th scope="col" style="width:30%">Good for</th><th scope="col" style="width:30%">Watch out</th><th scope="col" style="width:16%">Verdict</th></tr></thead>
+<tbody>
+<tr><th scope="row" style="font-weight:600;background:#fff8e6">Mapbox GL JS v3</th><td style="background:#fff8e6">Real NYC 3D buildings, per-floor extrusions, lit Standard style, smooth flyTo to the block</td><td style="background:#fff8e6">Needs an access token; free tier covers a hackathon demo easily</td><td style="background:#fff8e6;font-weight:600">Recommended</td></tr>
+<tr><th scope="row" style="font-weight:600">react-three-fiber + drei</th><td>Exploded "cutaway" building with hover per floor, full art control</td><td>You model the building (a stack of boxes is enough); separate from the map</td><td>Add if time allows</td></tr>
+<tr><th scope="row" style="font-weight:600">MapLibre GL + OpenFreeMap</th><td>Free and open, no token, nearly the same API</td><td>Plainer styles, no built-in lighting or 3D landmarks</td><td>Fallback</td></tr>
+<tr><th scope="row" style="font-weight:600">deck.gl overlay</th><td>Hexbin or heatmap of 311 calls across the block</td><td>Another library to learn this weekend</td><td>Optional layer</td></tr>
+<tr><th scope="row" style="font-weight:600">Google Photorealistic 3D Tiles</th><td>Biggest wow factor</td><td>Heavy, needs billing, hard to color by floor</td><td>Skip</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1840}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

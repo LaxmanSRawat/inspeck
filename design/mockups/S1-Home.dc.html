@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>S1 Home and sign in</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Instrument+Sans:wght@400;500;600&amp;family=Patrick+Hand&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#4FE0B6}a:hover{color:#8af0d2}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(79,224,182,.6)}70%{box-shadow:0 0 0 10px rgba(79,224,182,0)}}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.dot{animation:pulse 2s infinite}
+.rise{animation:rise .8s ease-out both}
+.d2{animation-delay:.15s}.d3{animation-delay:.3s}
+</style>
+</helmet>
+<div style="width:1280px;height:800px;position:relative;overflow:hidden;background:#0F1226;color:#F1EDE4;font-family:'Instrument Sans',sans-serif">
+<div style="position:absolute;left:0;right:0;bottom:0">
+<dc-import name="Skyline" hint-size="1280px,360px"></dc-import>
+</div>
+
+<header style="position:absolute;left:56px;right:56px;top:28px;display:flex;align-items:center;justify-content:space-between">
+<div style="display:flex;align-items:center;gap:10px">
+<svg width="26" height="30" viewBox="0 0 26 30" fill="none" stroke="#F1EDE4" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M2 10 L13 2 L24 10 Z"></path><rect x="3" y="10" width="20" height="12" rx="2"></rect><path d="M6 22 L5 29 M20 22 L21 29 M3 16 H23"></path></svg>
+<span style="font-size:18px;font-weight:600;letter-spacing:-.01em">[App name]</span>
+</div>
+<nav style="display:flex;align-items:center;gap:28px;font-size:15px">
+<a href="S7-Block.dc.html" style="color:#C9C6D6;text-decoration:none">Neighborhoods</a>
+<a href="S9-Block-Pass.dc.html" style="color:#C9C6D6;text-decoration:none">Block Pass</a>
+<a href="S2-Paste.dc.html" style="color:#F1EDE4;text-decoration:none;border:1px solid #3A3F63;border-radius:999px;padding:9px 18px">Sign in</a>
+</nav>
+</header>
+
+<div style="position:absolute;left:0;right:0;top:92px;display:flex;flex-direction:column;align-items:center;gap:20px;text-align:center">
+<div class="rise" style="display:flex;align-items:center;gap:10px;font-size:13px;color:#C9C6D6;border:1px solid #2A2F4D;border-radius:999px;padding:7px 14px">
+<span class="dot" style="width:8px;height:8px;border-radius:50%;background:#4FE0B6"></span>Live from NYC Open Data · HPD · 311 · DOB
+</div>
+<h1 class="rise d2" style="margin:0;font-family:'Instrument Serif',serif;font-weight:400;font-size:72px;line-height:1.02;letter-spacing:-.01em">Moving to New York?<br><span style="font-style:italic;color:#4FE0B6">We've got your back.</span></h1>
+<p class="rise d3" style="margin:0;font-size:18px;line-height:1.5;color:#C9C6D6;max-width:620px">Paste any listing. We check its claims against city records, show you the building floor by floor, and walk you around the block before you sign.</p>
+<div class="rise d3" style="display:flex;gap:12px;margin-top:6px">
+<a href="S2-Paste.dc.html" style="display:flex;align-items:center;gap:10px;background:#4FE0B6;color:#0F1226;text-decoration:none;font-weight:600;font-size:16px;border-radius:999px;padding:14px 24px">Sign in with Bilt
+<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#0F1226" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 8 H13 M9 4 L13 8 L9 12"></path></svg></a>
+<a href="S2c-Search.dc.html" style="display:flex;align-items:center;color:#F1EDE4;text-decoration:none;font-size:16px;border:1px solid #3A3F63;border-radius:999px;padding:14px 22px">Browse a neighborhood</a>
+</div>
+</div>
+
+<div style="position:absolute;left:8px;top:592px">
+<dc-import name="Pidge" pose="wave" size="{{ 92 }}" bg="transparent" hint-size="92px,101px"></dc-import>
+</div>
+<div style="position:absolute;left:40px;top:508px;font-family:'Patrick Hand',cursive;font-size:20px;line-height:1.2;color:#0F1226;background:#F1EDE4;border-radius:16px 16px 16px 4px;white-space:nowrap;padding:10px 14px">First NYC lease?<br>Stick with me.</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

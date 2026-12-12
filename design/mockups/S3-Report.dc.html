@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>S3 Listing report</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Instrument+Sans:wght@400;500;600&amp;family=Patrick+Hand&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#4FE0B6}a:hover{color:#8af0d2}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes draw{from{stroke-dashoffset:264}to{stroke-dashoffset:100}}
+.rise{animation:rise .6s ease-out both}
+.claims li{animation:rise .6s ease-out both}
+.claims li:nth-child(2){animation-delay:.15s}.claims li:nth-child(3){animation-delay:.3s}.claims li:nth-child(4){animation-delay:.45s}
+.ring{animation:draw 1.4s ease-out both}
+</style>
+</helmet>
+<div style="width:1280px;height:800px;position:relative;overflow:hidden;background:#0F1226;color:#F1EDE4;font-family:'Instrument Sans',sans-serif">
+<dc-import name="AppHeader" step="report" hint-size="1280px,68px"></dc-import>
+<div style="position:absolute;left:40px;top:100px;width:440px;display:flex;flex-direction:column;gap:18px">
+<div style="height:270px;background:#171B33;border:1px solid #2A2F4D;border-radius:20px;display:flex;align-items:flex-end;justify-content:center;position:relative;overflow:hidden">
+<div style="position:absolute;left:0;right:0;bottom:22px;height:1.5px;background:#3A3F63"></div>
+<div style="margin-bottom:22px"><svg viewBox="0 0 220 330" width="150" height="225" aria-hidden="true" fill="none" stroke="#F1EDE4" stroke-width="2" stroke-linejoin="round" style="position:relative">
+<path d="M96 40 L98 24 M124 40 L122 24" ></path><rect x="92" y="2" width="36" height="22" rx="3" fill="#0F1226"></rect><path d="M90 2 L110 -10 L130 2" fill="#0F1226"></path>
+<rect x="30" y="40" width="160" height="282" fill="#0F1226"></rect><path d="M24 40 H196 M24 48 H196"></path>
+<rect x="52" y="58" width="28" height="24" rx="2" fill="#1C2140"></rect>
+<rect x="96" y="58" width="28" height="24" rx="2" fill="#1C2140"></rect>
+<rect x="140" y="58" width="28" height="24" rx="2" fill="#1C2140"></rect>
+<rect x="52" y="98" width="28" height="24" rx="2" fill="#1C2140"></rect>
+<rect x="96" y="98" width="28" height="24" rx="2" fill="#1C2140"></rect>
+<rect x="140" y="98" width="28" height="24" rx="2" fill="#1C2140"></rect>
+<rect x="52" y="138" width="28" height="24" rx="2" fill="#FFC845" stroke="none"><animate attributeName="opacity" values=".35;1;.35" dur="1.6s" begin="0.0s" repeatCount="indefinite"></animate></rect>
+<rect x="96" y="138" width="28" height="24" rx="2" fill="#FFC845" stroke="none"><animate attributeName="opacity" values=".35;1;.35" dur="1.6s" begin="0.2s" repeatCount="indefinite"></animate></rect>
+<rect x="140" y="138" width="28" height="24" rx="2" fill="#FFC845" stroke="none"><animate attributeName="opacity" values=".35;1;.35" dur="1.6s" begin="0.4s" repeatCount="indefinite"></animate></rect>
+<rect x="52" y="178" width="28" height="24" rx="2" fill="#1C2140"></rect>
+<rect x="96" y="178" width="28" height="24" rx="2" fill="#1C2140"></rect>
+<rect x="140" y="178" width="28" height="24" rx="2" fill="#1C2140"></rect>
+<rect x="52" y="218" width="28" height="24" rx="2" fill="#1C2140"></rect>
+<rect x="96" y="218" width="28" height="24" rx="2" fill="#1C2140"></rect>
+<rect x="140" y="218" width="28" height="24" rx="2" fill="#1C2140"></rect>
+<rect x="52" y="258" width="28" height="24" rx="2" fill="#1C2140"></rect>
+<rect x="96" y="258" width="28" height="24" rx="2" fill="#1C2140"></rect>
+<rect x="140" y="258" width="28" height="24" rx="2" fill="#1C2140"></rect>
+<path d="M30 300 H190" opacity=".5"></path><rect x="96" y="290" width="28" height="32" fill="#1C2140"></rect><path d="M84 322 H136"></path>
+</svg></div>
+<span style="position:absolute;left:14px;top:14px;font-size:12px;color:#A9A8BF;border:1px solid #3A3F63;border-radius:999px;padding:5px 10px">Sample listing · from StreetEasy</span>
+</div>
+<div style="display:flex;flex-direction:column;gap:4px">
+<div style="display:flex;align-items:baseline;gap:12px"><span style="font-family:'Instrument Serif',serif;font-size:40px">$3,850</span><span style="font-size:15px;color:#A9A8BF">/ month · 2BR · 1BA · 4th floor</span></div>
+<div style="font-size:14px;color:#C9C6D6;display:flex;align-items:center;gap:8px"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#FFC845" stroke-width="1.8" aria-hidden="true"><path d="M8 2 L10 6 L14 6.5 L11 9.5 L12 14 L8 11.5 L4 14 L5 9.5 L2 6.5 L6 6 Z"></path></svg>Paying with Bilt here earns about [N] points a year</div>
+</div>
+<div style="display:flex;align-items:center;gap:18px;background:#171B33;border:1px solid #2A2F4D;border-radius:20px;padding:16px 18px">
+<svg width="84" height="84" viewBox="0 0 100 100" role="img" aria-label="Building score 62 out of 100"><circle cx="50" cy="50" r="42" fill="none" stroke="#22274A" stroke-width="9"></circle><circle class="ring" cx="50" cy="50" r="42" fill="none" stroke="#FFC845" stroke-width="9" stroke-linecap="round" stroke-dasharray="264" stroke-dashoffset="100" transform="rotate(-90 50 50)"></circle><text x="50" y="58" text-anchor="middle" fill="#F1EDE4" font-size="26" font-family="Instrument Sans, sans-serif">62</text></svg>
+<div style="display:flex;flex-direction:column;gap:4px"><strong style="font-size:17px;font-weight:600">Building score: fair</strong><span style="font-size:14px;color:#A9A8BF;line-height:1.4">Heat is the weak spot. No hazardous violations open.</span><a href="#" style="font-size:13px;text-decoration:none">See all 23 source records</a></div>
+</div>
+</div>
+
+<div style="position:absolute;left:40px;top:628px">
+<dc-import name="Pidge" pose="clipboard" size="{{ 110 }}" bg="transparent" hint-size="110px,121px"></dc-import>
+</div>
+<div style="position:absolute;left:164px;top:650px;font-family:'Patrick Hand',cursive;font-size:20px;line-height:1.2;color:#0F1226;background:#F1EDE4;border-radius:16px 16px 16px 4px;padding:10px 14px;white-space:nowrap">Ask about the heat<br>before you sign.</div>
+<div style="position:absolute;left:530px;top:100px;width:710px;display:flex;flex-direction:column;gap:16px">
+<h1 class="rise" style="margin:0;font-family:'Instrument Serif',serif;font-weight:400;font-size:44px;line-height:1.05">2 of 4 claims <span style="font-style:italic;color:#FF7A66">don't hold up.</span></h1>
+<ul class="claims" style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px">
+<li style="display:flex;gap:14px;align-items:flex-start;background:#1E1A2E;border:1px solid #5A3340;border-radius:16px;padding:14px 16px"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" aria-hidden="true"><circle cx="13" cy="13" r="12" fill="#FF7A66"></circle><path d="M9 9 L17 17 M17 9 L9 17" stroke="#0F1226" stroke-width="2.4" stroke-linecap="round"></path></svg><div style="flex:1;display:flex;flex-direction:column;gap:3px"><strong style="font-size:17px;font-weight:600">"Heat is never an issue"</strong><span style="font-size:13px;color:#A9A8BF">HPD · 9 heat and hot water complaints last winter, 5 of them on floor 4</span><div style="margin-top:8px;font-size:14px;line-height:1.45;color:#F1EDE4;background:#0F1226;border-radius:10px;padding:10px 12px"><span style="color:#FFC845">What this means: </span>Your floor files the most heat complaints. Ask how the boiler was fixed and get it in writing.</div></div></li><li style="display:flex;gap:14px;align-items:flex-start;background:#1E1A2E;border:1px solid #5A3340;border-radius:16px;padding:14px 16px"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" aria-hidden="true"><circle cx="13" cy="13" r="12" fill="#FF7A66"></circle><path d="M9 9 L17 17 M17 9 L9 17" stroke="#0F1226" stroke-width="2.4" stroke-linecap="round"></path></svg><div style="flex:1;display:flex;flex-direction:column;gap:3px"><strong style="font-size:17px;font-weight:600">"Quiet block"</strong><span style="font-size:13px;color:#A9A8BF">311 · 46 noise complaints within one block in 12 months</span><div style="margin-top:8px;font-size:14px;line-height:1.45;color:#F1EDE4;background:#0F1226;border-radius:10px;padding:10px 12px"><span style="color:#FFC845">What this means: </span>Mostly late-night noise from the bars on the corner. Bedrooms face the street.</div></div></li><li style="display:flex;gap:14px;align-items:flex-start;background:#171B33;border:1px solid #2A2F4D;border-radius:16px;padding:14px 16px"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" aria-hidden="true"><circle cx="13" cy="13" r="11.5" stroke="#A9A8BF" stroke-width="1.6" stroke-dasharray="3 3"></circle><path d="M10.5 10.5 Q10.5 7.5 13 7.5 Q15.5 7.5 15.5 10 Q15.5 12 13 13 V15 M13 18 V18.5" stroke="#C9C6D6" stroke-width="2" stroke-linecap="round"></path></svg><div style="flex:1;display:flex;flex-direction:column;gap:3px"><strong style="font-size:17px;font-weight:600">"Newly renovated"</strong><span style="font-size:13px;color:#A9A8BF">DOB · no alteration permit filed since 2014</span></div></li><li style="display:flex;gap:14px;align-items:flex-start;background:#171B33;border:1px solid #2A2F4D;border-radius:16px;padding:14px 16px"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" aria-hidden="true"><circle cx="13" cy="13" r="12" fill="#4FE0B6"></circle><path d="M8 13.5 L11.5 17 L18.5 9.5" stroke="#0F1226" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg><div style="flex:1;display:flex;flex-direction:column;gap:3px"><strong style="font-size:17px;font-weight:600">"No violations"</strong><span style="font-size:13px;color:#A9A8BF">HPD · 0 open Class C (immediately hazardous) violations</span></div></li>
+</ul>
+<div style="display:flex;gap:10px;align-items:center">
+<a href="S4-Building.dc.html" style="display:flex;align-items:center;gap:8px;background:#4FE0B6;color:#0F1226;text-decoration:none;font-weight:600;font-size:15px;border-radius:999px;padding:13px 20px">See it floor by floor
+<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#0F1226" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 8 H13 M9 4 L13 8 L9 12"></path></svg></a>
+<a href="#" style="color:#F1EDE4;text-decoration:none;font-size:15px;border:1px solid #3A3F63;border-radius:999px;padding:12px 18px">Share with roommates</a>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

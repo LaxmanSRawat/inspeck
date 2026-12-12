@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mascot sheet</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width:1280px;height:360px;box-sizing:border-box;padding:40px 48px;background:#0F1226;color:#F1EDE4;font-family:'Instrument Sans',sans-serif;display:flex;flex-direction:column;gap:28px">
+<div style="display:flex;align-items:baseline;gap:16px"><h1 style="margin:0;font-family:'Instrument Serif',serif;font-weight:400;font-size:40px">Pidge, <span style="font-style:italic;color:#4FE0B6">your NYC sidekick</span></h1><span style="font-size:15px;color:#A9A8BF">A city pigeon who's seen every bad lease in town. One pose per job.</span></div>
+<div style="display:flex;justify-content:space-between"><div style="display:flex;flex-direction:column;align-items:center;gap:10px;width:150px">
+<dc-import name="Pidge" pose="wave" size="{{ 130 }}" hint-size="130px,143px"></dc-import>
+<span style="font-size:16px;font-weight:600">Hello</span><span style="font-size:13px;color:#A9A8BF;text-align:center">Home</span></div><div style="display:flex;flex-direction:column;align-items:center;gap:10px;width:150px">
+<dc-import name="Pidge" pose="look" size="{{ 130 }}" hint-size="130px,143px"></dc-import>
+<span style="font-size:16px;font-weight:600">Checking</span><span style="font-size:13px;color:#A9A8BF;text-align:center">Loading</span></div><div style="display:flex;flex-direction:column;align-items:center;gap:10px;width:150px">
+<dc-import name="Pidge" pose="clipboard" size="{{ 130 }}" hint-size="130px,143px"></dc-import>
+<span style="font-size:16px;font-weight:600">Fact-check</span><span style="font-size:13px;color:#A9A8BF;text-align:center">Report, Before you sign</span></div><div style="display:flex;flex-direction:column;align-items:center;gap:10px;width:150px">
+<dc-import name="Pidge" pose="hardhat" size="{{ 130 }}" hint-size="130px,143px"></dc-import>
+<span style="font-size:16px;font-weight:600">Inspector</span><span style="font-size:13px;color:#A9A8BF;text-align:center">Building</span></div><div style="display:flex;flex-direction:column;align-items:center;gap:10px;width:150px">
+<dc-import name="Pidge" pose="box" size="{{ 130 }}" hint-size="130px,143px"></dc-import>
+<span style="font-size:16px;font-weight:600">Moving day</span><span style="font-size:13px;color:#A9A8BF;text-align:center">Move-in bundle</span></div><div style="display:flex;flex-direction:column;align-items:center;gap:10px;width:150px">
+<dc-import name="Pidge" pose="map" size="{{ 130 }}" hint-size="130px,143px"></dc-import>
+<span style="font-size:16px;font-weight:600">Explorer</span><span style="font-size:13px;color:#A9A8BF;text-align:center">Paste, Block</span></div><div style="display:flex;flex-direction:column;align-items:center;gap:10px;width:150px">
+<dc-import name="Pidge" pose="pass" size="{{ 130 }}" hint-size="130px,143px"></dc-import>
+<span style="font-size:16px;font-weight:600">Passport</span><span style="font-size:13px;color:#A9A8BF;text-align:center">Quests</span></div></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":360}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

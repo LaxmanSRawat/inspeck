@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>S8 Quests</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Instrument+Sans:wght@400;500;600&amp;family=Patrick+Hand&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#4FE0B6}a:hover{color:#8af0d2}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes ping{0%{transform:scale(1);opacity:.7}100%{transform:scale(2.6);opacity:0}}
+.rise{animation:rise .6s ease-out both}
+.ping{animation:ping 1.8s ease-out infinite}
+</style>
+</helmet>
+<div style="width:1280px;height:800px;position:relative;overflow:hidden;background:#0F1226;color:#F1EDE4;font-family:'Instrument Sans',sans-serif">
+<div style="position:absolute;left:0;right:0;bottom:0">
+<dc-import name="Skyline" fade="{{ 0.16 }}" hint-size="1280px,360px"></dc-import>
+</div>
+<dc-import name="AppHeader" step="block" hint-size="1280px,68px"></dc-import>
+<div style="position:absolute;left:40px;top:96px;width:820px;display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;align-items:baseline;justify-content:space-between"><h1 class="rise" style="margin:0;font-family:'Instrument Serif',serif;font-weight:400;font-size:44px;line-height:1.05">Quests for <span style="font-style:italic;color:#4FE0B6">your first month</span></h1><span style="font-size:14px;color:#A9A8BF">1 stamp · 3 to go</span></div>
+<ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px"><li style="background:#171B33;border:1px solid #2A2F4D;border-radius:20px;padding:16px 20px;display:flex;align-items:center;gap:20px">
+<div style="flex:1;display:flex;flex-direction:column;gap:5px"><span style="font-size:18px;font-weight:600">Try 3 spots on your block</span><span style="font-size:14px;color:#A9A8BF">Eat at any Bilt Dining partner within two blocks</span><span style="font-size:13px;color:#FFC845">1 of 3 done</span></div>
+<div style="display:flex;gap:10px"><div style="width:88px;height:88px;border-radius:50%;border:3px solid #FF7A66;color:#FF7A66;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;transform:rotate(-8deg);font-size:11px;letter-spacing:.06em;text-transform:uppercase;font-weight:600;box-sizing:border-box"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="#FF7A66" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 13 H24 Q23 22 14 23 Q5 22 4 13 Z M9 4 L12 12 M15 3 L16 12"></path></svg>Ramen</div><div style="width:88px;height:88px;border-radius:50%;border:2px dashed #3A3F63;color:#6B6F9A;display:flex;align-items:center;justify-content:center;font-size:11px;letter-spacing:.06em;text-transform:uppercase;box-sizing:border-box">2</div><div style="width:88px;height:88px;border-radius:50%;border:2px dashed #3A3F63;color:#6B6F9A;display:flex;align-items:center;justify-content:center;font-size:11px;letter-spacing:.06em;text-transform:uppercase;box-sizing:border-box">3</div></div>
+<a href="#" style="flex:none;font-size:14px;font-weight:600;color:#0F1226;background:#4FE0B6;text-decoration:none;border-radius:999px;padding:10px 16px">Check in</a></li><li style="background:#171B33;border:1px solid #2A2F4D;border-radius:20px;padding:16px 20px;display:flex;align-items:center;gap:20px">
+<div style="flex:1;display:flex;flex-direction:column;gap:5px"><span style="font-size:18px;font-weight:600">Find your laundromat</span><span style="font-size:14px;color:#A9A8BF">Walk there once and check in with your location</span><span style="font-size:13px;color:#FFC845">Not started</span></div>
+<div style="display:flex;gap:10px"><div style="width:88px;height:88px;border-radius:50%;border:2px dashed #3A3F63;color:#6B6F9A;display:flex;align-items:center;justify-content:center;font-size:11px;letter-spacing:.06em;text-transform:uppercase;box-sizing:border-box">Wash</div></div>
+<a href="#" style="flex:none;font-size:14px;font-weight:600;color:#0F1226;background:#4FE0B6;text-decoration:none;border-radius:999px;padding:10px 16px">Check in</a></li><li style="background:#171B33;border:1px solid #2A2F4D;border-radius:20px;padding:16px 20px;display:flex;align-items:center;gap:20px">
+<div style="flex:1;display:flex;flex-direction:column;gap:5px"><span style="font-size:18px;font-weight:600">Meet your bodega</span><span style="font-size:14px;color:#A9A8BF">Every New Yorker has one. Find yours.</span><span style="font-size:13px;color:#FFC845">Not started</span></div>
+<div style="display:flex;gap:10px"><div style="width:88px;height:88px;border-radius:50%;border:2px dashed #3A3F63;color:#6B6F9A;display:flex;align-items:center;justify-content:center;font-size:11px;letter-spacing:.06em;text-transform:uppercase;box-sizing:border-box">Bodega</div></div>
+<a href="#" style="flex:none;font-size:14px;font-weight:600;color:#0F1226;background:#4FE0B6;text-decoration:none;border-radius:999px;padding:10px 16px">Check in</a></li><li style="opacity:.55;background:#171B33;border:1px solid #2A2F4D;border-radius:20px;padding:16px 20px;display:flex;align-items:center;gap:20px">
+<div style="flex:1;display:flex;flex-direction:column;gap:5px"><span style="font-size:18px;font-weight:600">8 more quests</span><span style="font-size:14px;color:#A9A8BF">Rooftops, the park, the late-night slice spot and more</span><span style="font-size:13px;color:#FFC845">Unlocks with Block Pass</span></div>
+<div style="display:flex;gap:10px"><div style="width:88px;height:88px;border-radius:50%;border:2px dashed #3A3F63;color:#6B6F9A;display:flex;align-items:center;justify-content:center;font-size:11px;letter-spacing:.06em;text-transform:uppercase;box-sizing:border-box">Locked</div></div>
+<a href="S9-Block-Pass.dc.html" style="flex:none;font-size:14px;color:#F1EDE4;border:1px solid #3A3F63;text-decoration:none;border-radius:999px;padding:9px 16px">Unlock</a></li></ul>
+</div>
+<div style="position:absolute;right:40px;top:96px;width:320px;display:flex;flex-direction:column;align-items:center;gap:14px">
+<div style="width:320px;height:200px;border-radius:20px;background:#3B2A3F;border:1px solid #5A4560;box-sizing:border-box;padding:20px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden">
+<svg width="320" height="200" viewBox="0 0 320 200" aria-hidden="true" style="position:absolute;inset:0"><path d="M0 160 H40 V120 H70 V140 H95 V90 H120 V60 H128 V90 H150 V130 H180 V110 H210 V150 H240 V100 H270 V160 H320" fill="none" stroke="#F1EDE4" stroke-width="1.2" opacity=".35"></path></svg>
+<span style="position:relative;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#E6C9A8">Block Passport</span>
+<span style="position:relative;font-family:'Instrument Serif',serif;font-size:28px;color:#F1EDE4">Dev · E 7th St</span>
+<span style="position:relative;font-size:12px;color:#E6C9A8">Issued on move-in day</span>
+</div>
+<dc-import name="Pidge" pose="pass" size="{{ 150 }}" bg="transparent" hint-size="150px,165px"></dc-import>
+<div style="font-family:'Patrick Hand',cursive;font-size:20px;line-height:1.2;color:#0F1226;background:#F1EDE4;border-radius:16px;padding:10px 14px;text-align:center">Every stamp is a place<br>you can call yours.</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

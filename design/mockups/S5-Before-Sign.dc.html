@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>S5 Before you sign</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Instrument+Sans:wght@400;500;600&amp;family=Patrick+Hand&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#4FE0B6}a:hover{color:#8af0d2}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes ping{0%{transform:scale(1);opacity:.7}100%{transform:scale(2.6);opacity:0}}
+.rise{animation:rise .6s ease-out both}
+.ping{animation:ping 1.8s ease-out infinite}
+</style>
+</helmet>
+<div style="width:1280px;height:800px;position:relative;overflow:hidden;background:#0F1226;color:#F1EDE4;font-family:'Instrument Sans',sans-serif">
+<div style="position:absolute;left:0;right:0;bottom:0">
+<dc-import name="Skyline" fade="{{ 0.16 }}" hint-size="1280px,360px"></dc-import>
+</div>
+<dc-import name="AppHeader" step="sign" hint-size="1280px,68px"></dc-import>
+<div style="position:absolute;left:40px;top:100px;width:640px;display:flex;flex-direction:column;gap:16px">
+<h1 class="rise" style="margin:0;font-family:'Instrument Serif',serif;font-weight:400;font-size:44px;line-height:1.05">Before you sign, <span style="font-style:italic;color:#4FE0B6">ask these.</span></h1>
+<p style="margin:0;font-size:15px;color:#A9A8BF">Written from this building's own record, so the broker can't brush them off.</p>
+<ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px">
+<li style="background:#171B33;border:1px solid #2A2F4D;border-radius:16px;padding:16px 18px;display:flex;gap:14px;align-items:flex-start">
+<span style="font-size:12px;color:#FF7A66;border:1px solid #FF7A66;border-radius:999px;padding:3px 9px;flex:none;margin-top:2px">HPD</span>
+<p style="margin:0;flex:1;font-size:16px;line-height:1.45">There were 9 heat complaints last winter, 5 of them on floor 4. What was fixed, and can that go in the lease?</p>
+<button aria-label="Copy question" style="flex:none;width:36px;height:36px;border-radius:10px;border:1px solid #3A3F63;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#C9C6D6" stroke-width="1.6" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"></rect><path d="M11 5 V3 a1 1 0 0 0 -1 -1 H3 a1 1 0 0 0 -1 1 V10 a1 1 0 0 0 1 1 H5"></path></svg></button>
+</li><li style="background:#171B33;border:1px solid #2A2F4D;border-radius:16px;padding:16px 18px;display:flex;gap:14px;align-items:flex-start">
+<span style="font-size:12px;color:#FFC845;border:1px solid #FFC845;border-radius:999px;padding:3px 9px;flex:none;margin-top:2px">DOB</span>
+<p style="margin:0;flex:1;font-size:16px;line-height:1.45">The listing says newly renovated, but no permit has been filed since 2014. What work was done, and by whom?</p>
+<button aria-label="Copy question" style="flex:none;width:36px;height:36px;border-radius:10px;border:1px solid #3A3F63;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#C9C6D6" stroke-width="1.6" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"></rect><path d="M11 5 V3 a1 1 0 0 0 -1 -1 H3 a1 1 0 0 0 -1 1 V10 a1 1 0 0 0 1 1 H5"></path></svg></button>
+</li><li style="background:#171B33;border:1px solid #2A2F4D;border-radius:16px;padding:16px 18px;display:flex;gap:14px;align-items:flex-start">
+<span style="font-size:12px;color:#8B7BFF;border:1px solid #8B7BFF;border-radius:999px;padding:3px 9px;flex:none;margin-top:2px">311</span>
+<p style="margin:0;flex:1;font-size:16px;line-height:1.45">The bedrooms face E 7th St, which logged 46 noise complaints this year. Is there a unit that faces the back?</p>
+<button aria-label="Copy question" style="flex:none;width:36px;height:36px;border-radius:10px;border:1px solid #3A3F63;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#C9C6D6" stroke-width="1.6" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"></rect><path d="M11 5 V3 a1 1 0 0 0 -1 -1 H3 a1 1 0 0 0 -1 1 V10 a1 1 0 0 0 1 1 H5"></path></svg></button>
+</li>
+</ul>
+<div style="display:flex;gap:10px">
+<button style="font:inherit;font-size:15px;font-weight:600;background:#F1EDE4;color:#0F1226;border:0;border-radius:999px;padding:12px 20px;cursor:pointer">Copy all three</button>
+<button style="font:inherit;font-size:15px;background:transparent;color:#F1EDE4;border:1px solid #3A3F63;border-radius:999px;padding:12px 20px;cursor:pointer">Email to the broker</button>
+</div>
+</div>
+
+<div style="position:absolute;right:40px;top:100px;width:520px;display:flex;flex-direction:column;gap:14px">
+<div style="background:#171B33;border:1px solid #2A2F4D;border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:10px">
+<strong style="font-family:'Instrument Serif',serif;font-weight:400;font-size:28px">Is $3,850 fair?</strong>
+<span style="font-size:14px;color:#A9A8BF">12 similar 2BRs within half a mile (sample data)</span>
+<svg viewBox="0 0 500 130" width="500" height="130" role="img" aria-label="Rent of 12 similar 2 bedroom listings nearby, from 3,300 to 4,400 dollars. This listing is 3,850, above the 3,700 median.">
+<path d="M20 60 H480" stroke="#2A2F4D" stroke-width="2"></path>
+<path d="M197 28 V92" stroke="#A9A8BF" stroke-dasharray="3 4"></path><text x="197" y="112" text-anchor="middle" fill="#A9A8BF" font-size="12" font-family="Instrument Sans, sans-serif">median $3,700</text>
+<circle cx="55" cy="57" r="7" fill="#3A3F63" stroke="#6B6F9A"></circle><circle cx="98" cy="68" r="7" fill="#3A3F63" stroke="#6B6F9A"></circle><circle cx="119" cy="67" r="7" fill="#3A3F63" stroke="#6B6F9A"></circle><circle cx="144" cy="54" r="7" fill="#3A3F63" stroke="#6B6F9A"></circle><circle cx="162" cy="61" r="7" fill="#3A3F63" stroke="#6B6F9A"></circle><circle cx="179" cy="69" r="7" fill="#3A3F63" stroke="#6B6F9A"></circle><circle cx="197" cy="65" r="7" fill="#3A3F63" stroke="#6B6F9A"></circle><circle cx="204" cy="70" r="7" fill="#3A3F63" stroke="#6B6F9A"></circle><circle cx="232" cy="68" r="7" fill="#3A3F63" stroke="#6B6F9A"></circle><circle cx="285" cy="52" r="7" fill="#3A3F63" stroke="#6B6F9A"></circle><circle cx="338" cy="69" r="7" fill="#3A3F63" stroke="#6B6F9A"></circle><circle cx="445" cy="50" r="7" fill="#3A3F63" stroke="#6B6F9A"></circle>
+<circle cx="250" cy="60" r="10" fill="#FFC845"></circle><text x="250" y="22" text-anchor="middle" fill="#FFC845" font-size="13" font-family="Instrument Sans, sans-serif">this one $3,850</text>
+<text x="20" y="128" fill="#6B6F9A" font-size="11" font-family="Instrument Sans, sans-serif">$3,200</text><text x="480" y="128" text-anchor="end" fill="#6B6F9A" font-size="11" font-family="Instrument Sans, sans-serif">$4,500</text>
+</svg>
+<span style="font-size:15px;line-height:1.45">About <span style="color:#FFC845">4% above</span> the median. Room to ask for a lower rent or a free month.</span>
+</div>
+<div style="display:flex;align-items:center;gap:12px;background:#171B33;border:1px solid #2A2F4D;border-radius:16px;padding:14px 16px;font-size:15px">
+<svg width="24" height="24" viewBox="0 0 26 26" fill="none" aria-hidden="true"><circle cx="13" cy="13" r="12" fill="#4FE0B6"></circle><path d="M8 13.5 L11.5 17 L18.5 9.5" stroke="#0F1226" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+Not suspiciously cheap. No scam pattern found.
+</div>
+<a href="S6-Move-In.dc.html" style="display:flex;justify-content:center;align-items:center;gap:8px;background:#4FE0B6;color:#0F1226;text-decoration:none;font-weight:600;font-size:16px;border-radius:999px;padding:14px 20px">I'm taking it. Plan my move
+<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#0F1226" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 8 H13 M9 4 L13 8 L9 12"></path></svg></a>
+</div>
+
+<div style="position:absolute;left:1000px;top:600px">
+<dc-import name="Pidge" pose="clipboard" size="{{ 110 }}" bg="transparent" hint-size="110px,121px"></dc-import>
+</div>
+<div style="position:absolute;left:800px;top:620px;font-family:'Patrick Hand',cursive;font-size:20px;line-height:1.2;color:#0F1226;background:#F1EDE4;border-radius:16px 16px 4px 16px;padding:10px 14px;white-space:nowrap">Get answers in<br>writing. Always.</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
