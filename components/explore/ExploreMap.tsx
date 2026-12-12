@@ -62,7 +62,8 @@ export function ExploreMap({
   const map = useRef<mapboxgl.Map | null>(null);
   const [ready, setReady] = useState(false);
   const [hoverFloor, setHoverFloor] = useState<number | null>(null);
-  const pins = useRef(new Map<string, HTMLButtonElement>());
+  const [styleTick, setStyleTick] = useState(0);
+  const pins = useRef<[string, HTMLButtonElement][]>([]);
 
   // map
   useEffect(() => {
@@ -104,7 +105,7 @@ export function ExploreMap({
     const m = map.current;
     if (!m) return;
     const markers: mapboxgl.Marker[] = [];
-    pins.current.clear();
+    pins.current = [];
     for (const l of listings) {
       const b = document.createElement("button");
       b.type = "button";
@@ -118,7 +119,7 @@ export function ExploreMap({
         e.stopPropagation();
         onPick(l.url);
       };
-      pins.current.set(l.url, b);
+      pins.current.push([l.url, b]);
       markers.push(new mapboxgl.Marker({ element: b, anchor: "bottom" }).setLngLat([l.lng, l.lat]).addTo(m));
     }
     return () => markers.forEach((mk) => mk.remove());
@@ -127,24 +128,36 @@ export function ExploreMap({
   useEffect(() => {
     for (const [url, b] of pins.current) {
       b.setAttribute("data-active", String(url === active || url === focus?.url));
-      b.setAttribute("data-dim", String(!!focus && url !== focus.url));
-      b.setAttribute("data-hidden", String(!!focus && url === focus.url));
+      // in the report view the 3D building is the focus: hide every price tag
+      b.setAttribute("data-hidden", String(!!focus));
     }
-  }, [active, focus]);
+  }, [active, focus, listings]);
 
   // 3D building for the open report
   useEffect(() => {
     const m = map.current;
     if (!m || !ready) return;
+    if (!m.isStyleLoaded()) {
+      // navigating back can land here mid-load; try again once the style settles
+      const again = () => setStyleTick((t) => t + 1);
+      m.once("idle", again);
+      return () => {
+        m.off("idle", again);
+      };
+    }
+    try {
     const clear = () => {
       for (const id of ["unit-floor", "floors"]) if (m.getLayer(id)) m.removeLayer(id);
       if (m.getSource("floors")) m.removeSource("floors");
       if (m.getSource("unit-floor")) m.removeSource("unit-floor");
     };
     clear();
+    // the panel width animates for 700ms; resize the canvas when it settles
+    const settle = setTimeout(() => m.resize(), 750);
     if (!focus) {
       m.setConfigProperty("basemap", "show3dObjects", true);
-      return;
+      if (m.getZoom() > 16) m.flyTo({ center, zoom: 14.7, pitch: 40, bearing: -29, duration: 1600 });
+      return () => clearTimeout(settle);
     }
     const c = focus.footprint ? centroid(focus.footprint) : ([focus.lng, focus.lat] as [number, number]);
     const tall = focus.floors.length > 9 ? 0.9 : focus.floors.length > 6 ? 0.4 : 0;
@@ -204,10 +217,15 @@ export function ExploreMap({
     };
     m.on("mousemove", move);
     return () => {
+      clearTimeout(settle);
       if (blink) clearInterval(blink);
       m.off("mousemove", move);
     };
-  }, [focus, ready]);
+    } catch (e) {
+      console.warn("3D view skipped:", (e as Error).message);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [focus, ready, styleTick]);
 
   const floorRecs = focus && hoverFloor != null ? focus.records.filter((r) => (hoverFloor === 1 ? r.floor === 0 || r.floor === 1 : r.floor === hoverFloor)) : [];
   const cats = new Map<string, number>();

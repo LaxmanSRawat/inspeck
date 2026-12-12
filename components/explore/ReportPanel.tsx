@@ -62,6 +62,27 @@ function Carousel({ images, alt }: { images: string[]; alt: string }) {
   );
 }
 
+const rentTone = (d?: number | null) => (d == null ? "text-foreground" : d > 0.03 ? "text-flag" : d < -0.03 ? "text-mint" : "text-foreground");
+
+/** "Save $200" tag (or "+$200") against the neighborhood median for similar listings. */
+function RentDelta({ comp, price }: { comp: NonNullable<FullReport["comp"]>; price: number }) {
+  const d = price - comp.median;
+  if (Math.abs(comp.diff) <= 0.03) return <span className="rounded-full border border-line px-2 py-0.5 text-xs">at median</span>;
+  return d < 0 ? (
+    <span className="flex items-center gap-1 rounded-full border border-mint/60 px-2 py-0.5 text-xs text-mint" title="Below the median for similar listings">
+      <svg viewBox="0 0 16 16" className="size-3.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" aria-hidden>
+        <path d="M2.5 8.5 L8 3 H13 V8 L7.5 13.5 Z" />
+        <circle cx="10.5" cy="5.5" r="1" fill="currentColor" />
+      </svg>
+      Save {$(-d)}/mo
+    </span>
+  ) : (
+    <span className="rounded-full border border-flag/60 px-2 py-0.5 text-xs text-flag" title="Above the median for similar listings">
+      +{$(d)}/mo vs. median
+    </span>
+  );
+}
+
 function RentInfo({ comp, price }: { comp: FullReport["comp"]; price: number }) {
   if (!comp) return null;
   const pct = Math.round(comp.diff * 100);
@@ -245,8 +266,9 @@ export function ReportPanel({ r, sources, kind, onClose }: { r: FullReport; sour
       <div className="flex items-start justify-between gap-4">
         <div className="flex flex-col gap-1">
           <h2 className="font-heading text-3xl leading-tight">{l.name}</h2>
-          <div className="flex items-center gap-2 text-[15px] text-muted-foreground">
-            {l.price ? <b className="font-semibold text-foreground">{$(l.price)} / month</b> : "Price on request"}
+          <div className="flex flex-wrap items-center gap-2 text-[15px] text-muted-foreground">
+            {l.price ? <b className={cn("font-semibold", rentTone(r.comp?.diff))}>{$(l.price)} / month</b> : "Price on request"}
+            {l.price && r.comp ? <RentDelta comp={r.comp} price={l.price} /> : null}
             {l.price && <RentInfo comp={r.comp} price={l.price} />}
             <span>
               {l.floor ? `· ${ordinal(l.floor)} floor` : "· floor not listed"} · {r.building.floors}-story{r.building.yearBuilt ? `, ${r.building.yearBuilt}` : ""}
@@ -297,9 +319,6 @@ export function ReportPanel({ r, sources, kind, onClose }: { r: FullReport; sour
         <Link href={`/move-in${q}`} className="rounded-full bg-mint px-6 py-3 font-semibold text-background hover:brightness-110">
           I want this one
         </Link>
-        <a href={l.url} target="_blank" rel="noreferrer" className="rounded-full border border-input px-6 py-3 hover:border-foreground">
-          Open the listing ↗
-        </a>
       </div>
     </div>
   );

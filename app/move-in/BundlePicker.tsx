@@ -12,8 +12,8 @@ const ICONS: Record<BundleItem["icon"], string> = {
   key: "M7 14.5 a4 4 0 1 1 3.2 -6.4 L20 8 V11 H17 V13 H14 L12.5 14.5 M7 12.5 V12.6",
 };
 
-export function BundlePicker({ listingUrl, listingName }: { listingUrl: string; listingName: string }) {
-  const [picked, setPicked] = useState(() => new Set(BUNDLE.filter((b) => b.preset).map((b) => b.sku)));
+export function BundlePicker({ listingUrl, listingName, details, preset }: { listingUrl: string; listingName: string; details?: Record<string, string>; preset?: string[] }) {
+  const [picked, setPicked] = useState(() => new Set(preset ?? BUNDLE.filter((b) => b.preset).map((b) => b.sku)));
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [session, setSession] = useState<{ id: string; url: string } | null>(null);
@@ -47,7 +47,7 @@ export function BundlePicker({ listingUrl, listingName }: { listingUrl: string; 
     setBusy(true);
     setError(null);
     try {
-      const r = await fetch("/api/checkout", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ skus: [...picked], listingUrl, listingName }) });
+      const r = await fetch("/api/checkout", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ skus: [...picked], listingUrl, listingName, details }) });
       const j = await r.json();
       if (!r.ok) throw new Error(j.error);
       setSession({ id: j.sessionId, url: j.checkoutUrl });

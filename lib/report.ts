@@ -34,7 +34,10 @@ const keyOf = (l: SearchListing) => `${normStreet(l.street)}#${(l.unit ?? "").to
 async function areaListings(slug: string) {
   const [se, z] = await Promise.all([searchStreetEasy(slug), searchZillow(slug).catch(() => [] as SearchListing[])]);
   const byKey = new Map<string, SearchListing>();
+  const seenUrls = new Set<string>();
   for (const l of [...se, ...z]) {
+    if (seenUrls.has(l.url)) continue;
+    seenUrls.add(l.url);
     const k = keyOf(l);
     const hit = byKey.get(k);
     if (hit && l.kind === "unit") hit.sources = [...hit.sources, ...l.sources.filter((s) => !hit.sources.some((x) => x.name === s.name))];
