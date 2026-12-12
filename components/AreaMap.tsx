@@ -68,7 +68,7 @@ export function AreaMap({
   }, [listings, onHover, onPick]);
 
   useEffect(() => {
-    for (const [url, b] of pins.current) b.dataset.active = String(url === active);
+    for (const [url, b] of pins.current) b.setAttribute("data-active", String(url === active));
   }, [active]);
 
   return <div ref={el} className="size-full" />;
