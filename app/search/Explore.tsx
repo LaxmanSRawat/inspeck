@@ -6,6 +6,7 @@ import { CheckingLoader } from "@/components/CheckingLoader";
 import { ExploreMap, type Focus } from "@/components/explore/ExploreMap";
 import { PinCard } from "@/components/explore/PinCard";
 import { ReportPanel } from "@/components/explore/ReportPanel";
+import { MaybeImage } from "@/components/brand/MaybeImage";
 import { FieldSelect } from "@/components/FieldSelect";
 import type { FullReport } from "@/lib/explore-types";
 import type { ScoredListing } from "@/lib/report";
@@ -120,11 +121,14 @@ export function Explore({ area, areas, listings, initialUrl }: { area: Area; are
         >
           <ExploreMap center={area.center} listings={shown} active={hover ?? picked} focus={focus} onPick={onPick} onHoverPin={setHover} />
           {!openUrl && (
-            <div className="pointer-events-none absolute top-4 left-4 rounded-2xl bg-background/85 px-4 py-2.5 backdrop-blur">
+            <div className="pointer-events-none absolute top-4 left-4 flex items-center gap-3 rounded-2xl bg-background/85 p-2.5 pr-4 backdrop-blur">
+              <MaybeImage src={`/illustrations/neighborhood-${area.slug}.webp`} width={96} height={64} className="h-16 w-24 rounded-xl object-cover" />
+              <div>
               <h1 className="font-heading text-2xl leading-tight">
                 {shown.length} listings in {area.label}, <em className="text-mint">fact-checked</em>
               </h1>
               <p className="text-xs text-muted-foreground">{shown.filter((l) => (l.flags ?? 0) > 0).length} with problems the listing leaves out · tap a price</p>
+              </div>
             </div>
           )}
           {!openUrl && pickedListing && (

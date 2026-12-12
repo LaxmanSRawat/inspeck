@@ -2,7 +2,10 @@
 
 import { useEffect, useState } from "react";
 import { BUNDLE, usd, type BundleItem } from "@/lib/movein";
+import { MaybeImage } from "@/components/brand/MaybeImage";
 import { cn } from "@/lib/utils";
+
+const ART: Record<string, string> = { "movers-2br": "bundle-movers", "deep-clean": "bundle-cleaning", "renters-ins": "bundle-insurance" };
 
 const ICONS: Record<BundleItem["icon"], string> = {
   truck: "M2 6 H13 V16 H2 Z M13 9 H17 L20 12 V16 H13 M6 18.5 a1.5 1.5 0 1 0 0.01 0 M16 18.5 a1.5 1.5 0 1 0 0.01 0",
@@ -29,11 +32,19 @@ export function BundleGrid({ picked, onToggle, why }: { picked: Set<string>; onT
               onClick={() => onToggle(b.sku)}
               className={cn("flex w-full items-start gap-4 rounded-2xl border p-4 text-left transition-colors", on ? "border-mint bg-background" : "border-line hover:border-input")}
             >
-              <span className={cn("flex size-11 shrink-0 items-center justify-center rounded-xl border", on ? "border-mint text-mint" : "border-line text-muted-foreground")}>
-                <svg viewBox="0 0 22 22" className="size-5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                  <path d={ICONS[b.icon]} />
-                </svg>
-              </span>
+              <MaybeImage
+                src={`/illustrations/${ART[b.sku] ?? "none"}.png`}
+                width={56}
+                height={56}
+                className="size-14 shrink-0 object-contain"
+                fallback={
+                  <span className={cn("flex size-11 shrink-0 items-center justify-center rounded-xl border", on ? "border-mint text-mint" : "border-line text-muted-foreground")}>
+                    <svg viewBox="0 0 22 22" className="size-5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                      <path d={ICONS[b.icon]} />
+                    </svg>
+                  </span>
+                }
+              />
               <span className="flex flex-1 flex-col gap-0.5">
                 <span className="font-semibold">{b.name}</span>
                 <span className="text-sm text-muted-foreground">{b.sub}</span>
