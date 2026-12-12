@@ -95,7 +95,7 @@ export function PassView({ initial, welcome }: { initial: Pass; welcome: boolean
           </ul>
         )}
         <div className="mt-auto hidden items-end gap-2 self-end md:flex">
-          <span className="rounded-2xl rounded-br-sm bg-foreground px-3.5 py-2 font-hand text-lg leading-tight text-background">
+          <span data-tail="right" className="say px-3.5 py-2 text-lg leading-tight">
             I&apos;ll keep an eye out
             <br />
             while you sleep.

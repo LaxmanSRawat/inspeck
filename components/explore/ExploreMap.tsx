@@ -6,6 +6,7 @@ import "mapbox-gl/dist/mapbox-gl.css";
 import type { CityRecord } from "@/lib/opendata/building";
 import type { ScoredListing } from "@/lib/report";
 import { CATEGORY_LABEL, ordinal } from "@/lib/verdict";
+import { basemap, heat, heatCss, tokenRgb } from "@/lib/theme";
 
 export type Focus = {
   url: string;
@@ -21,11 +22,6 @@ export type Focus = {
 const pinColor = (s: number | null) => (s == null ? "var(--brand-paper-2)" : s >= 75 ? "var(--brand-mint)" : s >= 55 ? "var(--brand-amber)" : "var(--brand-red)");
 const short = (p: number | null) => (p == null ? "–" : p >= 10000 ? `$${Math.round(p / 1000)}k` : `$${(p / 1000).toFixed(1)}k`);
 
-export function heat(t: number) {
-  const a = [79, 224, 182], b = [255, 200, 69], c = [255, 107, 94];
-  const [x, y, k] = t <= 0.5 ? [a, b, t / 0.5] : [b, c, (t - 0.5) / 0.5];
-  return `rgb(${x.map((v, i) => Math.round(v + (y[i] - v) * k)).join(",")})`;
-}
 
 function centroid(mp: GeoJSON.MultiPolygon): [number, number] {
   const ring = mp.coordinates[0][0];
@@ -72,7 +68,7 @@ export function ExploreMap({
     const m = new mapboxgl.Map({
       container: el.current,
       style: "mapbox://styles/mapbox/standard",
-      config: { basemap: { lightPreset: "night", showPointOfInterestLabels: false, theme: "monochrome" } },
+      config: basemap(),
       center,
       zoom: 14.7,
       pitch: 40,
@@ -201,7 +197,7 @@ export function ExploreMap({
         type: "fill-extrusion",
         source: "unit-floor",
         slot: "top",
-        paint: { "fill-extrusion-color": "#F1EDE4", "fill-extrusion-base": (unit.floor - 1) * fh, "fill-extrusion-height": unit.floor * fh - 0.35, "fill-extrusion-opacity": 0.55, "fill-extrusion-emissive-strength": 1 },
+        paint: { "fill-extrusion-color": `rgb(${tokenRgb("--brand-unit").join(",")})`, "fill-extrusion-base": (unit.floor - 1) * fh, "fill-extrusion-height": unit.floor * fh - 0.35, "fill-extrusion-opacity": 0.55, "fill-extrusion-emissive-strength": 1 },
       });
       let on = true;
       blink = setInterval(() => {
@@ -263,7 +259,7 @@ export function ExploreMap({
       {focus && (
         <div className="pointer-events-none absolute bottom-4 left-4 flex items-center gap-2 rounded-full bg-background/80 px-3 py-1.5 text-xs text-muted-foreground">
           Fewer
-          <span className="h-1.5 w-20 rounded-full" style={{ background: `linear-gradient(90deg, ${heat(0)}, ${heat(0.5)}, ${heat(1)})` }} />
+          <span className="h-1.5 w-20 rounded-full" style={{ background: `linear-gradient(90deg, ${heatCss(0)}, ${heatCss(0.5)}, ${heatCss(1)})` }} />
           More complaints · hover a floor
         </div>
       )}

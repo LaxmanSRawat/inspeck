@@ -41,7 +41,7 @@ export function CheckingLoader({ title, kicker, lines, bare = false }: { title: 
             <div aria-hidden className="loader-scan absolute -inset-x-8 h-0.5 bg-mint shadow-[0_0_18px_4px_color-mix(in_oklab,var(--brand-mint)_55%,transparent)]" />
           </div>
           <div className="absolute -bottom-6 -left-10 flex flex-col items-start gap-2">
-            <span className="rounded-2xl rounded-bl-sm bg-foreground px-3.5 py-2 font-hand text-lg leading-tight text-background">
+            <span className="say px-3.5 py-2 text-lg leading-tight">
               Hold on, checking
               <br />
               with the city…

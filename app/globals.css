@@ -55,11 +55,14 @@
 }
 
 /* ------------------------------------------------------------------
-   BRAND TOKENS. Change colors here only. Values are the Draft 2 mockup
-   palette and are placeholders: Laxman wants a new background and font.
+   BRAND TOKENS. Change colors here only. One block per look
+   (design/STYLES.md); lib/theme.ts picks the default. Every component
+   reads the semantic names (mint = good / primary, amber = warning,
+   red = bad, violet = Bilt), never raw colors.
    ------------------------------------------------------------------ */
-:root {
-  --brand-night: #0F1226;        /* page background (placeholder) */
+:root,
+[data-theme="night"] {
+  --brand-night: #0F1226;        /* page background */
   --brand-night-2: #141833;      /* raised surface */
   --brand-night-3: #1C2140;      /* card / input */
   --brand-line: #2A2F4D;         /* hairlines */
@@ -71,7 +74,77 @@
   --brand-amber: #FFC845;        /* lit windows, warnings, Pidge */
   --brand-red: #FF6B5E;          /* "false" claims, complaints */
   --brand-violet: #8B7BFF;       /* Bilt member accent */
+  --brand-unit: #F1EDE4;         /* your floor in the 3D building */
+  --brand-art: #F1EDE4;          /* line art ink */
+  --heat-0: #4FE0B6;             /* complaint heat: few → many */
+  --heat-1: #FFC845;
+  --heat-2: #FF6B5E;
+  --font-body: var(--ff-instrument-sans);
+  --font-display-face: var(--ff-instrument-serif);
+  --font-hand-face: var(--ff-patrick-hand);
+  --radius: 1rem;
+  color-scheme: dark;
+}
 
+/* Toile: one cobalt ink on paper, engraved line art (Social Impact Capital) */
+[data-theme="toile"] {
+  --brand-night: #FBFBF7;
+  --brand-night-2: #F3F3EC;
+  --brand-night-3: #FFFFFF;
+  --brand-line: #DADBE6;
+  --brand-line-2: #B4B7D6;
+  --brand-paper: #14163A;
+  --brand-paper-2: #474A70;
+  --brand-mute: #676A8E;
+  --brand-mint: #2B30C8;
+  --brand-amber: #8F610F;
+  --brand-red: #C2361E;
+  --brand-violet: #14163A;
+  --brand-unit: #14163A;
+  --brand-art: #2B30C8;
+  --heat-0: #B4B7D6;
+  --heat-1: #2B30C8;
+  --heat-2: #C2361E;
+  --font-body: var(--ff-hanken);
+  --font-display-face: var(--ff-newsreader);
+  --font-hand-face: var(--ff-newsreader);
+  --radius: 0.25rem;
+  color-scheme: light;
+}
+
+/* Riso: cream paper, flat riso inks, grain (Morning, Mostly) */
+[data-theme="riso"] {
+  --brand-night: #ECE5D3;
+  --brand-night-2: #E4DBC5;
+  --brand-night-3: #F4EFE2;
+  --brand-line: #D3C9B0;
+  --brand-line-2: #B3A88B;
+  --brand-paper: #1B1A17;
+  --brand-paper-2: #4E493E;
+  --brand-mute: #6A6350;
+  --brand-mint: #2A5D98;
+  --brand-amber: #845503;
+  --brand-red: #AD2D08;
+  --brand-violet: #66651B;
+  --brand-unit: #FF4A1C;
+  --brand-art: #1B1A17;
+  --heat-0: #5B8FC0;
+  --heat-1: #F2B632;
+  --heat-2: #FF4A1C;
+  --riso-red: #FF4A1C;
+  --riso-blue: #5B8FC0;
+  --riso-pink: #E58BD0;
+  --riso-olive: #85842A;
+  --riso-yellow: #F2B632;
+  --font-body: var(--ff-schibsted);
+  --font-display-face: var(--ff-schibsted);
+  --font-hand-face: var(--ff-schibsted);
+  --font-data: var(--ff-plex-mono);
+  --radius: 0.5rem;
+  color-scheme: light;
+}
+
+:root {
   --background: var(--brand-night);
   --foreground: var(--brand-paper);
   --card: var(--brand-night-2);
@@ -95,7 +168,6 @@
   --chart-3: var(--brand-red);
   --chart-4: var(--brand-violet);
   --chart-5: var(--brand-paper-2);
-  --radius: 1rem;
   --sidebar: var(--brand-night-2);
   --sidebar-foreground: var(--brand-paper);
   --sidebar-primary: var(--brand-mint);
@@ -161,9 +233,9 @@
 .score-ring { animation: ring-draw 1.4s ease-out both; }
 
 /* S7 block pins */
-.block-pin { width: 14px; height: 14px; border-radius: 999px; background: var(--brand-violet); border: 2px solid var(--brand-paper); cursor: pointer; box-shadow: 0 0 0 4px rgb(139 123 255 / 0.25); transition: transform .15s; }
+.block-pin { width: 14px; height: 14px; border-radius: 999px; background: var(--brand-violet); border: 2px solid var(--brand-paper); cursor: pointer; box-shadow: 0 0 0 4px color-mix(in oklab, var(--brand-violet) 25%, transparent); transition: transform .15s; }
 .block-pin[data-active="true"], .block-pin:hover { transform: scale(1.5); }
-.block-pin-home { width: 18px; height: 18px; background: var(--brand-mint); box-shadow: 0 0 0 6px rgb(79 224 182 / 0.25); animation: pulse-ring 2s infinite; }
+.block-pin-home { width: 18px; height: 18px; background: var(--brand-mint); box-shadow: 0 0 0 6px color-mix(in oklab, var(--brand-mint) 25%, transparent); animation: pulse-ring 2s infinite; }
 .area-pin[data-dim="true"] { opacity: 0.35; }
 .area-pin[data-hidden="true"] { display: none; }
 
@@ -171,3 +243,127 @@
 @keyframes pidge-breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.02); } }
 .pidge { animation: pidge-breathe 3s ease-in-out infinite; transform-origin: 50% 100%; }
 @media (prefers-reduced-motion: reduce) { .pidge { animation: none; } }
+
+/* ==================================================================
+   LOOKS. Shared pieces first, then Toile and Riso specifics.
+   ================================================================== */
+
+/* Blocks that only one look shows: <div className="look-only" data-look="toile"> */
+.look-only { display: none; }
+[data-theme="night"] .look-only[data-look~="night"],
+[data-theme="toile"] .look-only[data-look~="toile"],
+[data-theme="riso"] .look-only[data-look~="riso"] { display: contents; }
+
+::selection { background: color-mix(in oklab, var(--brand-mint) 30%, transparent); }
+html { caret-color: var(--brand-mint); scrollbar-color: var(--brand-line-2) transparent; }
+
+/* Line-art skyline, printed in the look's art ink */
+.skyline-art {
+  background: var(--brand-art);
+  -webkit-mask: var(--art) center bottom / cover no-repeat;
+  mask: var(--art) center bottom / cover no-repeat luminance;
+}
+
+/* Pecky's speech bubble */
+.say {
+  border-radius: 1rem 1rem 1rem 0.25rem;
+  background: var(--foreground);
+  color: var(--background);
+  font-family: var(--font-hand);
+}
+.say[data-tail="right"] { border-radius: 1rem 1rem 0.25rem 1rem; }
+
+/* ---------- Toile ---------- */
+[data-theme="toile"] body { background: var(--background); }
+[data-theme="toile"] .font-heading { font-weight: 400; font-variation-settings: "opsz" 72; letter-spacing: -0.01em; }
+[data-theme="toile"] .font-heading em { font-style: italic; }
+/* square, engraved: no pills on controls, no drop shadows */
+[data-theme="toile"] :is(a, button, input, [role="search"], [role="group"]).rounded-full,
+[data-theme="toile"] :is(a, button).rounded-xl { border-radius: 2px; }
+[data-theme="toile"] [class*="shadow-"] { box-shadow: none !important; }
+[data-theme="toile"] .theme-switcher { border-radius: 2px; }
+[data-theme="toile"] :is(.pidge img, .brand-mark img) { filter: url(#ink-toile); }
+[data-theme="toile"] .brand-name { font-family: var(--font-heading); font-size: 1.05rem; font-weight: 400; letter-spacing: 0.08em; text-transform: uppercase; }
+[data-theme="toile"] img[src*="illustrations"] { filter: url(#ink-toile); }
+[data-theme="riso"] img[src*="illustrations"] { filter: grayscale(1) contrast(1.15); mix-blend-mode: multiply; }
+[data-theme="riso"] .brand-mark img { filter: grayscale(1) contrast(1.6) brightness(0.8); }
+[data-theme="riso"] .brand-name { font-weight: 800; letter-spacing: -0.02em; }
+[data-theme="riso"] .brand-name::after { content: ""; display: inline-block; width: 0.42em; height: 0.42em; margin-left: 0.18em; border-radius: 99px; background: var(--riso-red); }
+[data-theme="riso"] .step-nav { font-family: var(--font-data); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; }
+[data-theme="toile"] .say {
+  background: var(--background);
+  color: var(--brand-mint);
+  border: 1px solid var(--brand-mint);
+  border-radius: 2px;
+  font-style: italic;
+  font-size: 1.15em;
+}
+[data-theme="toile"] .area-pin { color: var(--brand-paper); background: var(--brand-night-3); box-shadow: 0 2px 6px rgb(20 22 58 / 0.18); border-radius: 2px; }
+[data-theme="toile"] .area-pin[data-active="true"], [data-theme="toile"] .area-pin:hover { color: var(--brand-night-3); }
+[data-theme="toile"] .mapboxgl-ctrl-attrib { background: rgb(251 251 247 / 0.7) !important; }
+
+/* toile ticker along the bottom of the home page */
+@keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.ticker-track { animation: ticker 60s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .ticker-track { animation: none; } }
+
+/* toile headline inks in, line by line, from a pale tint */
+@keyframes ink-in { from { color: color-mix(in oklab, var(--brand-mint) 18%, var(--background)); } to { color: var(--brand-mint); } }
+.ink-in { animation: ink-in 1.6s cubic-bezier(0.16, 1, 0.3, 1) both; }
+@media (prefers-reduced-motion: reduce) { .ink-in { animation: none; } }
+
+/* ---------- Riso ---------- */
+[data-theme="riso"] .font-heading { font-weight: 700; letter-spacing: -0.03em; }
+[data-theme="riso"] h1.font-heading { font-weight: 800; letter-spacing: -0.04em; }
+[data-theme="riso"] .font-heading em { font-style: normal; color: var(--brand-red); }
+[data-theme="riso"] .say { border-radius: 0.5rem 0.5rem 0.5rem 0.125rem; font-weight: 500; font-size: 0.95em; }
+[data-theme="riso"] .say[data-tail="right"] { border-radius: 0.5rem 0.5rem 0.125rem 0.5rem; }
+[data-theme="riso"] .area-pin { font-family: var(--font-data); font-weight: 500; color: var(--brand-paper); background: var(--brand-night-3); border-radius: 4px; box-shadow: 0 2px 6px rgb(27 26 23 / 0.2); }
+[data-theme="riso"] .area-pin[data-active="true"], [data-theme="riso"] .area-pin:hover { color: var(--brand-night-3); }
+[data-theme="riso"] .mapboxgl-ctrl-attrib { background: rgb(236 229 211 / 0.7) !important; }
+[data-theme="riso"] .tabular-nums { font-family: var(--font-data); font-size: 0.95em; letter-spacing: -0.01em; }
+/* paper grain over everything, very light */
+[data-theme="riso"] body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.22;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.42  0 0 0 0 0.36  0 0 0 0 0.24  0 0 0 0.9 0'/></filter><rect width='220' height='220' filter='url(%23g)'/></svg>");
+}
+/* riso prints: flat ink blocks with a grainy, slightly misregistered illustration */
+.riso-print { position: relative; isolation: isolate; overflow: hidden; }
+.riso-print::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+  opacity: 0.3;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1.2 -0.4'/></filter><rect width='160' height='160' filter='url(%23g)'/></svg>");
+}
+.riso-print img { filter: url(#ink-riso) drop-shadow(2px 1px 0 color-mix(in oklab, var(--riso-red) 55%, transparent)); }
+.riso-tag { font-family: var(--font-data); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; }
+
+/* the pin's colour flood: a circle of the print's colour grows from where you tapped */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+.flood-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  pointer-events: none;
+  background: var(--flood, var(--riso-blue));
+  clip-path: circle(0 at var(--fx, 50%) var(--fy, 50%));
+  animation: flood 900ms cubic-bezier(0.65, 0, 0.35, 1) forwards;
+}
+@keyframes flood {
+  0% { clip-path: circle(0 at var(--fx) var(--fy)); opacity: 1; }
+  55% { clip-path: circle(150vmax at var(--fx) var(--fy)); opacity: 1; }
+  100% { clip-path: circle(150vmax at var(--fx) var(--fy)); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .flood-layer { display: none; } }
+
+[data-theme="riso"] .block-pin { background: var(--riso-red); border-color: var(--brand-night-3); box-shadow: 0 0 0 4px color-mix(in oklab, var(--riso-red) 25%, transparent); }
+[data-theme="riso"] .block-pin-home { background: var(--riso-blue); }

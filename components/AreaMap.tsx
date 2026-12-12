@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import mapboxgl from "mapbox-gl";
 import "mapbox-gl/dist/mapbox-gl.css";
+import { basemap } from "@/lib/theme";
 import type { ScoredListing } from "@/lib/report";
 
 const pinColor = (s: number | null) => (s == null ? "var(--brand-paper-2)" : s >= 75 ? "var(--brand-mint)" : s >= 55 ? "var(--brand-amber)" : "var(--brand-red)");
@@ -31,7 +32,7 @@ export function AreaMap({
     const m = new mapboxgl.Map({
       container: el.current,
       style: "mapbox://styles/mapbox/standard",
-      config: { basemap: { lightPreset: "night", showPointOfInterestLabels: false, showTransitLabels: true, theme: "monochrome" } },
+      config: basemap({ showTransitLabels: true }),
       center,
       zoom: 14.6,
       pitch: 45,

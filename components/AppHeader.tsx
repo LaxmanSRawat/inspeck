@@ -23,10 +23,12 @@ export function AppHeader({ step = "none", hrefs = {}, right }: { step?: Step; h
   return (
     <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-line bg-background/85 px-6 backdrop-blur md:px-10">
       <Link href="/" className="flex shrink-0 items-center gap-2.5 text-foreground md:w-56">
-        <Logo />
-        <span className="font-semibold">{APP_NAME}</span>
+        <span className="brand-mark flex">
+          <Logo />
+        </span>
+        <span className="brand-name font-semibold whitespace-nowrap">{APP_NAME}</span>
       </Link>
-      <nav aria-label="Your move" className="hidden items-center gap-1 text-sm whitespace-nowrap lg:flex">
+      <nav aria-label="Your move" className="step-nav hidden items-center gap-1 text-sm whitespace-nowrap lg:flex">
         {STEPS.map((s) => {
           const href = hrefs[s.key];
           const cls = cn(
@@ -45,7 +47,7 @@ export function AppHeader({ step = "none", hrefs = {}, right }: { step?: Step; h
         })}
       </nav>
       <div className="flex items-center justify-end gap-4 md:w-56">
-        <Link href="/pass" className="hidden text-[13px] text-muted-foreground hover:text-foreground sm:inline">
+        <Link href="/pass" className="hidden text-[13px] whitespace-nowrap text-muted-foreground hover:text-foreground sm:inline">
           Block Pass
         </Link>
         {right ?? <SignInLink />}

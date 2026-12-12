@@ -6,22 +6,10 @@ import "mapbox-gl/dist/mapbox-gl.css";
 import type { CityRecord } from "@/lib/opendata/building";
 import { CATEGORY_LABEL, ordinal } from "@/lib/verdict";
 import { cn } from "@/lib/utils";
+import { classicStyle, heat, heatCss, tokenRgb } from "@/lib/theme";
 
 type Floor = { floor: number; count: number; open: number };
 
-// mint -> amber -> red by share of the worst floor
-function heat(t: number) {
-  const stops: [number, [number, number, number]][] = [
-    [0, [79, 224, 182]],
-    [0.5, [255, 200, 69]],
-    [1, [255, 107, 94]],
-  ];
-  const i = t <= 0.5 ? 0 : 1;
-  const [a, ca] = stops[i], [b, cb] = stops[i + 1];
-  const k = (t - a) / (b - a);
-  const c = ca.map((v, j) => Math.round(v + (cb[j] - v) * k));
-  return `rgb(${c.join(",")})`;
-}
 
 function centroid(mp: GeoJSON.MultiPolygon): [number, number] {
   const ring = mp.coordinates[0][0];
@@ -62,7 +50,7 @@ export function BuildingView({
   const [selected, setSelected] = useState<number>(unitFloor ?? bands.reduce((a, b) => (b.count > a.count ? b : a), bands[0])?.floor ?? 1);
   const selectedRef = useRef(selected);
   const paintSelected = (m: mapboxgl.Map, f: number) => {
-    if (m.getLayer("floors")) m.setPaintProperty("floors", "fill-extrusion-color", ["case", ["==", ["get", "floor"], f], "#F1EDE4", ["to-color", ["get", "color"]]]);
+    if (m.getLayer("floors")) m.setPaintProperty("floors", "fill-extrusion-color", ["case", ["==", ["get", "floor"], f], `rgb(${tokenRgb("--brand-unit").join(",")})`, ["to-color", ["get", "color"]]]);
   };
 
   useEffect(() => {
@@ -71,7 +59,7 @@ export function BuildingView({
     const c = footprint ? centroid(footprint) : center;
     const m = new mapboxgl.Map({
       container: el.current,
-      style: "mapbox://styles/mapbox/dark-v11",
+      style: classicStyle(),
       center: c,
       zoom: 18.7,
       pitch: 56,
@@ -96,7 +84,7 @@ export function BuildingView({
         type: "line",
         source: "composite",
         "source-layer": "building",
-        paint: { "line-color": "#3A3F63", "line-width": 0.8, "line-opacity": 0.8 },
+        paint: { "line-color": `rgb(${tokenRgb("--brand-line-2").join(",")})`, "line-width": 0.8, "line-opacity": 0.8 },
       });
       if (!footprint) return;
       const features = bands.map((b) => ({
@@ -158,7 +146,7 @@ export function BuildingView({
         </div>
         <div className="pointer-events-none absolute bottom-4 left-4 flex items-center gap-2 rounded-full bg-background/80 px-3 py-1.5 text-xs text-muted-foreground">
           Fewer
-          <span className="h-1.5 w-24 rounded-full" style={{ background: `linear-gradient(90deg, ${heat(0)}, ${heat(0.5)}, ${heat(1)})` }} />
+          <span className="h-1.5 w-24 rounded-full" style={{ background: `linear-gradient(90deg, ${heatCss(0)}, ${heatCss(0.5)}, ${heatCss(1)})` }} />
           More complaints
         </div>
       </div>
@@ -177,7 +165,7 @@ export function BuildingView({
               >
                 <span className="w-12 text-muted-foreground">F{b.floor}</span>
                 <span className="h-2 flex-1 overflow-hidden rounded-full bg-line">
-                  <span className="block h-full rounded-full" style={{ width: `${(b.count / max) * 100}%`, background: heat(b.count / max) }} />
+                  <span className="block h-full rounded-full" style={{ width: `${(b.count / max) * 100}%`, background: heatCss(b.count / max) }} />
                 </span>
                 <span className="w-6 text-right tabular-nums">{b.count}</span>
                 {unitFloor === b.floor && <span className="rounded-full bg-violet px-2 py-0.5 text-[11px] font-semibold text-background">your unit</span>}

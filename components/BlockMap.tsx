@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import mapboxgl from "mapbox-gl";
 import "mapbox-gl/dist/mapbox-gl.css";
+import { basemap } from "@/lib/theme";
 
 export type BlockPin = { id: string; name: string; lng: number; lat: number; kind: "dining" | "home" };
 
@@ -18,7 +19,7 @@ export function BlockMap({ home, pins, active, onPick }: { home: [number, number
     const m = new mapboxgl.Map({
       container: el.current,
       style: "mapbox://styles/mapbox/standard",
-      config: { basemap: { lightPreset: "night", showPointOfInterestLabels: false, theme: "monochrome" } },
+      config: basemap(),
       center: home,
       zoom: 18.6,
       pitch: 62,

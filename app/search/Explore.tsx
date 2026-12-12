@@ -11,6 +11,9 @@ import { FieldSelect } from "@/components/FieldSelect";
 import type { FullReport } from "@/lib/explore-types";
 import type { ScoredListing } from "@/lib/report";
 import { cn } from "@/lib/utils";
+import { flood } from "@/lib/flood";
+
+const inkFor = (s: number | null) => (s == null ? "var(--riso-pink)" : s >= 75 ? "var(--riso-blue)" : s >= 55 ? "var(--riso-yellow)" : "var(--riso-red)");
 
 type Area = { label: string; slug: string; center: [number, number] };
 
@@ -135,10 +138,12 @@ export function Explore({ area, areas, listings, initialUrl }: { area: Area; are
             <PinCard
               l={pickedListing}
               onClose={() => setPicked(null)}
-              onOpen={() => {
-                setOpenUrl(pickedListing.url.split("?")[0]);
-                setPicked(null);
-              }}
+              onOpen={(e) =>
+                flood(e, inkFor(pickedListing.score), () => {
+                  setOpenUrl(pickedListing.url.split("?")[0]);
+                  setPicked(null);
+                })
+              }
             />
           )}
         </section>

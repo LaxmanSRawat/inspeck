@@ -6,7 +6,7 @@ import type { ScoredListing } from "@/lib/report";
 import { ordinal } from "@/lib/verdict";
 import { SourceTags } from "./SourceTags";
 
-export function PinCard({ l, onOpen, onClose }: { l: ScoredListing; onOpen: () => void; onClose: () => void }) {
+export function PinCard({ l, onOpen, onClose }: { l: ScoredListing; onOpen: (e: React.MouseEvent) => void; onClose: () => void }) {
   return (
     <div className="rise absolute bottom-6 left-1/2 z-30 flex w-[380px] max-w-[calc(100%-2rem)] -translate-x-1/2 gap-3 rounded-3xl border border-line bg-background/95 p-3 shadow-2xl backdrop-blur">
       <div className="relative size-24 shrink-0 overflow-hidden rounded-2xl bg-card">

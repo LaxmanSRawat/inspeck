@@ -212,7 +212,7 @@ function Ask({ r }: { r: FullReport }) {
             {show ? "Hide questions" : `Ask the broker (${r.questions.length})`}
           </button>
         ) : null}
-        <span className="rounded-2xl rounded-bl-sm bg-foreground px-3 py-1.5 font-hand text-base leading-tight text-background">{say}</span>
+        <span className="say px-3 py-1.5 text-base leading-tight">{say}</span>
         <Pidge pose={bad ? "clipboard" : "wave"} size={64} className="shrink-0" />
       </div>
       {show && (

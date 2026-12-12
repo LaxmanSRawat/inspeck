@@ -52,7 +52,7 @@ export default async function BlockPage({ searchParams }: PageProps<"/block">) {
             <p className="text-sm text-muted-foreground">Bilt Dining spots around your new place, from your Bilt account.</p>
           </div>
           <div className="hidden items-end gap-2 md:flex">
-            <span className="rounded-2xl rounded-br-sm bg-foreground px-3.5 py-2 font-hand text-lg leading-tight text-background">
+            <span data-tail="right" className="say px-3.5 py-2 text-lg leading-tight">
               First stop:
               <br />
               dinner nearby.

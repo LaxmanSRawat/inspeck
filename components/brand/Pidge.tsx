@@ -41,9 +41,17 @@ const FALLBACK: Record<PidgePose, SvgPose> = {
   avatar: "rest",
 };
 
+// Until a pose has its own PNG, borrow the nearest generated pose (the line-art SVG is the last resort,
+// since its fixed night colors don't fit the light looks).
+const NEAREST: Partial<Record<PidgePose, PidgePose>> = { flying: "wave", celebrate: "wave", confused: "look", sleep: "rest", thumbsup: "clipboard", avatar: "rest" };
+
 export function Pidge({ pose = "wave", size = 96, className }: { pose?: PidgePose; size?: number; className?: string }) {
-  const src = mascotSrc(pose);
-  const png = useAsset(src);
+  const own = mascotSrc(pose);
+  const near = mascotSrc(NEAREST[pose] ?? pose);
+  const ownOk = useAsset(own);
+  const nearOk = useAsset(near);
+  const src = ownOk ? own : nearOk ? near : own;
+  const png = ownOk || (ownOk === false && nearOk);
   const h = (size * 176) / 160;
   return (
     <span className={cn("pidge relative inline-block shrink-0", className)} style={{ width: size, height: h }}>
