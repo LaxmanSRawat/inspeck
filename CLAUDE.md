@@ -12,7 +12,7 @@ NYC rental finder for the EEG/HACK hackathon at NYU. Devpost deadline is **Sunda
 6. The camera pulls back to the block: Block Passport with Bilt Dining partners, String-scraped menus and quests.
 7. Whop "Block Pass" premium tier (alerts, full reports), unlocked by a Whop webhook.
 
-Area search (Airbnb-style map and cards, S2c) is a Should. Pasting a link is the Must path. One pre-scraped neighborhood (East Village) is cached in Netlify Blobs.
+**Area search (Airbnb-style map and cards, S2c) is the primary path** (Laxman's decision, 2026-12-12). Pasting a StreetEasy link (S2) is secondary, for users who already have a listing. StreetEasy is the source for both. Demo neighborhoods (East Village first) are pre-scraped and cached in Netlify Blobs; searches are never live on page load.
 
 ## Tracks
 
