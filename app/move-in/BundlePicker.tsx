@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { BUNDLE, usd, type BundleItem } from "@/lib/movein";
 import { cn } from "@/lib/utils";
 
@@ -16,6 +16,22 @@ export function BundlePicker({ listingUrl, listingName }: { listingUrl: string; 
   const [picked, setPicked] = useState(() => new Set(BUNDLE.filter((b) => b.preset).map((b) => b.sku)));
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [session, setSession] = useState<{ id: string; url: string } | null>(null);
+  const [status, setStatus] = useState<string | null>(null);
+  const blockHref = (id: string) => `/block?url=${encodeURIComponent(listingUrl)}&sessionId=${id}`;
+
+  // Bilt Checkout runs in its own tab; poll the session until Bilt reports it done.
+  useEffect(() => {
+    if (!session) return;
+    const t = setInterval(async () => {
+      const r = await fetch(`/api/checkout/status?id=${session.id}`, { cache: "no-store" });
+      const j = await r.json();
+      if (j.status) setStatus(j.status);
+      if (j.status === "COMPLETED") window.location.href = blockHref(session.id);
+    }, 2500);
+    return () => clearInterval(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [session]);
   const chosen = BUNDLE.filter((b) => picked.has(b.sku));
   const total = chosen.reduce((s, b) => s + b.cents, 0);
 
@@ -34,9 +50,11 @@ export function BundlePicker({ listingUrl, listingName }: { listingUrl: string; 
       const r = await fetch("/api/checkout", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ skus: [...picked], listingUrl, listingName }) });
       const j = await r.json();
       if (!r.ok) throw new Error(j.error);
-      window.location.href = j.checkoutUrl;
+      setSession({ id: j.sessionId, url: j.checkoutUrl });
+      window.open(j.checkoutUrl, "_blank", "noopener");
     } catch (e) {
       setError((e as Error).message);
+    } finally {
       setBusy(false);
     }
   }
@@ -84,9 +102,25 @@ export function BundlePicker({ listingUrl, listingName }: { listingUrl: string; 
           <span>Total</span>
           <b className="font-semibold tabular-nums">{usd(total)}</b>
         </div>
+        {session ? (
+          <div className="flex flex-col gap-3 rounded-2xl border border-line p-4 text-sm" aria-live="polite">
+            <p className="flex items-center gap-3">
+              <span className="pulse-dot size-2.5 rounded-full bg-mint" />
+              {status === "COMPLETED" ? "Paid. Heading to your block…" : "Bilt Checkout is open in a new tab. Waiting for your payment…"}
+            </p>
+            <div className="flex flex-wrap gap-x-4 gap-y-1">
+              <a href={session.url} target="_blank" rel="noreferrer" className="text-mint hover:underline">
+                Reopen checkout
+              </a>
+              <a href={blockHref(session.id)} className="text-muted-foreground hover:text-foreground">
+                Skip to the block
+              </a>
+            </div>
+          </div>
+        ) : null}
         <button
           type="button"
-          disabled={!chosen.length || busy}
+          disabled={!chosen.length || busy || !!session}
           onClick={checkout}
           className="flex items-center justify-center gap-2 rounded-full bg-foreground py-3.5 font-semibold text-background transition hover:brightness-95 disabled:opacity-50"
         >

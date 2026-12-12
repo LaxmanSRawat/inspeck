@@ -37,11 +37,15 @@ export default async function BlockPage({ searchParams }: PageProps<"/block">) {
       <main className="flex min-h-0 flex-1 flex-col gap-5 px-6 py-6 md:px-10">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div className="flex flex-col gap-1">
-            {paid?.status === "COMPLETED" && (
+            {paid?.status === "COMPLETED" ? (
               <span className="rise w-fit rounded-full border border-mint px-3 py-1 text-xs text-mint">
                 Move-in bundle paid with Bilt{paid.amounts ? ` · ${usd(paid.amounts.subtotalCents)}` : ""}
               </span>
-            )}
+            ) : paid ? (
+              <span className="rise w-fit rounded-full border border-amber px-3 py-1 text-xs text-amber">
+                Bilt Checkout session open{paid.amounts ? ` · ${usd(paid.amounts.subtotalCents)}` : ""}, not paid yet
+              </span>
+            ) : null}
             <h1 className="rise font-heading text-4xl leading-tight">
               Welcome to the block, <em className="text-mint">{r.listing.street.replace(/ Street$/, " St")}</em>.
             </h1>
