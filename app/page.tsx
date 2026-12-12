@@ -14,7 +14,7 @@ export default function Home() {
           <span className="pulse-dot size-2 rounded-full bg-mint" />
           Live from NYC Open Data · HPD · 311 · DOB
         </span>
-        <h1 className="rise font-heading text-6xl leading-[1.02] md:text-7xl" style={{ animationDelay: "120ms" }}>
+        <h1 className="rise font-heading text-5xl leading-[1.02] md:text-7xl" style={{ animationDelay: "120ms" }}>
           Moving to New York?
           <br />
           <em className="text-mint">We&apos;ve got your back.</em>
@@ -66,9 +66,9 @@ function Actions({ signedIn, context }: { signedIn: boolean; context?: string | 
         </Link>
       </div>
       {context && (
-        <p className="flex items-center gap-2 text-sm text-muted-foreground">
-          <span className="size-2 rounded-full bg-violet" aria-hidden />
-          {context}
+        <p className="flex max-w-xl items-center gap-2 text-sm text-muted-foreground">
+          <span className="size-2 shrink-0 rounded-full bg-violet" aria-hidden />
+          <span>{context}</span>
         </p>
       )}
     </div>

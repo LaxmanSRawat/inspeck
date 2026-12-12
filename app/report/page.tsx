@@ -50,8 +50,10 @@ export default async function ReportPage({ searchParams }: PageProps<"/report">)
             </p>
             {points && (
               <p className="mt-1 flex items-center gap-2 text-sm text-muted-foreground">
-                <span className="size-2 rounded-full bg-violet" aria-hidden />
-                Paying this rent with Bilt earns about <b className="font-semibold text-foreground">{Math.min(points, 100000).toLocaleString()} points</b> a year
+                <span className="size-2 shrink-0 rounded-full bg-violet" aria-hidden />
+                <span>
+                  Paying this rent with Bilt earns about <b className="font-semibold text-foreground">{Math.min(points, 100000).toLocaleString()} points</b> a year
+                </span>
               </p>
             )}
           </div>
@@ -74,7 +76,7 @@ export default async function ReportPage({ searchParams }: PageProps<"/report">)
         <section className="flex max-w-2xl flex-col gap-6">
           <div className="flex items-end justify-between gap-6">
             <div className="flex flex-col gap-2">
-              <h2 className="rise font-heading text-5xl leading-[1.05]">{h.title}</h2>
+              <h2 className="rise font-heading text-4xl leading-[1.05] md:text-5xl">{h.title}</h2>
               <p className="rise text-lg text-muted-foreground" style={{ animationDelay: "80ms" }}>
                 {h.sub}
               </p>

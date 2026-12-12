@@ -46,7 +46,7 @@ export function SearchView({ area, areas, listings }: { area: Area; areas: Area[
   return (
     <div className="flex min-h-0 flex-1 flex-col">
       <div className="flex flex-wrap items-center gap-3 px-6 pt-5 md:px-10">
-        <div role="search" className="flex flex-1 flex-wrap items-center gap-x-5 gap-y-2 rounded-full border border-input bg-card py-2 pr-2 pl-6">
+        <div role="search" className="flex flex-1 flex-wrap items-center gap-x-5 gap-y-2 rounded-3xl border border-input bg-card py-2 pr-2 pl-6 md:rounded-full">
           <label className="flex min-w-36 flex-col">
             <span className="text-[11px] text-muted-foreground">Where</span>
             <select
@@ -102,7 +102,7 @@ export function SearchView({ area, areas, listings }: { area: Area; areas: Area[
 
       <div className="grid min-h-0 flex-1 grid-cols-1 gap-6 px-6 py-5 md:px-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)]">
         <section aria-label="Listings" className="min-h-0 overflow-y-auto pr-1">
-          <div className="mb-4 flex items-baseline justify-between">
+          <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2">
             <h1 className="font-heading text-[28px] leading-tight">
               {shown.length} listings in {area.label}, <em className="text-mint">fact-checked</em>
             </h1>

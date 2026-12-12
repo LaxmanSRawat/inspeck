@@ -16,7 +16,7 @@ export default async function MoveInPage({ searchParams }: PageProps<"/move-in">
       <main className="flex flex-1 flex-col gap-8 px-6 py-8 md:px-10">
         <div className="flex items-end justify-between gap-6">
           <div className="flex flex-col gap-2">
-            <h1 className="rise font-heading text-5xl leading-[1.05]">
+            <h1 className="rise font-heading text-4xl leading-[1.05] md:text-5xl">
               Moving into <em className="text-mint">{l.street.replace(/ Street$/, " St")}</em>, sorted.
             </h1>
             <p className="rise text-lg text-muted-foreground" style={{ animationDelay: "80ms" }}>

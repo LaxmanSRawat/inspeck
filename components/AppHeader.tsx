@@ -24,7 +24,7 @@ export function SignInLink() {
 export function AppHeader({ step = "none", hrefs = {}, right }: { step?: Step; hrefs?: Partial<Record<Step, string>>; right?: ReactNode }) {
   return (
     <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-line bg-background/85 px-6 backdrop-blur md:px-10">
-      <Link href="/" className="flex w-56 shrink-0 items-center gap-2.5 text-foreground">
+      <Link href="/" className="flex shrink-0 items-center gap-2.5 text-foreground md:w-56">
         <Logo />
         <span className="font-semibold">{APP_NAME}</span>
       </Link>
@@ -46,8 +46,8 @@ export function AppHeader({ step = "none", hrefs = {}, right }: { step?: Step; h
           );
         })}
       </nav>
-      <div className="flex w-56 items-center justify-end gap-4">
-        <Link href="/pass" className="text-[13px] text-muted-foreground hover:text-foreground">
+      <div className="flex items-center justify-end gap-4 md:w-56">
+        <Link href="/pass" className="hidden text-[13px] text-muted-foreground hover:text-foreground sm:inline">
           Block Pass
         </Link>
         {right ?? <SignInLink />}
