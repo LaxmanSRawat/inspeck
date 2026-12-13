@@ -16,7 +16,7 @@ export const THEME_SWITCHER = process.env.NEXT_PUBLIC_THEME_SWITCHER === "on";
  * Runs in <head> before paint: ?theme= wins, then the saved choice, then the default.
  * Pages inside an iframe (the /themes comparison) never save, so they don't change your own choice.
  */
-export const themeBootScript = `(()=>{try{var ok=${JSON.stringify(THEMES.map((t) => t.id))};var q=new URLSearchParams(location.search).get("theme");var top=window.top===window;var t=ok.indexOf(q)>-1?q:(top&&localStorage.getItem("theme"));if(ok.indexOf(t)<0)t=${JSON.stringify(DEFAULT_THEME)};if(top&&q&&ok.indexOf(q)>-1)localStorage.setItem("theme",q);document.documentElement.dataset.theme=t;var mq=new URLSearchParams(location.search).get("mascot");var ms=(mq==="cat"||mq==="bird")?mq:(top&&localStorage.getItem("mascot"));if(ms==="cat"||ms==="bird"){document.documentElement.dataset.mascot=ms;if(top&&mq)localStorage.setItem("mascot",mq);}var hs={warm:["#F2E6CC","#E58A2E","#A3201B"],traffic:["#3F9A5C","#E2B13C","#C7352B"]}[localStorage.getItem("heat-scale")||"warm"];if(hs)hs.forEach(function(c,i){document.documentElement.style.setProperty("--heat-"+i,c)});}catch(e){}})();`;
+export const themeBootScript = `(()=>{try{var ok=${JSON.stringify(THEMES.map((t) => t.id))};var q=new URLSearchParams(location.search).get("theme");var top=window.top===window;var t=ok.indexOf(q)>-1?q:(top&&localStorage.getItem("theme"));if(ok.indexOf(t)<0)t=${JSON.stringify(DEFAULT_THEME)};if(top&&q&&ok.indexOf(q)>-1)localStorage.setItem("theme",q);document.documentElement.dataset.theme=t;var mq=new URLSearchParams(location.search).get("mascot");if(mq==="cat"||mq==="bird")document.documentElement.dataset.mascot=mq;var hs={warm:["#F2E6CC","#E58A2E","#A3201B"],traffic:["#3F9A5C","#E2B13C","#C7352B"]}["traffic"];if(hs)hs.forEach(function(c,i){document.documentElement.style.setProperty("--heat-"+i,c)});}catch(e){}})();`;
 
 export function currentTheme(): Theme {
   if (typeof document === "undefined") return DEFAULT_THEME;
@@ -74,12 +74,10 @@ export const HEAT_SCALES = {
   look: { label: "Ink", stops: null },
 } as const;
 export type HeatScale = keyof typeof HEAT_SCALES;
-export const DEFAULT_HEAT: HeatScale = "warm";
+export const DEFAULT_HEAT: HeatScale = "traffic"; // Laxman picked Traffic light (2026-12-13)
 
 export function currentHeat(): HeatScale {
-  if (typeof localStorage === "undefined") return DEFAULT_HEAT;
-  const v = localStorage.getItem("heat-scale") as HeatScale | null;
-  return v && v in HEAT_SCALES ? v : DEFAULT_HEAT;
+  return DEFAULT_HEAT;
 }
 
 /** Apply a scale to the page (CSS) and tell the 3D views to repaint. */

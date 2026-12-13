@@ -7,7 +7,6 @@ import type { CityRecord } from "@/lib/opendata/building";
 import type { ScoredListing } from "@/lib/report";
 import { CATEGORY_LABEL, ordinal } from "@/lib/verdict";
 import { applyHeat, basemap, heat, heatCss, tokenRgb } from "@/lib/theme";
-import { HeatScalePicker } from "./HeatScalePicker";
 
 export type Focus = {
   url: string;
@@ -296,7 +295,6 @@ export function ExploreMap({
           Fewer
           <span className="h-1.5 w-20 rounded-full" style={{ background: `linear-gradient(90deg, ${heatCss(0)}, ${heatCss(0.5)}, ${heatCss(1)})` }} />
           More complaints · tap a floor
-          <HeatScalePicker />
         </div>
       )}
     </div>
