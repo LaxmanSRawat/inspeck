@@ -45,7 +45,8 @@ const FALLBACK: Record<PidgePose, SvgPose> = {
 // since its fixed night colors don't fit the light looks).
 // Pecky redrawn as an engraving for the Toile look (design-assets/THEME-ASSETS.md T02). CSS shows these
 // instead of the filtered cartoon whenever the page is in Toile with the pigeon set, so there is no flash.
-const TOILE_POSES = new Set<PidgePose>(["wave", "rest", "look", "clipboard", "hardhat", "box", "map", "pass", "flying"]);
+// Off at Laxman's request (2026-12-13): the cartoon Pecky reads better. Add poses here to bring them back.
+const TOILE_POSES = new Set<PidgePose>([]);
 
 const NEAREST: Partial<Record<PidgePose, PidgePose>> = { flying: "wave", celebrate: "wave", confused: "look", sleep: "rest", thumbsup: "clipboard", avatar: "rest" };
 
