@@ -8,12 +8,12 @@ import { cn } from "@/lib/utils";
 
 // The move as a row of prints on a timeline (design/STYLES.md). Riso: tilted colour prints, tapping one floods the
 // screen with its ink. Toile: engraved plates in a double cobalt rule, numbered in Roman numerals, a cobalt ink wash.
-const PRINTS: { title: string; text: string; tag: string; ink: string; pose: PidgePose; href: string; tilt: number; lift: number }[] = [
-  { title: "Find a place", text: "A map of listings, each with a score for its building.", tag: "Search", ink: "var(--riso-blue)", pose: "map", href: "/search", tilt: -4, lift: 18 },
-  { title: "Check the claims", text: "Every line in the listing, held up to HPD, 311 and DOB.", tag: "Records", ink: "var(--riso-pink)", pose: "look", href: "/check", tilt: 3, lift: 0 },
-  { title: "See the building", text: "Complaints floor by floor, with your floor lit up.", tag: "3D", ink: "var(--riso-olive)", pose: "hardhat", href: "/search", tilt: -2, lift: 26 },
-  { title: "Move in", text: "Movers and a cleaning bundle, paid through Bilt.", tag: "Bilt", ink: "var(--riso-red)", pose: "box", href: "/search", tilt: 4, lift: 8 },
-  { title: "Meet the block", text: "Bilt Dining spots and small quests around your door.", tag: "Block", ink: "var(--riso-yellow)", pose: "pass", href: "/search", tilt: -3, lift: 20 },
+const PRINTS: { title: string; text: string; ink: string; pose: PidgePose; href: string; tilt: number; lift: number }[] = [
+  { title: "Find a place", text: "A map of listings, each with a score for its building.", ink: "var(--riso-blue)", pose: "map", href: "/search", tilt: -4, lift: 18 },
+  { title: "Check the claims", text: "Every line in the listing, held up to HPD, 311 and DOB.", ink: "var(--riso-pink)", pose: "look", href: "/check", tilt: 3, lift: 0 },
+  { title: "See the building", text: "Complaints floor by floor, with your floor lit up.", ink: "var(--riso-olive)", pose: "hardhat", href: "/search", tilt: -2, lift: 26 },
+  { title: "Move in", text: "Movers and a cleaning bundle, paid through Bilt so the move earns rewards.", ink: "var(--riso-red)", pose: "box", href: "/search", tilt: 4, lift: 8 },
+  { title: "Meet the block", text: "Bilt Dining spots around your door, where paying with Bilt earns rewards.", ink: "var(--riso-yellow)", pose: "pass", href: "/search", tilt: -3, lift: 20 },
 ];
 
 const ROMAN = ["I", "II", "III", "IV", "V"];
@@ -66,13 +66,6 @@ export function MovePrints({ look }: { look: "riso" | "toile" }) {
               <span className="flex flex-col gap-1.5">
                 <span className={toile ? "font-heading text-xl leading-tight" : "text-lg leading-tight font-bold tracking-[-0.02em]"}>{p.title}</span>
                 <span className="text-sm leading-snug text-muted-foreground">{p.text}</span>
-                {toile ? (
-                  <span className="w-fit border border-mint/60 px-1.5 py-px text-[10px] tracking-[0.14em] text-mint uppercase">{p.tag}</span>
-                ) : (
-                  <span className="riso-tag w-fit rounded-full px-2 py-0.5 text-foreground" style={{ background: `color-mix(in oklab, ${p.ink} 70%, var(--background))` }}>
-                    {p.tag}
-                  </span>
-                )}
               </span>
             </span>
           </a>

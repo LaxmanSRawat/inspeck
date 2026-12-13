@@ -25,7 +25,7 @@ export default function Home() {
   );
 }
 
-const SOURCES = ["HPD violations", "HPD complaints", "311 service requests", "DOB permits", "DOB complaints", "PLUTO building data"];
+const SOURCES = ["StreetEasy listings", "Zillow listings", "HPD violations", "HPD complaints", "311 service requests", "DOB permits", "DOB complaints", "PLUTO building data"];
 
 function NightHome() {
   return (
@@ -34,7 +34,7 @@ function NightHome() {
       <main className="relative z-10 flex flex-1 flex-col items-center gap-6 px-6 pt-14 text-center md:pt-20">
         <span className="rise flex items-center gap-2.5 rounded-full border border-line px-3.5 py-1.5 text-sm text-muted-foreground">
           <span className="pulse-dot size-2 rounded-full bg-mint" />
-          Live from NYC Open Data · HPD · 311 · DOB
+          Live from NYC Open Data, Zillow and StreetEasy
         </span>
         <h1 className="rise font-heading text-5xl leading-[1.02] md:text-7xl" style={{ animationDelay: "120ms" }}>
           Moving to New York?
@@ -42,7 +42,7 @@ function NightHome() {
           <em className="text-mint">We&apos;ve got your back.</em>
         </h1>
         <p className="rise max-w-xl text-lg text-muted-foreground" style={{ animationDelay: "240ms" }}>
-          Every listing fact-checked against city records. See the building floor by floor, and walk the block before you sign.
+          We show you every listing fact-checked against city records, walk you through the building floor by floor, and take you around the block before you sign.
         </p>
         <MemberActionsSlot />
       </main>
@@ -79,7 +79,7 @@ function ToileHome() {
           </div>
           <div className="flex flex-col gap-5 md:pt-8">
             <p className="max-w-md text-[17px] leading-snug text-muted-foreground">
-              Every listing fact-checked against city records. See the building floor by floor, and walk the block before you sign.
+              We show you every listing fact-checked against city records, walk you through the building floor by floor, and take you around the block before you sign.
             </p>
             <MemberActionsSlot align="start" />
           </div>
@@ -87,7 +87,7 @@ function ToileHome() {
         <MovePrints look="toile" />
       </main>
       <div className="relative z-10 flex h-10 items-center overflow-hidden border-t border-line bg-background text-sm text-mint">
-        <span className="relative z-10 flex h-full shrink-0 items-center gap-2 border-r border-line bg-background px-5 font-heading text-base italic">Live from NYC Open Data</span>
+        <span className="relative z-10 flex h-full shrink-0 items-center gap-2 border-r border-line bg-background px-5 font-heading text-base italic">Live from NYC Open Data, Zillow and StreetEasy</span>
         <div className="ticker-track flex shrink-0 whitespace-nowrap" aria-hidden>
           {[0, 1].map((k) => (
             <span key={k} className="flex shrink-0">
@@ -120,7 +120,7 @@ function RisoHome() {
           </h1>
           <div className="flex flex-col gap-5 md:pt-3">
             <p className="max-w-md text-[17px] leading-snug text-muted-foreground">
-              Every listing fact-checked against city records. See the building floor by floor, and walk the block before you sign.
+              We show you every listing fact-checked against city records, walk you through the building floor by floor, and take you around the block before you sign.
             </p>
             <MemberActionsSlot align="start" />
           </div>
@@ -128,7 +128,7 @@ function RisoHome() {
         <MovePrints look="riso" />
       </main>
       <footer className="flex flex-wrap items-center justify-between gap-2 px-6 pb-5 font-[family-name:var(--font-data)] text-[11px] text-muted-foreground md:px-10">
-        <span>Live from NYC Open Data · HPD · 311 · DOB · PLUTO</span>
+        <span>Live from NYC Open Data, Zillow and StreetEasy</span>
         <NyClock />
       </footer>
     </div>
@@ -149,16 +149,11 @@ async function MemberActions({ align }: { align: "center" | "start" }) {
     <Actions
       align={align}
       signedIn={!!m}
-      context={
-        m
-          ? `${m.tier} · ${m.points.toLocaleString()} points${m.nextTier && m.nextTierPoints ? `. A $4,000 rent paid with Bilt earns 48,000 points a year, ${Math.min(100, Math.round((48000 / m.nextTierPoints) * 100))}% of the way to ${m.nextTier.replace(" Tier", "")}.` : ""}`
-          : null
-      }
     />
   );
 }
 
-function Actions({ signedIn, context, align }: { signedIn: boolean; context?: string | null; align: "center" | "start" }) {
+function Actions({ signedIn, align }: { signedIn: boolean; align: "center" | "start" }) {
   return (
     <div className={cn("flex flex-col gap-4", align === "center" ? "items-center" : "items-start")}>
       <div className={cn("flex flex-wrap gap-3", align === "center" && "justify-center")}>
@@ -177,12 +172,9 @@ function Actions({ signedIn, context, align }: { signedIn: boolean; context?: st
           {signedIn ? "Paste a listing link" : "Browse a neighborhood"}
         </Link>
       </div>
-      {context && (
-        <p className={cn("max-w-lg text-sm text-pretty text-muted-foreground", align === "center" ? "text-center" : "text-left")}>
-          <span className="mr-2 inline-block size-2 rounded-full bg-violet align-middle" aria-hidden />
-          {context}
-        </p>
-      )}
+      <p className={cn("secret max-w-md text-[15px] text-pretty text-muted-foreground", align === "center" ? "text-center" : "text-left")}>
+        <span className="font-heading text-base text-mint italic">Psst, a little secret:</span> pay your new place&apos;s rent through Bilt and your rent starts earning you rewards.
+      </p>
     </div>
   );
 }
