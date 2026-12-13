@@ -374,3 +374,39 @@ html { caret-color: var(--brand-mint); scrollbar-color: var(--brand-line-2) tran
 
 [data-theme="riso"] .block-pin { background: var(--riso-red); border-color: var(--brand-night-3); box-shadow: 0 0 0 4px color-mix(in oklab, var(--riso-red) 25%, transparent); }
 [data-theme="riso"] .block-pin-home { background: var(--riso-blue); }
+
+/* Toile home plates: engraved card in a double cobalt rule, Pecky printed in cobalt */
+.toile-plate {
+  background: color-mix(in oklab, var(--brand-mint) 5%, var(--brand-night-3));
+  border: 1px solid var(--brand-mint);
+  box-shadow: inset 0 0 0 5px var(--brand-night-3), inset 0 0 0 6px color-mix(in oklab, var(--brand-mint) 55%, transparent);
+}
+
+/* The "checking the record" building (CheckingLoader): Night keeps its lit windows; Toile is an engraving
+   (hatched façade, cobalt-lit window); Riso is flat print with a red-orange lit window. */
+:root, [data-theme="night"] {
+  --loader-ink: var(--brand-paper);
+  --loader-body: var(--brand-night);
+  --loader-window: var(--brand-night-3);
+  --loader-window-edge: none;
+  --loader-lit: var(--brand-amber);
+}
+[data-theme="night"] .loader-escape { display: none; }
+[data-theme="toile"] {
+  --loader-ink: var(--brand-mint);
+  --loader-body: url(#loader-hatch);
+  --loader-window: var(--brand-night-3);
+  --loader-window-edge: var(--brand-mint);
+  --loader-lit: var(--brand-mint);
+}
+[data-theme="toile"] .loader-scan { box-shadow: none; height: 1px; }
+[data-theme="toile"] .loader-ring { border-width: 1px; }
+[data-theme="riso"] {
+  --loader-ink: var(--brand-paper);
+  --loader-body: var(--brand-night-3);
+  --loader-window: color-mix(in oklab, var(--riso-blue) 35%, var(--brand-night-3));
+  --loader-window-edge: none;
+  --loader-lit: var(--riso-red);
+}
+[data-theme="riso"] .loader-scan { background: var(--riso-red); box-shadow: none; }
+[data-theme="riso"] .loader-ring { border-color: var(--riso-red); border-style: dashed; }

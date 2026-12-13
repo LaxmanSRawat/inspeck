@@ -1,6 +1,6 @@
 # Redesign styles (2026-12-12)
 
-Three looks the app can switch between, so Laxman can compare them before one becomes the default. Switch with `?theme=night|toile|riso` on any page, the small switcher at the bottom right, or open `/themes` to see all three side by side. The default is set in `lib/theme.ts`.
+Three looks the app can switch between, so Laxman can compare them before one becomes the default. Switch with `?theme=night|toile|riso` on any page, the small switcher at the bottom right, or open `/themes` to see all three side by side. The default is set in `lib/theme.ts`: **Toile** since 2026-12-12 (Laxman's pick), with the Riso home layout (headline left, the move as a row of plates on a timeline) printed in cobalt.
 
 The references: [social-impact-capital.com](https://social-impact-capital.com/) and a Pinterest pin. Both Pinterest links in the request (`pin.it/EeBiZLbOY` and `pin.it/7rmY1tMPY`) open the same pin, "Card to Page Transition" (Morning, Mostly by Tubik Studio), so the third reference is still missing.
 

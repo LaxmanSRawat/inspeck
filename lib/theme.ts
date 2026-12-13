@@ -8,7 +8,7 @@ export const THEMES = [
 export type Theme = (typeof THEMES)[number]["id"];
 
 /** The look everyone sees unless they pick another. Change this (or NEXT_PUBLIC_THEME) to make one the default. */
-export const DEFAULT_THEME: Theme = (process.env.NEXT_PUBLIC_THEME as Theme) || "night";
+export const DEFAULT_THEME: Theme = (process.env.NEXT_PUBLIC_THEME as Theme) || "toile";
 export const THEME_SWITCHER = process.env.NEXT_PUBLIC_THEME_SWITCHER !== "off";
 
 /**

@@ -3,7 +3,7 @@ import { Suspense } from "react";
 import { Art } from "@/components/brand/Art";
 import { Header } from "@/components/Header";
 import { Pidge } from "@/components/brand/Pidge";
-import { RisoPrints } from "@/components/home/RisoPrints";
+import { MovePrints } from "@/components/home/MovePrints";
 import { NyClock, RomanDate } from "@/components/home/Dates";
 import { memberContext } from "@/lib/bilt/member";
 import { cn } from "@/lib/utils";
@@ -61,38 +61,32 @@ function NightHome() {
   );
 }
 
-/* Toile: an engraved city framing a centred, capitalised statement, a Roman-numeral date, a ticker of sources. */
+/* Toile: the Riso layout (headline left, the move as a row of plates on a timeline) printed in one cobalt ink,
+   with the Roman-numeral date and the ticker of sources. */
 function ToileHome() {
   return (
     <div className="relative flex min-h-dvh flex-col overflow-hidden">
       <Header />
-      <main className="relative z-10 flex flex-1 flex-col items-center px-6 pt-10 pb-[30vh] text-center md:pt-12">
-        <RomanDate className="font-heading text-lg tracking-[0.12em] text-mint" />
-        <h1 className="mt-5 font-heading text-[clamp(2.75rem,6.2vw,5.25rem)] leading-[0.95] tracking-[-0.02em] text-mint uppercase">
-          <span className="ink-in block">Moving to</span>
-          <span className="ink-in block" style={{ animationDelay: "180ms" }}>
-            New York?
-          </span>
-        </h1>
-        <p className="ink-in mt-4 font-heading text-3xl italic md:text-4xl" style={{ animationDelay: "360ms" }}>
-          We&apos;ve got your back.
-        </p>
-        <p className="mt-5 max-w-[34rem] text-lg text-muted-foreground">
-          Every listing fact-checked against city records. See the building floor by floor, and walk the block before you sign.
-        </p>
-        <div className="mt-7">
-          <MemberActionsSlot />
-        </div>
+      <main className="flex flex-1 flex-col">
+        <section className="grid gap-8 px-6 pt-8 md:grid-cols-[1.55fr_1fr] md:items-start md:px-10 md:pt-10">
+          <div>
+            <RomanDate className="font-heading text-base tracking-[0.12em] text-mint" />
+            <h1 className="mt-2 font-heading text-[clamp(2.5rem,5vw,4.5rem)] leading-[0.95] tracking-[-0.015em] text-mint uppercase">
+              <span className="ink-in block">Moving to New York?</span>
+            </h1>
+            <p className="ink-in mt-2 font-heading text-[clamp(2rem,3.6vw,3.25rem)] leading-[1] italic" style={{ animationDelay: "200ms" }}>
+              We&apos;ve got your back.
+            </p>
+          </div>
+          <div className="flex flex-col gap-5 md:pt-8">
+            <p className="max-w-md text-[17px] leading-snug text-muted-foreground">
+              Every listing fact-checked against city records. See the building floor by floor, and walk the block before you sign.
+            </p>
+            <MemberActionsSlot align="start" />
+          </div>
+        </section>
+        <MovePrints look="toile" />
       </main>
-      <div aria-hidden className="skyline-art pointer-events-none absolute inset-x-0 bottom-10 z-0 h-[27vh]" style={{ ["--art" as string]: "url(/backgrounds/skyline-hero.webp)" }} />
-      <div className="absolute bottom-24 left-[5%] z-10 hidden flex-col items-start gap-2 lg:flex">
-        <span className="say px-3.5 py-2 text-lg leading-tight">
-          First NYC lease?
-          <br />
-          Stick with me.
-        </span>
-        <Pidge pose="wave" size={92} />
-      </div>
       <div className="relative z-10 flex h-10 items-center overflow-hidden border-t border-line bg-background text-sm text-mint">
         <span className="relative z-10 flex h-full shrink-0 items-center gap-2 border-r border-line bg-background px-5 font-heading text-base italic">Live from NYC Open Data</span>
         <div className="ticker-track flex shrink-0 whitespace-nowrap" aria-hidden>
@@ -132,7 +126,7 @@ function RisoHome() {
             <MemberActionsSlot align="start" />
           </div>
         </section>
-        <RisoPrints />
+        <MovePrints look="riso" />
       </main>
       <footer className="flex flex-wrap items-center justify-between gap-2 px-6 pb-5 font-[family-name:var(--font-data)] text-[11px] text-muted-foreground md:px-10">
         <span>Live from NYC Open Data · HPD · 311 · DOB · PLUTO</span>
