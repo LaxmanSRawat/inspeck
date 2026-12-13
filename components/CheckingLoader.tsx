@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { Art } from "@/components/brand/Art";
 import { Pidge } from "@/components/brand/Pidge";
 import { AppHeader } from "@/components/AppHeader";
 
@@ -18,6 +19,9 @@ export function CheckingLoader({ title, kicker, lines, bare = false }: { title: 
       {!bare && <AppHeader />}
       <main className={bare ? "flex flex-col items-center gap-10 px-6 py-10" : "grid flex-1 grid-cols-1 items-center gap-12 px-6 py-10 md:grid-cols-2 md:px-16"} aria-busy="true" aria-live="polite">
         <div className={bare ? "relative mx-auto flex size-[280px] items-center justify-center" : "relative mx-auto flex size-[360px] items-center justify-center"}>
+          <div aria-hidden className="pointer-events-none absolute -inset-16 opacity-40 mix-blend-screen">
+            <Art src="/backgrounds/checking-bg.webp" fallback="/brand/skyline.svg" className="size-full rounded-full object-cover [mask-image:radial-gradient(closest-side,black,transparent)]" />
+          </div>
           {[0, 1, 2].map((i) => (
             <span key={i} aria-hidden className="loader-ring absolute inset-0 rounded-full border-[1.5px] border-mint" style={{ animationDelay: `${i}s` }} />
           ))}

@@ -2,7 +2,11 @@ import crypto from "node:crypto";
 import { cookies } from "next/headers";
 import { AUTH, CLIENT_ID, REDIRECT } from "@/lib/bilt/member";
 
-export async function GET() {
+export async function GET(req: Request) {
+  // Bilt's hackathon client only accepts http://localhost:45454/callback, so sign-in can only finish
+  // on a local run on that port. Elsewhere, explain instead of sending people to a dead end.
+  const here = new URL(req.url);
+  if (here.host !== new URL(REDIRECT).host) return Response.redirect(new URL("/?signin=local-only", here), 302);
   const verifier = crypto.randomBytes(32).toString("base64url");
   const state = crypto.randomBytes(12).toString("base64url");
   const challenge = crypto.createHash("sha256").update(verifier).digest("base64url");

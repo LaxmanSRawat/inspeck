@@ -101,7 +101,7 @@ export function PassView({ initial, welcome }: { initial: Pass; welcome: boolean
             <br />
             while you sleep.
           </span>
-          <Pidge pose="pass" size={84} />
+          <Pidge pose={pass.active ? "celebrate" : "pass"} size={84} />
         </div>
       </section>
     </div>

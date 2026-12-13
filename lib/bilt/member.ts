@@ -11,9 +11,11 @@ export const CLIENT_ID = process.env.BILT_MCP_CLIENT_ID ?? "hackathon-connector"
 export const REDIRECT = process.env.BILT_MCP_REDIRECT_URI ?? "http://localhost:45454/callback";
 
 type Tokens = { access_token: string; refresh_token?: string; expires_in: number; obtained_at: number };
+type Stored = Tokens | { signedOut: true };
 
 async function loadTokens(): Promise<Tokens | null> {
-  const t = await cacheGet<Tokens>("bilt", "member-tokens");
+  const t = await cacheGet<Stored>("bilt", "member-tokens");
+  if (t && "signedOut" in t) return null;
   if (t) return t;
   try {
     // local dev: tokens from scripts/bilt-login.mjs
@@ -23,6 +25,11 @@ async function loadTokens(): Promise<Tokens | null> {
   } catch {
     return null;
   }
+}
+
+export async function signOut() {
+  await cacheSet<Stored>("bilt", "member-tokens", { signedOut: true });
+  await cacheSet("bilt", "member-context", null);
 }
 
 export async function saveTokens(t: Omit<Tokens, "obtained_at">) {

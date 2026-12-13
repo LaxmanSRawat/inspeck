@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { Art } from "@/components/brand/Art";
 import { Header } from "@/components/Header";
+import { SigninNotice } from "@/components/SigninNotice";
 import { Pidge } from "@/components/brand/Pidge";
 import { MovePrints } from "@/components/home/MovePrints";
 import { NyClock } from "@/components/home/Dates";
@@ -12,6 +13,9 @@ import { cn } from "@/lib/utils";
 export default function Home() {
   return (
     <>
+      <Suspense>
+        <SigninNotice />
+      </Suspense>
       <div className="look-only" data-look="night">
         <NightHome />
       </div>

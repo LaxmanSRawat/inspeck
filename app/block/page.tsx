@@ -38,8 +38,18 @@ export default async function BlockPage({ searchParams }: PageProps<"/block">) {
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div className="flex flex-col gap-1">
             {paid?.status === "COMPLETED" ? (
-              <span className="rise w-fit rounded-full border border-mint px-3 py-1 text-xs text-mint">
-                Move-in bundle paid with Bilt{paid.amounts ? ` · ${usd(paid.amounts.subtotalCents)}` : ""}
+              <span className="rise flex w-fit flex-wrap items-center gap-2">
+                <span className="rounded-full border border-mint px-3 py-1 text-xs text-mint">
+                  Move-in bundle paid with Bilt{paid.amounts ? ` · ${usd(paid.amounts.subtotalCents)}` : ""}
+                </span>
+                {paid.amounts ? (
+                  <span
+                    className="rounded-full border border-violet px-3 py-1 text-xs text-violet"
+                    title="Estimate at about 1 point per $1. Bilt Checkout runs as a guest in this hackathon, so the points aren't credited to your Bilt account yet."
+                  >
+                    ≈ {Math.floor(paid.amounts.subtotalCents / 100).toLocaleString()} Bilt points earned (est.)
+                  </span>
+                ) : null}
               </span>
             ) : paid ? (
               <span className="rise w-fit rounded-full border border-amber px-3 py-1 text-xs text-amber">
@@ -57,7 +67,7 @@ export default async function BlockPage({ searchParams }: PageProps<"/block">) {
               <br />
               dinner nearby.
             </span>
-            <Pidge pose="map" size={80} />
+            <Pidge pose={paid?.status === "COMPLETED" ? "celebrate" : "map"} size={80} />
           </div>
         </div>
         <BlockView home={[r.place.lng, r.place.lat]} homeLabel={r.listing.name} spots={spots} />
