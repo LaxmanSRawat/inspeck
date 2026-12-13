@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { connection } from "next/server";
+import { Suspense } from "react";
 import { recent, type ActivityEvent } from "@/lib/activity";
 
 export const metadata: Metadata = { title: "Activity", robots: { index: false, follow: false } };
@@ -81,7 +82,7 @@ function summarize(ev: ActivityEvent[], days: number) {
   return { ev, views, visitors, sessions, today, byDay, maxDay, reached, actions };
 }
 
-export default async function ActivityPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
+async function Dashboard({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const sp = await searchParams;
   const key = process.env.ACTIVITY_KEY;
   if (!key || sp.key !== key)
@@ -175,5 +176,15 @@ export default async function ActivityPage({ searchParams }: { searchParams: Pro
         </ul>
       </section>
     </main>
+  );
+}
+
+type Params = { searchParams: Promise<Record<string, string | string[] | undefined>> };
+
+export default function ActivityPage({ searchParams }: Params) {
+  return (
+    <Suspense fallback={<main className="flex flex-1 items-center justify-center p-10 text-muted-foreground">Counting visitors…</main>}>
+      <Dashboard searchParams={searchParams} />
+    </Suspense>
   );
 }
