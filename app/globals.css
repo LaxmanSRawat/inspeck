@@ -284,8 +284,14 @@ html { caret-color: var(--brand-mint); scrollbar-color: var(--brand-line-2) tran
 [data-theme="toile"] .theme-switcher { border-radius: 2px; }
 [data-theme="toile"] :is(.pidge img, .brand-mark img) { filter: url(#ink-toile); }
 [data-theme="toile"] .brand-name { font-family: var(--font-heading); font-size: 1.05rem; font-weight: 400; letter-spacing: 0.08em; text-transform: uppercase; }
-[data-theme="toile"] img[src*="illustrations"] { filter: url(#ink-toile); }
-[data-theme="riso"] img[src*="illustrations"] { filter: grayscale(1) contrast(1.15); mix-blend-mode: multiply; }
+/* Art in the light looks. Sticker art (transparent: bundles, stamps) prints in the look's ink;
+   painted scenes go one-ink; "screen blend" art drawn on black (illus-*) prints as a negative. */
+[data-theme="toile"] :is(img[src*="illustrations"], img[src*="stamps"]) { filter: url(#ink-toile); }
+[data-theme="toile"] img[src*="illus-"] { filter: url(#ink-toile-neg); mix-blend-mode: multiply; }
+[data-theme="riso"] img[src*="neighborhood-"] { filter: grayscale(1) contrast(1.15); mix-blend-mode: multiply; }
+[data-theme="riso"] img[src*="illus-"] { filter: invert(1) grayscale(1) contrast(1.2); mix-blend-mode: multiply; }
+[data-theme="riso"] img[src*="stamps"] { filter: grayscale(1) contrast(1.4) brightness(0.75); mix-blend-mode: multiply; }
+:is([data-theme="toile"], [data-theme="riso"]) .mix-blend-screen:has(img[src*="illus-"]) { mix-blend-mode: normal; }
 [data-theme="riso"] .brand-mark img { filter: grayscale(1) contrast(1.6) brightness(0.8); }
 [data-theme="riso"] .brand-name { font-weight: 800; letter-spacing: -0.02em; }
 [data-theme="riso"] .brand-name::after { content: ""; display: inline-block; width: 0.42em; height: 0.42em; margin-left: 0.18em; border-radius: 99px; background: var(--riso-red); }

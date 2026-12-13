@@ -52,6 +52,14 @@ function InkFilters() {
           <feFuncB type="table" tableValues="0.47 0.784 0.93 0.969" />
         </feComponentTransfer>
       </filter>
+      <filter id="ink-toile-neg" colorInterpolationFilters="sRGB">
+        <feColorMatrix type="matrix" values="0.33 0.33 0.33 0 0  0.33 0.33 0.33 0 0  0.33 0.33 0.33 0 0  0 0 0 1 0" />
+        <feComponentTransfer>
+          <feFuncR type="table" tableValues="0.984 0.62 0.169 0.106" />
+          <feFuncG type="table" tableValues="0.984 0.64 0.188 0.11" />
+          <feFuncB type="table" tableValues="0.969 0.93 0.784 0.47" />
+        </feComponentTransfer>
+      </filter>
       <filter id="ink-riso" x="0" y="0" width="100%" height="100%">
         <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="4" result="n" />
         <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -0.8 1.3" result="speckle" />
