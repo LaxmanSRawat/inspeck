@@ -233,9 +233,17 @@
 .score-ring { animation: ring-draw 1.4s ease-out both; }
 
 /* S7 block pins */
-.block-pin { width: 14px; height: 14px; border-radius: 999px; background: var(--brand-violet); border: 2px solid var(--brand-paper); cursor: pointer; box-shadow: 0 0 0 4px color-mix(in oklab, var(--brand-violet) 25%, transparent); transition: transform .15s; }
-.block-pin[data-active="true"], .block-pin:hover { transform: scale(1.5); }
-.block-pin-home { width: 18px; height: 18px; background: var(--brand-mint); box-shadow: 0 0 0 6px color-mix(in oklab, var(--brand-mint) 25%, transparent); animation: pulse-ring 2s infinite; }
+/* Block map markers: Bilt Dining spots are turning coins, home is a bobbing pin */
+.block-pin { display: block; padding: 0; background: none; border: 0; cursor: pointer; transition: transform .2s; }
+.block-pin .coin3d-spin { animation-delay: var(--spin-delay, 0s); }
+.block-pin .coin3d { filter: drop-shadow(0 3px 2px color-mix(in oklab, var(--brand-night) 35%, transparent)); }
+.block-pin[data-active="true"], .block-pin:hover { transform: scale(1.45); z-index: 2; }
+.block-pin[data-active="true"] .coin3d-spin { animation-duration: 2.4s; }
+.home-pin { display: block; width: 34px; height: 44px; transform-origin: 50% 100%; animation: home-bob 2.4s ease-in-out infinite; }
+.home-pin-body { fill: var(--brand-mint); stroke: var(--brand-night-3); stroke-width: 2; }
+.home-pin-glyph { stroke: var(--brand-night-3); }
+@keyframes home-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+@media (prefers-reduced-motion: reduce) { .home-pin { animation: none; } }
 .area-pin[data-dim="true"] { opacity: 0.35; }
 .area-pin[data-hidden="true"] { display: none; }
 
@@ -372,8 +380,7 @@ html { caret-color: var(--brand-mint); scrollbar-color: var(--brand-line-2) tran
 }
 @media (prefers-reduced-motion: reduce) { .flood-layer { display: none; } }
 
-[data-theme="riso"] .block-pin { background: var(--riso-red); border-color: var(--brand-night-3); box-shadow: 0 0 0 4px color-mix(in oklab, var(--riso-red) 25%, transparent); }
-[data-theme="riso"] .block-pin-home { background: var(--riso-blue); }
+[data-theme="riso"] .home-pin-body { fill: var(--riso-blue); }
 
 /* Toile home plates: engraved card in a double cobalt rule, Pecky printed in cobalt */
 .toile-plate {

@@ -3,7 +3,21 @@
 import { useEffect, useRef } from "react";
 import mapboxgl from "mapbox-gl";
 import "mapbox-gl/dist/mapbox-gl.css";
+import { createRoot, type Root } from "react-dom/client";
 import { basemap } from "@/lib/theme";
+import { Coin3D } from "@/components/brand/Coin3D";
+
+/** Home: an engraved map pin with a little house, bobbing over the building. */
+function HomePin() {
+  return (
+    <span aria-hidden className="home-pin">
+      <svg viewBox="0 0 40 52" className="size-full">
+        <path d="M20 50 C20 50 4 31 4 19 A16 16 0 0 1 36 19 C36 31 20 50 20 50 Z" className="home-pin-body" />
+        <path d="M12.5 21.5 L20 14.5 L27.5 21.5 M14.5 19.8 V27.5 H25.5 V19.8 M18 27.5 V22.8 H22 V27.5" fill="none" className="home-pin-glyph" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    </span>
+  );
+}
 
 export type BlockPin = { id: string; name: string; lng: number; lat: number; kind: "dining" | "home" };
 
@@ -39,18 +53,28 @@ export function BlockMap({ home, pins, active, onPick }: { home: [number, number
     const m = map.current;
     if (!m) return;
     const list: mapboxgl.Marker[] = [];
+    const roots: Root[] = [];
     marks.current.clear();
-    for (const p of pins) {
+    pins.forEach((p, i) => {
       const b = document.createElement("button");
       b.type = "button";
       b.className = p.kind === "home" ? "block-pin block-pin-home" : "block-pin";
+      // Stagger the turning so the coins don't spin in lockstep.
+      b.style.setProperty("--spin-delay", `${-(i * 0.83) % 6}s`);
+      const r = createRoot(b);
+      r.render(p.kind === "home" ? <HomePin /> : <Coin3D glyph="dining" size={30} />);
+      roots.push(r);
       b.setAttribute("aria-label", p.name);
       b.title = p.name;
       b.onclick = () => onPick(p.id);
       marks.current.set(p.id, b);
-      list.push(new mapboxgl.Marker({ element: b }).setLngLat([p.lng, p.lat]).addTo(m));
-    }
-    return () => list.forEach((x) => x.remove());
+      list.push(new mapboxgl.Marker({ element: b, anchor: p.kind === "home" ? "bottom" : "center" }).setLngLat([p.lng, p.lat]).addTo(m));
+    });
+    return () => {
+      list.forEach((x) => x.remove());
+      // Unmount after the current render pass finishes.
+      queueMicrotask(() => roots.forEach((r) => r.unmount()));
+    };
   }, [pins, onPick]);
 
   useEffect(() => {
