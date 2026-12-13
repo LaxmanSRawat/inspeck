@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { MaybeImage } from "@/components/brand/MaybeImage";
 import { Pidge } from "@/components/brand/Pidge";
 import { cn } from "@/lib/utils";
 import { BUNDLE } from "@/lib/movein";
@@ -73,6 +74,7 @@ export function MoveInFlow({
 
       {/* 2. Why move in through us */}
       <section className="flex flex-col gap-5">
+        <MaybeImage src="/illustrations/illus-move-in.webp" alt="" width={1600} height={600} className="aspect-[8/3] w-full rounded-3xl border border-line object-cover" />
         <div className="flex items-end justify-between gap-6">
           <div className="flex flex-col gap-2">
             <h2 className="font-heading text-3xl leading-tight md:text-4xl">Why move in with us</h2>

@@ -1,6 +1,8 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
+import { MaybeImage } from "@/components/brand/MaybeImage";
+import { neighborStamp } from "@/lib/brand";
 import { cn } from "@/lib/utils";
 
 // S8: block quests with self check-in (stamps kept in the browser).
@@ -16,9 +18,12 @@ const snap = () => {
 const EMPTY = {};
 
 export const QUESTS = [
-  { id: "dining", title: "Eat at a Bilt Dining spot on your block", hint: "Any pin on the map counts." },
-  { id: "laundry", title: "Find your laundromat", hint: "Or the basement machines, if you're lucky." },
-  { id: "bodega", title: "Learn your bodega cat's name", hint: "Every block has one." },
+  { id: "dining", title: "Eat at a Bilt Dining spot on your block", hint: "Any pin on the map counts.", stamp: "/stamps/stamp-dining.png" },
+  { id: "slice", title: "Find your go-to slice", hint: "Every New Yorker has one.", stamp: "/stamps/stamp-first-slice.png" },
+  { id: "coffee", title: "Pick your morning coffee spot", hint: "Bodega coffee counts.", stamp: "/stamps/stamp-coffee.png" },
+  { id: "laundry", title: "Find your laundromat", hint: "Or the basement machines, if you're lucky.", stamp: "/stamps/stamp-laundromat.png" },
+  { id: "park", title: "Sit in the nearest park", hint: "Bring the coffee.", stamp: "/stamps/stamp-park.png" },
+  { id: "neighbor", title: "Say hi to a neighbor", hint: "The super counts too.", stamp: "" },
 ];
 
 export function Quests() {
@@ -49,12 +54,24 @@ export function Quests() {
                 onClick={() => stamp(q.id)}
                 aria-pressed={on}
                 aria-label={on ? `Undo check-in: ${q.title}` : `Check in: ${q.title}`}
-                className={cn(
-                  "flex size-11 shrink-0 rotate-[-8deg] items-center justify-center rounded-full border-2 border-dashed text-[10px] font-semibold tracking-wide uppercase transition",
-                  on ? "border-solid border-amber bg-amber/10 text-amber" : "border-input text-muted-foreground hover:border-amber",
-                )}
+                className="shrink-0 rounded-full transition hover:scale-105"
               >
-                {on ? "Done" : "Stamp"}
+                <MaybeImage
+                  src={q.stamp || neighborStamp()}
+                  width={52}
+                  height={52}
+                  className={cn("size-13 object-contain transition", !on && "opacity-35 grayscale")}
+                  fallback={
+                    <span
+                      className={cn(
+                        "flex size-11 rotate-[-8deg] items-center justify-center rounded-full border-2 border-dashed text-[10px] font-semibold tracking-wide uppercase",
+                        on ? "border-solid border-amber bg-amber/10 text-amber" : "border-input text-muted-foreground hover:border-amber",
+                      )}
+                    >
+                      {on ? "Done" : "Stamp"}
+                    </span>
+                  }
+                />
               </button>
               <span className="flex flex-col">
                 <span className={cn("text-[15px]", on && "text-muted-foreground line-through")}>{q.title}</span>

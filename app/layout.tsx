@@ -20,6 +20,9 @@ const plexMono = IBM_Plex_Mono({ variable: "--ff-plex-mono", subsets: ["latin"],
 const fontVars = [instrumentSans, instrumentSerif, patrickHand, newsreader, hanken, schibsted, plexMono].map((f) => f.variable).join(" ");
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://eeg-rental-finder.netlify.app"),
+  openGraph: { images: [{ url: "/illustrations/og-art.webp", width: 1200, height: 630 }] },
+  twitter: { card: "summary_large_image", images: ["/illustrations/og-art.webp"] },
   title: "[App name] · Every NYC listing, fact-checked",
   description:
     "Paste a listing. We check its claims against city records, show you the building floor by floor, and walk you around the block before you sign.",
