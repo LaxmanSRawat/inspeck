@@ -454,3 +454,6 @@ html[data-mascot="cat"] .mascot-only[data-set="cat"] { display: inline; }
 @keyframes pass-nudge { 0%, 86%, 100% { transform: rotate(0); } 88% { transform: rotate(-6deg); } 91% { transform: rotate(5deg); } 94% { transform: rotate(-3deg); } 97% { transform: rotate(2deg); } }
 .pass-nudge { display: inline-block; animation: pass-nudge 5s ease-in-out infinite; transform-origin: 50% 100%; }
 @media (prefers-reduced-motion: reduce) { .pass-nudge { animation: none; } }
+
+/* Bilt's wordmark inside running text: cap height, on the baseline, a hair of air either side */
+.bilt-inline { height: 0.7em; margin: 0 0.06em; vertical-align: baseline; position: relative; top: 0.01em; }

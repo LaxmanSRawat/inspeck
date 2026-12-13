@@ -8,6 +8,7 @@ import { MovePrints } from "@/components/home/MovePrints";
 import { NyClock } from "@/components/home/Dates";
 import { memberContext } from "@/lib/bilt/member";
 import { cn } from "@/lib/utils";
+import { Bilt } from "@/components/brand/BiltLogo";
 
 // One page, three looks (design/STYLES.md). Each look owns its hero; the copy and the actions are shared.
 export default function Home() {
@@ -173,7 +174,7 @@ function Actions({ signedIn, align }: { signedIn: boolean; align: "center" | "st
           </Link>
         ) : (
           <a href="/api/bilt/login" className="flex items-center gap-2.5 rounded-full bg-mint px-6 py-3.5 font-semibold text-background transition hover:brightness-110 active:translate-y-px">
-            Sign in with Bilt
+            Sign in with <Bilt mark />
             <Arrow />
           </a>
         )}
@@ -182,7 +183,7 @@ function Actions({ signedIn, align }: { signedIn: boolean; align: "center" | "st
         </Link>
       </div>
       <p className={cn("secret max-w-md text-[15px] text-pretty text-muted-foreground", align === "center" ? "text-center" : "text-left")}>
-        <span className="font-heading text-base text-mint italic">Psst, a little secret:</span> pay your new place&apos;s rent through Bilt and your rent starts earning you rewards.
+        <span className="font-heading text-base text-mint italic">Psst, a little secret:</span> pay your new place&apos;s rent through <Bilt /> and your rent starts earning you rewards.
       </p>
     </div>
   );

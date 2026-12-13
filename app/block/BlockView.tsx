@@ -6,6 +6,7 @@ import { Quests } from "@/components/Quests";
 import type { DiningSpot } from "@/lib/bilt/member";
 import { cn } from "@/lib/utils";
 import { ArrowUpRight, MapPin } from "lucide-react";
+import { Bilt } from "@/components/brand/BiltLogo";
 
 /** Google Maps search for the spot: name + street finds the place card; coordinates are the fallback. */
 function mapsUrl(s: { name: string; street: string; lat: number; lng: number }) {
@@ -29,8 +30,8 @@ export function BlockView({ home, homeLabel, spots }: { home: [number, number]; 
       </div>
       <aside className="flex min-h-0 flex-col gap-3 overflow-y-auto pr-1">
         <Quests />
-        <h2 className="pt-2 text-[13px] tracking-wide text-muted-foreground uppercase">Bilt Dining near you</h2>
-        {spots.length === 0 && <p className="text-sm text-muted-foreground">Sign in with Bilt to see Bilt Dining spots on your block.</p>}
+        <h2 className="pt-2 text-[13px] tracking-wide text-muted-foreground uppercase"><Bilt /> Dining near you</h2>
+        {spots.length === 0 && <p className="text-sm text-muted-foreground">Sign in with <Bilt /> to see <Bilt /> Dining spots on your block.</p>}
         {spots.map((s) => (
           <div
             key={s.id}

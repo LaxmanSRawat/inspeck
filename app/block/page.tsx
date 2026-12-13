@@ -8,6 +8,7 @@ import { geocode } from "@/lib/opendata/geo";
 import { buildReport } from "@/lib/report";
 import { usd } from "@/lib/movein";
 import { BlockView } from "./BlockView";
+import { Bilt } from "@/components/brand/BiltLogo";
 
 export const maxDuration = 60;
 
@@ -40,26 +41,26 @@ export default async function BlockPage({ searchParams }: PageProps<"/block">) {
             {paid?.status === "COMPLETED" ? (
               <span className="rise flex w-fit flex-wrap items-center gap-2">
                 <span className="rounded-full border border-mint px-3 py-1 text-xs text-mint">
-                  Move-in bundle paid with Bilt{paid.amounts ? ` · ${usd(paid.amounts.subtotalCents)}` : ""}
+                  Move-in bundle paid with <Bilt />{paid.amounts ? ` · ${usd(paid.amounts.subtotalCents)}` : ""}
                 </span>
                 {paid.amounts ? (
                   <span
                     className="rounded-full border border-violet px-3 py-1 text-xs text-violet"
                     title="Estimate at about 1 point per $1. Bilt Checkout runs as a guest in this hackathon, so the points aren't credited to your Bilt account yet."
                   >
-                    ≈ {Math.floor(paid.amounts.subtotalCents / 100).toLocaleString()} Bilt points earned (est.)
+                    ≈ {Math.floor(paid.amounts.subtotalCents / 100).toLocaleString()} <Bilt /> points earned (est.)
                   </span>
                 ) : null}
               </span>
             ) : paid ? (
               <span className="rise w-fit rounded-full border border-amber px-3 py-1 text-xs text-amber">
-                Bilt Checkout session open{paid.amounts ? ` · ${usd(paid.amounts.subtotalCents)}` : ""}, not paid yet
+                <Bilt /> Checkout session open{paid.amounts ? ` · ${usd(paid.amounts.subtotalCents)}` : ""}, not paid yet
               </span>
             ) : null}
             <h1 className="rise font-heading text-4xl leading-tight">
               Welcome to the block, <em className="text-mint">{r.listing.street.replace(/ Street$/, " St")}</em>.
             </h1>
-            <p className="text-sm text-muted-foreground">Bilt Dining spots around your new place, from your Bilt account.</p>
+            <p className="text-sm text-muted-foreground"><Bilt /> Dining spots around your new place, from your <Bilt /> account.</p>
           </div>
           <div className="hidden items-end gap-2 md:flex">
             <span data-tail="right" className="say px-3.5 py-2 text-lg leading-tight">

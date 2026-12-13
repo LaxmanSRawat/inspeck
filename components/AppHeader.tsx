@@ -4,6 +4,7 @@ import { Logo } from "@/components/brand/Logo";
 import { PassLink } from "@/components/PassLink";
 import { APP_NAMES } from "@/lib/brand";
 import { cn } from "@/lib/utils";
+import { Bilt } from "@/components/brand/BiltLogo";
 
 export type Step = "search" | "report" | "building" | "sign" | "movein" | "block" | "none";
 
@@ -16,7 +17,7 @@ const STEPS: { key: Step; label: string }[] = [
 export function SignInLink() {
   return (
     <a href="/api/bilt/login" className="rounded-full border border-line px-3.5 py-1.5 text-[13px] whitespace-nowrap text-muted-foreground hover:text-foreground">
-      Sign in with Bilt
+      Sign in with <Bilt />
     </a>
   );
 }

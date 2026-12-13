@@ -8,6 +8,7 @@ import { cn } from "@/lib/utils";
 import { BUNDLE } from "@/lib/movein";
 import { BundleGrid, CheckoutPanel } from "./BundlePicker";
 import { LocationInput, milesBetween, type Place } from "./LocationInput";
+import { Bilt, withBilt } from "@/components/brand/BiltLogo";
 
 type Perk = { title: string; value: string; note: string };
 export type Reason = { title: string; body: string };
@@ -58,9 +59,9 @@ export function MoveInFlow({
       <section className="rise flex flex-col gap-5">
         <div className="flex flex-col gap-2">
           <h1 className="font-heading text-4xl leading-tight md:text-5xl">
-            Pay rent with Bilt, <em className="text-mint">get paid back.</em>
+            Pay rent with <Bilt />, <em className="text-mint">get paid back.</em>
           </h1>
-          <p className="text-lg text-muted-foreground">Here&apos;s what {listingName} is worth to you as a Bilt member.</p>
+          <p className="text-lg text-muted-foreground">Here&apos;s what {listingName} is worth to you as a <Bilt /> member.</p>
         </div>
         <ul className="grid grid-cols-1 gap-3 md:grid-cols-3">
           {perks.map((p, i) => (
@@ -69,8 +70,8 @@ export function MoveInFlow({
                 <span className="text-[13px] tracking-wide text-muted-foreground uppercase">{p.title}</span>
                 <Coin3D glyph={(["dollar", "star", "dining"] as const)[i] ?? "dollar"} size={52} />
               </span>
-              <span className="font-heading text-3xl text-violet">{p.value}</span>
-              <span className="text-sm text-muted-foreground">{p.note}</span>
+              <span className="font-heading text-3xl text-violet">{withBilt(p.value)}</span>
+              <span className="text-sm text-muted-foreground">{withBilt(p.note)}</span>
             </li>
           ))}
         </ul>
@@ -90,8 +91,8 @@ export function MoveInFlow({
           <ul className="grid grid-cols-1 gap-3 md:grid-cols-2">
             {reasons.map((r) => (
               <li key={r.title} className="flex flex-col gap-1 rounded-2xl border border-line bg-background/85 p-4 backdrop-blur-[2px]">
-                <span className="font-semibold">{r.title}</span>
-                <span className="text-sm text-muted-foreground">{r.body}</span>
+                <span className="font-semibold">{withBilt(r.title)}</span>
+                <span className="text-sm text-muted-foreground">{withBilt(r.body)}</span>
               </li>
             ))}
           </ul>

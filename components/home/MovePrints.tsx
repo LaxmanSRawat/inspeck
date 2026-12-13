@@ -5,6 +5,7 @@ import { useRef, useState } from "react";
 import { Pidge, type PidgePose } from "@/components/brand/Pidge";
 import { flood } from "@/lib/flood";
 import { cn } from "@/lib/utils";
+import { withBilt } from "@/components/brand/BiltLogo";
 
 // The move as a row of prints on a timeline (design/STYLES.md). Riso: tilted colour prints, tapping one floods the
 // screen with its ink. Toile: engraved plates in a double cobalt rule, numbered in Roman numerals, a cobalt ink wash.
@@ -65,7 +66,7 @@ export function MovePrints({ look }: { look: "riso" | "toile" }) {
               )}
               <span className="flex flex-col gap-1.5">
                 <span className={toile ? "font-heading text-xl leading-tight" : "text-lg leading-tight font-bold tracking-[-0.02em]"}>{p.title}</span>
-                <span className="text-sm leading-snug text-muted-foreground">{p.text}</span>
+                <span className="text-sm leading-snug text-muted-foreground">{withBilt(p.text)}</span>
               </span>
             </span>
           </a>

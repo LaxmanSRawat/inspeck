@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { BUNDLE, usd, type BundleItem } from "@/lib/movein";
 import { MaybeImage } from "@/components/brand/MaybeImage";
 import { cn } from "@/lib/utils";
+import { Bilt } from "@/components/brand/BiltLogo";
 
 // Spot art per service (ASSETS.md I06). Lock change and internet art are specified but not generated yet; until
 // they exist those two show a line icon drawn at the same size as the art, so the cards still line up.
@@ -120,7 +121,7 @@ export function CheckoutPanel({ picked, listingUrl, listingName, details }: { pi
       </div>
       {total > 0 && (
         <p className="flex items-center justify-between text-sm">
-          <span className="text-muted-foreground">Bilt points on this purchase</span>
+          <span className="text-muted-foreground"><Bilt /> points on this purchase</span>
           <span className="text-violet" title="Estimate: about 1 point per $1. Bilt hasn't published an earn rate for Checkout purchases.">
             ~{estPoints(total).toLocaleString()} pts (est.)
           </span>
@@ -130,7 +131,7 @@ export function CheckoutPanel({ picked, listingUrl, listingName, details }: { pi
         <div className="flex flex-col gap-3 rounded-2xl border border-line p-4 text-sm" aria-live="polite">
           <p className="flex items-center gap-3">
             <span className="pulse-dot size-2.5 rounded-full bg-mint" />
-            {status === "COMPLETED" ? "Paid. Heading to your block…" : "Bilt Checkout is open in a new tab. Waiting for your payment…"}
+            {status === "COMPLETED" ? "Paid. Heading to your block…" : <span><Bilt /> Checkout is open in a new tab. Waiting for your payment…</span>}
           </p>
           <div className="flex flex-wrap gap-x-4 gap-y-1">
             <a href={session.url} target="_blank" rel="noreferrer" className="text-mint hover:underline">
@@ -149,7 +150,7 @@ export function CheckoutPanel({ picked, listingUrl, listingName, details }: { pi
         className="flex items-center justify-center gap-2 rounded-full bg-foreground py-3.5 font-semibold text-background transition hover:brightness-95 disabled:opacity-50"
       >
         {busy ? <span className="pulse-dot size-2.5 rounded-full bg-mint" /> : null}
-        {busy ? "Opening Bilt Checkout…" : "Check out with Bilt"}
+        {busy ? <span>Opening <Bilt /> Checkout…</span> : <span>Check out with <Bilt mark /></span>}
       </button>
       {error && <p className="text-sm text-flag">{error}</p>}
     </div>

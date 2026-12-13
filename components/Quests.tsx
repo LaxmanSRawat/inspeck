@@ -4,6 +4,7 @@ import { useSyncExternalStore } from "react";
 import { MaybeImage } from "@/components/brand/MaybeImage";
 import { neighborStamp } from "@/lib/brand";
 import { cn } from "@/lib/utils";
+import { withBilt } from "@/components/brand/BiltLogo";
 
 // S8: block quests with self check-in (stamps kept in the browser).
 const KEY = "quest-stamps";
@@ -74,7 +75,7 @@ export function Quests() {
                 />
               </button>
               <span className="flex flex-col">
-                <span className={cn("text-[15px]", on && "text-muted-foreground line-through")}>{q.title}</span>
+                <span className={cn("text-[15px]", on && "text-muted-foreground line-through")}>{withBilt(q.title)}</span>
                 <span className="text-xs text-muted-foreground">{q.hint}</span>
               </span>
             </li>
