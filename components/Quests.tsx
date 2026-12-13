@@ -8,6 +8,8 @@ import { withBilt } from "@/components/brand/BiltLogo";
 
 // S8: block quests with self check-in (stamps kept in the browser).
 const KEY = "quest-stamps";
+// Engraved seals for the Toile look (THEME-ASSETS.md T05); the others keep their sticker stamp.
+const TOILE_STAMPS: Record<string, string> = { dining: "dining", slice: "first-slice", coffee: "coffee", neighbor: "neighbor" };
 const listeners = new Set<() => void>();
 const read = () => (typeof localStorage === "undefined" ? "{}" : (localStorage.getItem(KEY) ?? "{}"));
 const memo = new Map<string, Record<string, string>>();
@@ -57,11 +59,15 @@ export function Quests() {
                 aria-label={on ? `Undo check-in: ${q.title}` : `Check in: ${q.title}`}
                 className="shrink-0 rounded-full transition hover:scale-105"
               >
+                {TOILE_STAMPS[q.id] && (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={`/stamps/toile-${TOILE_STAMPS[q.id]}.png`} alt="" width={52} height={52} className={cn("toile-art size-13 object-contain transition", !on && "opacity-35 grayscale")} />
+                )}
                 <MaybeImage
                   src={q.stamp || neighborStamp()}
                   width={52}
                   height={52}
-                  className={cn("size-13 object-contain transition", !on && "opacity-35 grayscale")}
+                  className={cn("size-13 object-contain transition", !on && "opacity-35 grayscale", TOILE_STAMPS[q.id] && "toile-alt")}
                   fallback={
                     <span
                       className={cn(

@@ -43,6 +43,10 @@ const FALLBACK: Record<PidgePose, SvgPose> = {
 
 // Until a pose has its own PNG, borrow the nearest generated pose (the line-art SVG is the last resort,
 // since its fixed night colors don't fit the light looks).
+// Pecky redrawn as an engraving for the Toile look (design-assets/THEME-ASSETS.md T02). CSS shows these
+// instead of the filtered cartoon whenever the page is in Toile with the pigeon set, so there is no flash.
+const TOILE_POSES = new Set<PidgePose>(["wave", "rest", "look", "clipboard", "hardhat", "box", "map", "pass", "flying"]);
+
 const NEAREST: Partial<Record<PidgePose, PidgePose>> = { flying: "wave", celebrate: "wave", confused: "look", sleep: "rest", thumbsup: "clipboard", avatar: "rest" };
 
 export function Pidge({ pose = "wave", size = 96, className }: { pose?: PidgePose; size?: number; className?: string }) {
@@ -55,8 +59,9 @@ export function Pidge({ pose = "wave", size = 96, className }: { pose?: PidgePos
   const h = (size * 176) / 160;
   return (
     <span className={cn("pidge relative inline-block shrink-0", className)} style={{ width: size, height: h }}>
+      {TOILE_POSES.has(pose) && <Image src={`/mascot/toile-${pose}.png`} alt="" width={size * 2} height={h * 2} sizes={`${size}px`} className="pidge-toile absolute inset-0 size-full object-contain" />}
       {png ? (
-        <Image src={src} alt="" width={size * 2} height={h * 2} sizes={`${size}px`} className="absolute inset-0 size-full object-contain" />
+        <Image src={src} alt="" width={size * 2} height={h * 2} sizes={`${size}px`} className={cn("absolute inset-0 size-full object-contain", TOILE_POSES.has(pose) && "pidge-cartoon")} />
       ) : ownOk === false && nearOk === false ? (
         // only when neither pose has art: never flash the old line drawing on loading screens while we check
         <PidgeSvg pose={FALLBACK[pose]} size={size} className="absolute inset-0" />

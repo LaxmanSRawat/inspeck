@@ -42,7 +42,8 @@ export function PassView({ initial, welcome }: { initial: Pass; welcome: boolean
   return (
     <div className="grid flex-1 grid-cols-1 gap-10 lg:grid-cols-[420px_minmax(0,1fr)]">
       <section className={cn("relative isolate flex h-fit flex-col gap-5 overflow-hidden rounded-3xl border p-7 transition-colors", pass.active ? "border-mint bg-card" : "border-line bg-card")}>
-        <MaybeImage src="/illustrations/illus-pass-card.webp" width={1200} height={760} className="absolute inset-0 -z-10 size-full object-cover opacity-35" />
+        <div aria-hidden className="toile-art pass-toile-edge absolute inset-0 -z-10" />
+        <MaybeImage src="/illustrations/illus-pass-card.webp" width={1200} height={760} className="toile-alt absolute inset-0 -z-10 size-full object-cover opacity-35" />
         <span className="w-fit rounded-full border border-violet px-3 py-1 text-xs text-violet">Block Pass</span>
         <h1 className="font-heading text-4xl leading-tight">{pass.active ? "You're in. I'm on watch." : "Keep watch on every building you love."}</h1>
         {!pass.active && <p className="text-muted-foreground">$4.99 a month · cancel anytime</p>}

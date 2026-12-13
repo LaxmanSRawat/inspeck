@@ -290,11 +290,11 @@ html { caret-color: var(--brand-mint); scrollbar-color: var(--brand-line-2) tran
 [data-theme="toile"] :is(a, button).rounded-xl { border-radius: 2px; }
 [data-theme="toile"] [class*="shadow-"] { box-shadow: none !important; }
 [data-theme="toile"] .theme-switcher { border-radius: 2px; }
-[data-theme="toile"] :is(.pidge img, .brand-mark img) { filter: url(#ink-toile); }
+[data-theme="toile"] :is(.pidge img:not(.pidge-toile), .brand-mark img) { filter: url(#ink-toile); }
 [data-theme="toile"] .brand-name { font-family: var(--font-heading); font-size: 1.35rem; font-weight: 400; letter-spacing: 0.01em; }
 /* Art in the light looks. Sticker art (transparent: bundles, stamps) prints in the look's ink;
    painted scenes go one-ink; "screen blend" art drawn on black (illus-*) prints as a negative. */
-[data-theme="toile"] :is(img[src*="illustrations"], img[src*="stamps"]) { filter: url(#ink-toile); }
+[data-theme="toile"] :is(img[src*="illustrations"], img[src*="stamps"]):not([src*="toile-"]) { filter: url(#ink-toile); }
 [data-theme="toile"] img[src*="illus-"] { filter: url(#ink-toile-neg); mix-blend-mode: multiply; }
 [data-theme="riso"] img[src*="neighborhood-"] { filter: grayscale(1) contrast(1.15); mix-blend-mode: multiply; }
 [data-theme="riso"] img[src*="illus-"] { filter: invert(1) grayscale(1) contrast(1.2); mix-blend-mode: multiply; }
@@ -457,3 +457,17 @@ html[data-mascot="cat"] .mascot-only[data-set="cat"] { display: inline; }
 
 /* Bilt's wordmark inside running text: cap height, on the baseline, a hair of air either side */
 .bilt-inline { height: 0.7em; margin: 0 0.06em; vertical-align: baseline; position: relative; top: 0.01em; }
+
+/* Toile's own engraved art (THEME-ASSETS.md T01-T05): .toile-art shows only in Toile, .toile-alt is what it replaces.
+   Pecky's engraved poses only stand in for the pigeon set. */
+.toile-art, .pidge-toile { display: none; }
+[data-theme="toile"] .toile-art { display: block; }
+[data-theme="toile"] .toile-alt { display: none; }
+html[data-theme="toile"]:not([data-mascot="cat"]) .pidge-toile { display: block; }
+html[data-theme="toile"]:not([data-mascot="cat"]) .pidge-cartoon { display: none; }
+.toile-hero { opacity: 0.26; mask-image: linear-gradient(to bottom, transparent, black 45%); }
+.pass-toile-edge {
+  background: url(/backgrounds/toile-tile.webp) 0 0 / 300px 300px;
+  opacity: 0.6;
+  mask-image: radial-gradient(ellipse 78% 70% at 50% 45%, transparent 50%, black 100%);
+}

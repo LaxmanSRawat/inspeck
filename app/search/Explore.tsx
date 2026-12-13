@@ -15,6 +15,9 @@ import type { ScoredListing } from "@/lib/report";
 import { cn } from "@/lib/utils";
 import { flood } from "@/lib/flood";
 
+// Engraved neighborhood vignettes for the Toile look (THEME-ASSETS.md T04).
+const TOILE_AREAS = new Set(["east-village", "williamsburg", "astoria", "upper-west-side"]);
+
 const inkFor = (s: number | null) => (s == null ? "var(--riso-pink)" : s >= 75 ? "var(--riso-blue)" : s >= 55 ? "var(--riso-yellow)" : "var(--riso-red)");
 
 type Area = { label: string; slug: string; center: [number, number] };
@@ -141,7 +144,11 @@ export function Explore({ area, areas, listings, initialUrl }: { area: Area; are
           <ExploreMap center={area.center} listings={shown} active={hover ?? picked} focus={focus} onPick={onPick} onHoverPin={setHover} />
           {!openUrl && (
             <div className="pointer-events-none absolute top-3 right-3 left-3 flex items-center gap-3 rounded-2xl bg-background/85 p-2.5 pr-4 backdrop-blur md:top-4 md:right-auto md:left-4">
-              <MaybeImage src={`/illustrations/neighborhood-${area.slug}.webp`} width={96} height={64} className="hidden h-16 w-24 rounded-xl object-cover sm:block" />
+              {TOILE_AREAS.has(area.slug) && (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={`/illustrations/toile-${area.slug}.webp`} alt="" width={96} height={64} className="toile-art hidden h-16 w-24 object-cover max-sm:!hidden sm:block" />
+              )}
+              <MaybeImage src={`/illustrations/neighborhood-${area.slug}.webp`} width={96} height={64} className={cn("hidden h-16 w-24 rounded-xl object-cover sm:block", TOILE_AREAS.has(area.slug) && "toile-alt")} />
               <div>
               <h1 className="font-heading text-lg leading-tight md:text-2xl">
                 {shown.length} listings in {area.label}, <em className="text-mint">fact-checked</em>
