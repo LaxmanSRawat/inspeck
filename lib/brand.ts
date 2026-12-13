@@ -6,13 +6,20 @@ const SUFFIX: Record<BrandSet, string> = { bird: "d", cat: "a" };
 
 // The two sets differ in two poses: the cat walks where the pigeon flies, the pigeon pecks where the cat gives a thumbs up.
 const SWAP: Record<BrandSet, Record<string, string>> = { cat: { flying: "walk", pecking: "thumbsup" }, bird: { walk: "flying", thumbsup: "pecking" } };
-export const mascotSrc = (pose: string) => `/mascot/${MASCOT_SET}-${SWAP[MASCOT_SET][pose] ?? pose}.png`;
+// The set can also be picked at runtime (?mascot=cat|bird, saved like the look), so both can be compared on /themes.
+export const currentSet = (): BrandSet => {
+  if (typeof document === "undefined") return MASCOT_SET;
+  const v = document.documentElement.dataset.mascot;
+  return v === "cat" || v === "bird" ? v : MASCOT_SET;
+};
+export const mascotSrc = (pose: string, set = currentSet()) => `/mascot/${set}-${SWAP[set][pose] ?? pose}.png`;
 // The app name goes with the brand set (ASSETS.md): Set D is InsPeck (inspect + peck), Set A is Stoop.
 export const APP_NAME = MASCOT_SET === "cat" ? "Stoop" : "InsPeck";
-export const logoSrc = () => `/brand/logo-mark-${SUFFIX[MASCOT_SET]}.png`;
+export const APP_NAMES: Record<BrandSet, string> = { bird: "InsPeck", cat: "Stoop" };
+export const logoSrc = (set = currentSet()) => `/brand/logo-mark-${SUFFIX[set]}.png`;
 
 // Browser tab and home-screen icons are app/icon.png and app/apple-icon.png (Next.js file metadata).
 // They're copies of public/brand/icon-512-<d|a>.png and apple-touch-icon-<d|a>.png: copy the other set's
 // files over them when switching brands.
 
-export const neighborStamp = () => `/stamps/stamp-neighbor-${SUFFIX[MASCOT_SET]}.png`;
+export const neighborStamp = (set = currentSet()) => `/stamps/stamp-neighbor-${SUFFIX[set]}.png`;

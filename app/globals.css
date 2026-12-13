@@ -382,6 +382,19 @@ html { caret-color: var(--brand-mint); scrollbar-color: var(--brand-line-2) tran
   box-shadow: inset 0 0 0 5px var(--brand-night-3), inset 0 0 0 6px color-mix(in oklab, var(--brand-mint) 55%, transparent);
 }
 
+/* The "checking the record" loader: the brownstone art, printed per look like the other illustrations */
+[data-theme="toile"] .loader-scan { box-shadow: none; height: 1px; }
+[data-theme="toile"] .loader-ring { border-width: 1px; }
+[data-theme="riso"] .loader-scan { background: var(--riso-red); box-shadow: none; }
+[data-theme="riso"] .loader-ring { border-color: var(--riso-red); border-style: dashed; }
+
+/* Toile home plates: engraved card in a double cobalt rule, Pecky printed in cobalt */
+.toile-plate {
+  background: color-mix(in oklab, var(--brand-mint) 5%, var(--brand-night-3));
+  border: 1px solid var(--brand-mint);
+  box-shadow: inset 0 0 0 5px var(--brand-night-3), inset 0 0 0 6px color-mix(in oklab, var(--brand-mint) 55%, transparent);
+}
+
 /* The "checking the record" building (CheckingLoader): Night keeps its lit windows; Toile is an engraving
    (hatched façade, cobalt-lit window); Riso is flat print with a red-orange lit window. */
 :root, [data-theme="night"] {
@@ -410,3 +423,22 @@ html { caret-color: var(--brand-mint); scrollbar-color: var(--brand-line-2) tran
 }
 [data-theme="riso"] .loader-scan { background: var(--riso-red); box-shadow: none; }
 [data-theme="riso"] .loader-ring { border-color: var(--riso-red); border-style: dashed; }
+
+/* Pecky flying over to another neighborhood (Explore area switch) */
+@keyframes fly-bob { 0%, 100% { transform: translate(-6px, 0) rotate(-3deg); } 50% { transform: translate(6px, -8px) rotate(2deg); } }
+.fly-bob { animation: fly-bob 1.6s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .fly-bob { animation: none; } }
+
+/* Coin3D: a turning coin on the move-in perk cards */
+.coin3d { display: inline-block; perspective: 360px; flex-shrink: 0; }
+.coin3d-spin { position: relative; display: block; width: 100%; height: 100%; transform-style: preserve-3d; animation: coin-spin 6s cubic-bezier(0.45, 0, 0.55, 1) infinite; }
+.coin3d-edge, .coin3d-face { position: absolute; inset: 0; border-radius: 999px; backface-visibility: hidden; }
+.coin3d-edge { background: color-mix(in oklab, var(--brand-mint) 70%, black); backface-visibility: visible; }
+.coin3d-face { background: radial-gradient(circle at 35% 30%, color-mix(in oklab, var(--brand-mint) 75%, white), var(--brand-mint) 70%); color: var(--brand-night-3); box-shadow: inset 0 0 0 2px color-mix(in oklab, var(--brand-mint) 60%, black); }
+@keyframes coin-spin { 0% { transform: rotateY(-25deg) rotateX(8deg); } 50% { transform: rotateY(155deg) rotateX(8deg); } 100% { transform: rotateY(335deg) rotateX(8deg); } }
+@media (prefers-reduced-motion: reduce) { .coin3d-spin { animation: none; transform: rotateY(-20deg) rotateX(8deg); } }
+
+/* Brand set (Pecky / Stoop) chosen at runtime: <span class="mascot-only" data-set="cat"> */
+.mascot-only { display: none; }
+html:not([data-mascot="cat"]) .mascot-only[data-set="bird"],
+html[data-mascot="cat"] .mascot-only[data-set="cat"] { display: inline; }

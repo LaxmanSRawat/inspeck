@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { APP_NAME, Logo } from "@/components/brand/Logo";
+import { Logo } from "@/components/brand/Logo";
+import { APP_NAMES } from "@/lib/brand";
 import { cn } from "@/lib/utils";
 
 export type Step = "search" | "report" | "building" | "sign" | "movein" | "block" | "none";
@@ -26,7 +27,10 @@ export function AppHeader({ step = "none", hrefs = {}, right }: { step?: Step; h
         <span className="brand-mark flex">
           <Logo />
         </span>
-        <span className="brand-name font-semibold whitespace-nowrap">{APP_NAME}</span>
+        <span className="brand-name font-semibold whitespace-nowrap">
+          <span className="mascot-only" data-set="bird">{APP_NAMES.bird}</span>
+          <span className="mascot-only" data-set="cat">{APP_NAMES.cat}</span>
+        </span>
       </Link>
       <nav aria-label="Your move" className="step-nav hidden items-center gap-1 text-sm whitespace-nowrap lg:flex">
         {STEPS.map((s) => {

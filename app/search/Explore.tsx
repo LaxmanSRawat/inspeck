@@ -1,7 +1,8 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState, useTransition } from "react";
+import { Pidge } from "@/components/brand/Pidge";
 import { CheckingLoader } from "@/components/CheckingLoader";
 import { ExploreMap, type Focus } from "@/components/explore/ExploreMap";
 import { PinCard } from "@/components/explore/PinCard";
@@ -29,6 +30,8 @@ const LINES = ["Reading the listing", "Finding the building in city records", "H
 
 export function Explore({ area, areas, listings, initialUrl }: { area: Area; areas: Area[]; listings: ScoredListing[]; initialUrl: string | null }) {
   const router = useRouter();
+  const [switching, startSwitch] = useTransition();
+  const [goingTo, setGoingTo] = useState<Area | null>(null);
   const [beds, setBeds] = useState("any");
   const [budget, setBudget] = useState("0");
   const [goodOnly, setGoodOnly] = useState(false);
@@ -96,20 +99,32 @@ export function Explore({ area, areas, listings, initialUrl }: { area: Area; are
     <div className="flex min-h-0 flex-1 flex-col">
       {!openUrl && (
         <div className="flex flex-wrap items-center gap-x-3 gap-y-2 px-4 pt-3 pb-3 md:px-10 md:pt-4">
-          <div role="search" className="grid w-full grid-cols-3 items-center gap-x-3 gap-y-2 rounded-3xl border border-input bg-card px-4 py-2 md:flex md:w-auto md:flex-1 md:flex-wrap md:gap-x-6 md:rounded-full md:py-2 md:pr-2 md:pl-6">
-            <FieldSelect label="Where" value={area.slug} options={areas.map((a) => ({ value: a.slug, label: a.label }))} onChange={(v) => router.push(`/search?area=${v}`)} />
+          <div role="search" className="grid w-full grid-cols-3 items-center gap-x-3 gap-y-2 rounded-3xl border border-input bg-card px-4 py-2 md:flex md:w-auto md:flex-1 md:flex-wrap md:gap-x-6 md:rounded-full md:px-6">
+            <FieldSelect
+              label="Where"
+              value={switching && goingTo ? goingTo.slug : area.slug}
+              options={areas.map((a) => ({ value: a.slug, label: a.label }))}
+              onChange={(v) => {
+                if (v === area.slug) return;
+                setGoingTo(areas.find((a) => a.slug === v) ?? null);
+                startSwitch(() => router.push(`/search?area=${v}`));
+              }}
+            />
             <span className="hidden h-8 w-px bg-line md:block" />
             <FieldSelect label="Size" value={beds} options={BEDS} onChange={setBeds} />
             <span className="hidden h-8 w-px bg-line md:block" />
             <FieldSelect label="Budget" value={budget} options={BUDGETS} onChange={setBudget} />
+          </div>
+          <div className="flex items-center gap-1.5">
             <button
               type="button"
               onClick={() => setGoodOnly((v) => !v)}
               aria-pressed={goodOnly}
-              className={cn("col-span-3 rounded-full border px-4 py-2.5 text-sm transition-colors md:ml-auto", goodOnly ? "border-mint bg-mint text-background" : "border-input hover:border-mint")}
+              className={cn("rounded-full border px-4 py-2.5 text-sm transition-colors", goodOnly ? "border-mint bg-mint text-background" : "border-input bg-card hover:border-mint")}
             >
               Fair or better buildings
             </button>
+            <ScoreInfo />
           </div>
           <a href="/check" className="ml-auto border-b border-input pb-0.5 text-sm text-muted-foreground hover:text-foreground md:ml-0">
             Have a link? Paste it
@@ -132,6 +147,15 @@ export function Explore({ area, areas, listings, initialUrl }: { area: Area; are
               </h1>
               <p className="text-xs text-muted-foreground">{shown.filter((l) => (l.flags ?? 0) > 0).length} with problems the listing leaves out · tap a price</p>
               </div>
+            </div>
+          )}
+          {switching && goingTo && (
+            <div role="status" className="absolute inset-0 z-40 flex flex-col items-center justify-center gap-4 bg-background/80 px-6 text-center backdrop-blur-sm">
+              <Pidge pose="flying" size={120} className="fly-bob" />
+              <p className="font-heading text-2xl md:text-3xl">
+                Flying over to <em className="text-mint">{goingTo.label}</em>
+              </p>
+              <p className="max-w-sm text-sm text-muted-foreground">Checking every listing there against city records. A neighborhood we haven&apos;t visited today can take up to half a minute.</p>
             </div>
           )}
           {!openUrl && pickedListing && (
@@ -166,5 +190,29 @@ export function Explore({ area, areas, listings, initialUrl }: { area: Area; are
         )}
       </div>
     </div>
+  );
+}
+
+/** What the building score and its grades mean (the "Fair or better" filter). */
+function ScoreInfo() {
+  return (
+    <span className="group/score relative">
+      <button type="button" aria-label="What does Fair mean?" className="flex size-8 items-center justify-center rounded-full border border-input font-heading text-sm text-muted-foreground italic hover:text-foreground">
+        i
+      </button>
+      <span role="tooltip" className="pointer-events-none absolute top-10 right-0 z-50 w-72 rounded-2xl border border-line bg-popover p-4 text-sm opacity-0 shadow-xl transition group-focus-within/score:opacity-100 group-hover/score:opacity-100 md:right-auto md:left-1/2 md:-translate-x-1/2">
+        <span className="block font-semibold">The building score</span>
+        <span className="mt-1 block text-muted-foreground">
+          Out of 100, from the building&apos;s last two years of HPD violations and 311 and DOB complaints, weighted by how serious they are and how many apartments share them.
+        </span>
+        <span className="mt-2 grid grid-cols-[auto_1fr] gap-x-3 gap-y-0.5 text-[13px]">
+          <b className="text-mint">Good</b> <span>75 and up</span>
+          <b className="text-amber">Fair</b> <span>55 to 74: some problems, nothing alarming</span>
+          <b className="text-flag">Poor</b> <span>35 to 54</span>
+          <b className="text-flag">Bad</b> <span>below 35</span>
+        </span>
+        <span className="mt-2 block text-muted-foreground">&ldquo;Fair or better&rdquo; hides Poor and Bad buildings.</span>
+      </span>
+    </span>
   );
 }

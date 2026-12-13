@@ -6,7 +6,8 @@ import "mapbox-gl/dist/mapbox-gl.css";
 import type { CityRecord } from "@/lib/opendata/building";
 import type { ScoredListing } from "@/lib/report";
 import { CATEGORY_LABEL, ordinal } from "@/lib/verdict";
-import { basemap, heat, heatCss, tokenRgb } from "@/lib/theme";
+import { applyHeat, basemap, heat, heatCss, tokenRgb } from "@/lib/theme";
+import { HeatScalePicker } from "./HeatScalePicker";
 
 export type Focus = {
   url: string;
@@ -30,6 +31,11 @@ function centroid(mp: GeoJSON.MultiPolygon): [number, number] {
 }
 
 /** Floor bands for the 3D view; basement/ground (0) folds into floor 1. */
+/** Scale a footprint around its centre (for ledges and the cornice that stick out of the façade). */
+function grow(mp: GeoJSON.MultiPolygon, c: [number, number], k: number): GeoJSON.MultiPolygon {
+  return { type: "MultiPolygon", coordinates: mp.coordinates.map((p) => p.map((r) => r.map(([x, y]) => [c[0] + (x - c[0]) * k, c[1] + (y - c[1]) * k]))) };
+}
+
 export function bandsOf(floors: Focus["floors"]) {
   const f = floors.slice(1).map((x) => ({ ...x }));
   if (f[0]) {
@@ -60,6 +66,14 @@ export function ExploreMap({
   const [hoverFloor, setHoverFloor] = useState<number | null>(null);
   const [styleTick, setStyleTick] = useState(0);
   const pins = useRef<[string, HTMLButtonElement][]>([]);
+
+  // repaint the building when the complaint colour scale changes
+  useEffect(() => {
+    applyHeat();
+    const bump = () => setStyleTick((t) => t + 1);
+    window.addEventListener("heatscale", bump);
+    return () => window.removeEventListener("heatscale", bump);
+  }, []);
 
   // map
   useEffect(() => {
@@ -143,9 +157,8 @@ export function ExploreMap({
     }
     try {
     const clear = () => {
-      for (const id of ["unit-floor", "floors"]) if (m.getLayer(id)) m.removeLayer(id);
-      if (m.getSource("floors")) m.removeSource("floors");
-      if (m.getSource("unit-floor")) m.removeSource("unit-floor");
+      for (const id of ["unit-floor", "ledges", "floors"]) if (m.getLayer(id)) m.removeLayer(id);
+      for (const id of ["floors", "ledges", "unit-floor"]) if (m.getSource(id)) m.removeSource(id);
     };
     clear();
     // the panel width animates for 700ms; resize the canvas when it settles
@@ -164,12 +177,16 @@ export function ExploreMap({
     const top = bands.length;
     const max = Math.max(1, ...bands.map((b) => b.count));
     const fh = ((focus.heightFt ?? top * 11) * 0.3048) / Math.max(1, top);
-    const feat = (b: (typeof bands)[number], gap = 0.35) => ({
-      type: "Feature" as const,
-      properties: { floor: b.floor, color: heat(b.count / max), base: (b.floor - 1) * fh, top: b.floor * fh - gap },
-      geometry: focus.footprint!,
+    const body = grow(focus.footprint, c, 1.02);
+    const ledge = grow(focus.footprint, c, 1.045);
+    const slab = Math.min(0.45, fh * 0.12);
+    m.addSource("floors", {
+      type: "geojson",
+      data: {
+        type: "FeatureCollection",
+        features: bands.map((b) => ({ type: "Feature" as const, properties: { floor: b.floor, color: heat(b.count / max), base: (b.floor - 1) * fh, top: b.floor * fh - slab }, geometry: body })),
+      },
     });
-    m.addSource("floors", { type: "geojson", data: { type: "FeatureCollection", features: bands.map((b) => feat(b)) } });
     m.addLayer({
       id: "floors",
       type: "fill-extrusion",
@@ -179,18 +196,34 @@ export function ExploreMap({
         "fill-extrusion-color": ["to-color", ["get", "color"]],
         "fill-extrusion-base": ["get", "base"],
         "fill-extrusion-height": ["get", "top"],
-        "fill-extrusion-opacity": 0.95,
-        "fill-extrusion-emissive-strength": 0.75,
+        "fill-extrusion-opacity": 1,
+        "fill-extrusion-emissive-strength": 0.6,
       },
+    });
+    // stone ledges between floors and a cornice on the roof
+    const stone = `rgb(${tokenRgb("--brand-night-3").join(",")})`;
+    m.addSource("ledges", {
+      type: "geojson",
+      data: {
+        type: "FeatureCollection",
+        features: [
+          ...bands.map((b) => ({ type: "Feature" as const, properties: { base: b.floor * fh - slab, top: b.floor * fh }, geometry: body })),
+          { type: "Feature" as const, properties: { base: top * fh, top: top * fh + Math.max(0.6, fh * 0.18) }, geometry: ledge },
+        ],
+      },
+    });
+    m.addLayer({
+      id: "ledges",
+      type: "fill-extrusion",
+      source: "ledges",
+      slot: "top",
+      paint: { "fill-extrusion-color": stone, "fill-extrusion-base": ["get", "base"], "fill-extrusion-height": ["get", "top"], "fill-extrusion-opacity": 1, "fill-extrusion-emissive-strength": 0.6 },
     });
     const unit = bands.find((b) => b.floor === focus.unitFloor);
     let blink: ReturnType<typeof setInterval> | null = null;
     if (unit) {
       // the listing's floor: a slightly larger white shell that blinks
-      const grown = {
-        type: "MultiPolygon" as const,
-        coordinates: focus.footprint.coordinates.map((p) => p.map((r) => r.map(([x, y]) => [c[0] + (x - c[0]) * 1.06, c[1] + (y - c[1]) * 1.06]))),
-      };
+      const grown = grow(focus.footprint, c, 1.07);
       m.addSource("unit-floor", { type: "geojson", data: { type: "Feature", properties: {}, geometry: grown } });
       m.addLayer({
         id: "unit-floor",
@@ -263,6 +296,7 @@ export function ExploreMap({
           Fewer
           <span className="h-1.5 w-20 rounded-full" style={{ background: `linear-gradient(90deg, ${heatCss(0)}, ${heatCss(0.5)}, ${heatCss(1)})` }} />
           More complaints · tap a floor
+          <HeatScalePicker />
         </div>
       )}
     </div>

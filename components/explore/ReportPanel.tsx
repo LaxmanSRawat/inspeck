@@ -64,21 +64,17 @@ function Carousel({ images, alt }: { images: string[]; alt: string }) {
 
 const rentTone = (d?: number | null) => (d == null ? "text-foreground" : d > 0.03 ? "text-flag" : d < -0.03 ? "text-mint" : "text-foreground");
 
-/** "Save $200" tag (or "+$200") against the neighborhood median for similar listings. */
+/** "$200/mo lower than median" (or higher) against the neighborhood median for similar listings. */
 function RentDelta({ comp, price }: { comp: NonNullable<FullReport["comp"]>; price: number }) {
   const d = price - comp.median;
   if (Math.abs(comp.diff) <= 0.03) return <span className="rounded-full border border-line px-2 py-0.5 text-xs">at median</span>;
   return d < 0 ? (
-    <span className="flex items-center gap-1 rounded-full border border-mint/60 px-2 py-0.5 text-xs text-mint" title="Below the median for similar listings">
-      <svg viewBox="0 0 16 16" className="size-3.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" aria-hidden>
-        <path d="M2.5 8.5 L8 3 H13 V8 L7.5 13.5 Z" />
-        <circle cx="10.5" cy="5.5" r="1" fill="currentColor" />
-      </svg>
-      Save {$(-d)}/mo
+    <span className="rounded-full border border-mint/60 px-2 py-0.5 text-xs text-mint" title="Below the median for similar listings">
+      {$(-d)}/mo lower than median
     </span>
   ) : (
     <span className="rounded-full border border-flag/60 px-2 py-0.5 text-xs text-flag" title="Above the median for similar listings">
-      +{$(d)}/mo vs. median
+      {$(d)}/mo higher than median
     </span>
   );
 }
@@ -203,16 +199,17 @@ function Ask({ r }: { r: FullReport }) {
   const bad = r.claims.some((c) => c.verdict !== "supported");
   const thin = r.building.records.length < 5;
   const text = r.questions.map((q, i) => `${i + 1}. ${q.text}`).join("\n");
-  const say = bad ? "Ask these before you sign." : thin ? "Not much on record here. Ask for the last inspection." : "All good on record!";
+  const say = thin ? "Not much on record here. Ask for the last inspection." : "All good on record!";
   return (
     <div className="flex flex-col gap-3">
       <div className="flex flex-wrap items-end gap-3">
         {r.questions.length > 0 ? (
           <button type="button" onClick={() => setShow((s) => !s)} aria-expanded={show} className="rounded-full bg-foreground px-5 py-3 font-semibold text-background hover:brightness-95">
-            {show ? "Hide questions" : `Ask the broker (${r.questions.length})`}
+            {show ? "Hide the questions" : `${r.questions.length} questions to ask before you sign`}
           </button>
-        ) : null}
-        <span className="say px-3 py-1.5 text-base leading-tight">{say}</span>
+        ) : (
+          <span className="say px-3 py-1.5 text-base leading-tight">{say}</span>
+        )}
         <Pidge pose={bad ? "clipboard" : "wave"} size={64} className="shrink-0" />
       </div>
       {show && (
@@ -303,6 +300,7 @@ export function ReportPanel({ r, sources, kind, onClose }: { r: FullReport; sour
 
       <Ask r={r} />
       <Findings claims={r.claims} />
+      <NextDoor r={r} />
       {!r.claims.length && <p className="text-sm text-muted-foreground">The listing makes no claims we can check, and nothing stands out in {r.building.records.length} city records.</p>}
       <p className="text-xs text-muted-foreground">
         From {r.building.records.length} HPD, 311 and DOB records since {new Date().getFullYear() - 5}.{" "}
@@ -321,5 +319,63 @@ export function ReportPanel({ r, sources, kind, onClose }: { r: FullReport; sour
         </Link>
       </div>
     </div>
+  );
+}
+
+// Problems that travel between floors: water and mold come down, pests and noise move both ways, heat is shared.
+const CREEPS = new Set(["water", "mold", "pests", "noise", "heat"]);
+
+/** Problems on the floors right above and below the listing, the ones most likely to reach it. */
+function NextDoor({ r }: { r: FullReport }) {
+  const unit = r.listing.floor && r.listing.floor <= r.building.floors ? r.listing.floor : null;
+  if (!unit) return null;
+  const since = new Date();
+  since.setFullYear(since.getFullYear() - 2);
+  const near = (f: number) => r.building.records.filter((x) => x.floor === f && CREEPS.has(x.category) && new Date(x.date) >= since);
+  const rows = [
+    { label: `Above you, ${ordinal(unit + 1)} floor`, recs: unit + 1 <= r.building.floors ? near(unit + 1) : [], note: "Leaks and mold travel down" },
+    { label: unit - 1 >= 1 ? `Below you, ${ordinal(unit - 1)} floor` : "", recs: unit - 1 >= 1 ? near(unit - 1) : [], note: "Pests and noise travel up" },
+  ].filter((x) => x.label);
+  const total = rows.reduce((n, x) => n + x.recs.length, 0);
+  return (
+    <section aria-label="Next-door floors" className="flex flex-col gap-3 rounded-3xl border border-line p-4 md:p-5">
+      <div className="flex flex-col gap-0.5">
+        <h3 className="font-heading text-xl leading-tight">Next door to your floor</h3>
+        <p className="text-sm text-muted-foreground">
+          {total
+            ? `Problems on the floors around yours in the last two years. These are the ones that tend to spread.`
+            : "Nothing on record in the last two years on the floors right above and below yours."}
+        </p>
+      </div>
+      {total > 0 && (
+        <ul className="flex flex-col gap-2 text-sm">
+          {rows.map((row) => {
+            const cats = new Map<string, number>();
+            for (const x of row.recs) cats.set(x.category, (cats.get(x.category) ?? 0) + 1);
+            return (
+              <li key={row.label} className="flex flex-col gap-1 border-t border-line pt-2 first:border-t-0 first:pt-0">
+                <span className="flex items-baseline justify-between gap-3">
+                  <b className="font-semibold">{row.label}</b>
+                  <span className="text-xs text-muted-foreground">{row.note}</span>
+                </span>
+                {cats.size ? (
+                  <span className="flex flex-wrap gap-1.5">
+                    {[...cats.entries()]
+                      .sort((a, b) => b[1] - a[1])
+                      .map(([k, n]) => (
+                        <span key={k} className="rounded-full border border-flag/50 px-2.5 py-0.5 text-xs text-flag">
+                          {CATEGORY_LABEL[k as keyof typeof CATEGORY_LABEL]} · {n}
+                        </span>
+                      ))}
+                  </span>
+                ) : (
+                  <span className="text-muted-foreground">Nothing on record.</span>
+                )}
+              </li>
+            );
+          })}
+        </ul>
+      )}
+    </section>
   );
 }

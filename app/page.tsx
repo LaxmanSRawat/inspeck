@@ -68,14 +68,19 @@ function ToileHome() {
     <div className="relative flex min-h-dvh flex-col overflow-hidden">
       <Header />
       <main className="flex flex-1 flex-col">
-        <section className="grid gap-8 px-6 pt-8 md:grid-cols-[1.55fr_1fr] md:items-start md:px-10 md:pt-10">
-          <div>
+        <section className="relative isolate grid gap-8 px-6 pt-8 md:grid-cols-[1.55fr_1fr] md:items-start md:px-10 md:pt-10">
+          {/* a faint engraved skyline behind the hero */}
+          <div aria-hidden className="skyline-art pointer-events-none absolute inset-x-0 -bottom-24 -z-10 h-[300px] opacity-[0.13]" style={{ ["--art" as string]: "url(/backgrounds/skyline-hero.webp)" }} />
+          <div className="relative">
             <h1 className="font-heading text-[clamp(2.5rem,5vw,4.5rem)] leading-[0.95] tracking-[-0.015em] text-mint uppercase">
               <span className="ink-in block">Moving to New York?</span>
             </h1>
             <p className="ink-in mt-2 font-heading text-[clamp(2rem,3.6vw,3.25rem)] leading-[1] italic" style={{ animationDelay: "200ms" }}>
               We&apos;ve got your back.
             </p>
+            <div aria-hidden className="pointer-events-none absolute top-full left-[22%] hidden md:block">
+              <Pidge pose="flying" size={96} className="fly-bob" />
+            </div>
           </div>
           <div className="flex flex-col gap-5 md:pt-8">
             <p className="max-w-md text-[17px] leading-snug text-muted-foreground">

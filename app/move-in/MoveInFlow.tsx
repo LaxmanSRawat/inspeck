@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { MaybeImage } from "@/components/brand/MaybeImage";
+import { Coin3D } from "@/components/brand/Coin3D";
 import { Pidge } from "@/components/brand/Pidge";
 import { cn } from "@/lib/utils";
 import { BUNDLE } from "@/lib/movein";
@@ -64,7 +65,10 @@ export function MoveInFlow({
         <ul className="grid grid-cols-1 gap-3 md:grid-cols-3">
           {perks.map((p, i) => (
             <li key={p.title} className="rise flex flex-col gap-1 rounded-3xl border border-line bg-card p-5" style={{ animationDelay: `${i * 90}ms` }}>
-              <span className="text-[13px] tracking-wide text-muted-foreground uppercase">{p.title}</span>
+              <span className="flex items-start justify-between gap-3">
+                <span className="text-[13px] tracking-wide text-muted-foreground uppercase">{p.title}</span>
+                <Coin3D glyph={(["dollar", "star", "dining"] as const)[i] ?? "dollar"} size={52} />
+              </span>
               <span className="font-heading text-3xl text-violet">{p.value}</span>
               <span className="text-sm text-muted-foreground">{p.note}</span>
             </li>
@@ -74,8 +78,8 @@ export function MoveInFlow({
 
       {/* 2. Why move in through us: the reasons on the left, the moving-day picture on the right. On phones the
           picture becomes the section's background, zoomed toward the van and the house, under a paper wash. */}
-      <section className="relative isolate grid grid-cols-1 items-stretch gap-6 overflow-hidden rounded-3xl border border-line p-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:overflow-visible lg:rounded-none lg:border-0 lg:p-0">
-        <div className="flex flex-col gap-5">
+      <section className="relative isolate overflow-hidden rounded-3xl border border-line p-4 md:p-6 lg:min-h-[560px] lg:p-8">
+        <div className="flex flex-col gap-5 lg:max-w-[46%]">
           <div className="flex items-end justify-between gap-6">
             <div className="flex flex-col gap-2">
               <h2 className="font-heading text-3xl leading-tight md:text-4xl">Why move in with us</h2>
@@ -83,18 +87,18 @@ export function MoveInFlow({
             </div>
             <Pidge pose="box" size={72} className="hidden md:inline-block" />
           </div>
-          <ul className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-1">
+          <ul className="grid grid-cols-1 gap-3 md:grid-cols-2">
             {reasons.map((r) => (
-              <li key={r.title} className="flex flex-col gap-1 rounded-2xl border border-line bg-background/85 p-4 backdrop-blur-[2px] lg:bg-transparent lg:backdrop-blur-none">
+              <li key={r.title} className="flex flex-col gap-1 rounded-2xl border border-line bg-background/85 p-4 backdrop-blur-[2px]">
                 <span className="font-semibold">{r.title}</span>
                 <span className="text-sm text-muted-foreground">{r.body}</span>
               </li>
             ))}
           </ul>
         </div>
-        <div aria-hidden className="absolute inset-0 -z-10 overflow-hidden lg:relative lg:inset-auto lg:z-auto lg:rounded-3xl lg:border lg:border-line">
-          <MaybeImage src="/illustrations/illus-move-in.webp" alt="" width={1600} height={600} className="size-full origin-bottom-right scale-[1.35] object-cover object-[right_bottom] lg:scale-100 lg:object-[78%_center]" />
-          <div className="absolute inset-0 bg-gradient-to-b from-background/90 via-background/55 to-background/25 lg:hidden" />
+        <div aria-hidden className="absolute inset-0 -z-10 overflow-hidden">
+          <MaybeImage src="/illustrations/illus-move-in.webp" alt="" width={1600} height={600} className="size-full origin-bottom-right scale-[1.35] object-cover object-[right_bottom] lg:scale-100" />
+          <div className="absolute inset-0 bg-gradient-to-b from-background/90 via-background/55 to-background/25 lg:bg-gradient-to-r lg:from-background/70 lg:via-background/20 lg:to-transparent" />
         </div>
       </section>
 
@@ -115,7 +119,7 @@ export function MoveInFlow({
             <h2 className="font-heading text-3xl leading-tight">Did you get the apartment?</h2>
             <div className="flex flex-wrap gap-3">
               {[
-                [true, "Yes, it's mine"],
+                [true, "Yes, I am renting it"],
                 [false, "Not yet"],
               ].map(([v, t]) => (
                 <button
@@ -165,7 +169,7 @@ export function MoveInFlow({
                     min={new Date().toISOString().slice(0, 10)}
                     value={date}
                     onChange={(e) => setDate(e.target.value)}
-                    className="rounded-2xl border border-input bg-background px-4 py-3 text-base outline-none [color-scheme:dark] focus:border-mint"
+                    className="rounded-2xl border border-input bg-background px-4 py-3 text-base outline-none focus:border-mint [&::-webkit-calendar-picker-indicator]:cursor-pointer [&::-webkit-calendar-picker-indicator]:opacity-80"
                   />
                 </label>
                 <div className="flex flex-col gap-1.5 text-sm">
