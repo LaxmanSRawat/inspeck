@@ -1,5 +1,5 @@
 import "server-only";
-import { cached, cacheGet } from "@/lib/cache";
+import { cached, cacheGet, cacheSet } from "@/lib/cache";
 import { buildingScore, checkClaims } from "@/lib/claims";
 import { floorCounts, getBuilding } from "@/lib/opendata/building";
 import { geocode, reverse } from "@/lib/opendata/geo";
@@ -103,10 +103,14 @@ export type ScoredListing = SearchListing & {
   floor: number | null;
 };
 
-export async function scoredArea(slug: string): Promise<{ area: (typeof NEIGHBORHOODS)[string]; listings: ScoredListing[] }> {
+export async function scoredArea(slug: string, refresh = false): Promise<{ area: (typeof NEIGHBORHOODS)[string]; listings: ScoredListing[] }> {
   const area = NEIGHBORHOODS[slug];
   if (!area) throw new Error("Unknown neighborhood");
-  return cached("areas", slug, 12 * 3600_000, async () => {
+  // A neighborhood takes 20-60 s to scrape and score, longer than a live function may run, so
+  // pages always serve the saved copy, however old. Refresh copies with scripts/refresh-areas.sh.
+  const saved = await cacheGet<{ area: (typeof NEIGHBORHOODS)[string]; listings: ScoredListing[] }>("areas", slug);
+  if (saved && !refresh) return saved;
+  const build = async () => {
     const listings = await areaListings(slug);
     const scored = await pool(listings, 4, async (l0) => {
       let l = l0;
@@ -131,7 +135,10 @@ export async function scoredArea(slug: string): Promise<{ area: (typeof NEIGHBOR
       }
     });
     return { area, listings: scored };
-  });
+  };
+  const fresh = await build();
+  await cacheSet("areas", slug, fresh);
+  return fresh;
 }
 
 /** Rent vs. same-size listings from the cached area search the listing appears in. */
