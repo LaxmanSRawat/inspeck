@@ -30,8 +30,8 @@ export function BiltLogo({ variant = "full", className }: { variant?: "full" | "
   );
 }
 
-/** "Bilt" inside running text: the wordmark at cap height, sitting on the baseline. */
-export function Bilt({ mark = false }: { mark?: boolean }) {
+/** "Bilt" inside running text: wordmark and block mark at cap height, sitting on the baseline. */
+export function Bilt({ mark = true }: { mark?: boolean }) {
   return <BiltLogo variant={mark ? "full" : "word"} className="bilt-inline" />;
 }
 

@@ -174,7 +174,7 @@ function Actions({ signedIn, align }: { signedIn: boolean; align: "center" | "st
           </Link>
         ) : (
           <a href="/api/bilt/login" className="flex items-center gap-2.5 rounded-full bg-mint px-6 py-3.5 font-semibold text-background transition hover:brightness-110 active:translate-y-px">
-            Sign in with <Bilt mark />
+            Sign in with <Bilt />
             <Arrow />
           </a>
         )}

@@ -150,7 +150,7 @@ export function CheckoutPanel({ picked, listingUrl, listingName, details }: { pi
         className="flex items-center justify-center gap-2 rounded-full bg-foreground py-3.5 font-semibold text-background transition hover:brightness-95 disabled:opacity-50"
       >
         {busy ? <span className="pulse-dot size-2.5 rounded-full bg-mint" /> : null}
-        {busy ? <span>Opening <Bilt /> Checkout…</span> : <span>Check out with <Bilt mark /></span>}
+        {busy ? <span>Opening <Bilt /> Checkout…</span> : <span>Check out with <Bilt /></span>}
       </button>
       {error && <p className="text-sm text-flag">{error}</p>}
     </div>
