@@ -75,8 +75,7 @@ function ToileHome() {
       <main className="flex flex-1 flex-col">
         <section className="relative isolate grid gap-8 px-6 pt-8 md:grid-cols-[1.55fr_1fr] md:items-start md:px-10 md:pt-10">
           {/* a faint engraved skyline behind the hero */}
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img aria-hidden alt="" src="/backgrounds/toile-hero.webp" className="toile-hero pointer-events-none absolute inset-x-0 -bottom-24 -z-10 h-[300px] w-full object-cover object-bottom" />
+          <div aria-hidden className="skyline-art pointer-events-none absolute inset-x-0 -bottom-24 -z-10 h-[300px] opacity-[0.13]" style={{ ["--art" as string]: "url(/backgrounds/skyline-hero.webp)" }} />
           <div className="relative">
             <h1 className="font-heading text-[clamp(2.5rem,5vw,4.5rem)] leading-[0.95] tracking-[-0.015em] text-mint uppercase">
               <span className="ink-in block">Moving to New York?</span>
