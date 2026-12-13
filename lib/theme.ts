@@ -9,7 +9,8 @@ export type Theme = (typeof THEMES)[number]["id"];
 
 /** The look everyone sees unless they pick another. Change this (or NEXT_PUBLIC_THEME) to make one the default. */
 export const DEFAULT_THEME: Theme = (process.env.NEXT_PUBLIC_THEME as Theme) || "toile";
-export const THEME_SWITCHER = process.env.NEXT_PUBLIC_THEME_SWITCHER !== "off";
+// The picker was for comparing looks; Toile is chosen, so it is off unless NEXT_PUBLIC_THEME_SWITCHER=on. ?theme= and /themes still work.
+export const THEME_SWITCHER = process.env.NEXT_PUBLIC_THEME_SWITCHER === "on";
 
 /**
  * Runs in <head> before paint: ?theme= wins, then the saved choice, then the default.

@@ -283,7 +283,7 @@ html { caret-color: var(--brand-mint); scrollbar-color: var(--brand-line-2) tran
 [data-theme="toile"] [class*="shadow-"] { box-shadow: none !important; }
 [data-theme="toile"] .theme-switcher { border-radius: 2px; }
 [data-theme="toile"] :is(.pidge img, .brand-mark img) { filter: url(#ink-toile); }
-[data-theme="toile"] .brand-name { font-family: var(--font-heading); font-size: 1.05rem; font-weight: 400; letter-spacing: 0.08em; text-transform: uppercase; }
+[data-theme="toile"] .brand-name { font-family: var(--font-heading); font-size: 1.35rem; font-weight: 400; letter-spacing: 0.01em; }
 /* Art in the light looks. Sticker art (transparent: bundles, stamps) prints in the look's ink;
    painted scenes go one-ink; "screen blend" art drawn on black (illus-*) prints as a negative. */
 [data-theme="toile"] :is(img[src*="illustrations"], img[src*="stamps"]) { filter: url(#ink-toile); }

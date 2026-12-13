@@ -4,7 +4,7 @@ import { Art } from "@/components/brand/Art";
 import { Header } from "@/components/Header";
 import { Pidge } from "@/components/brand/Pidge";
 import { MovePrints } from "@/components/home/MovePrints";
-import { NyClock, RomanDate } from "@/components/home/Dates";
+import { NyClock } from "@/components/home/Dates";
 import { memberContext } from "@/lib/bilt/member";
 import { cn } from "@/lib/utils";
 
@@ -70,8 +70,7 @@ function ToileHome() {
       <main className="flex flex-1 flex-col">
         <section className="grid gap-8 px-6 pt-8 md:grid-cols-[1.55fr_1fr] md:items-start md:px-10 md:pt-10">
           <div>
-            <RomanDate className="font-heading text-base tracking-[0.12em] text-mint" />
-            <h1 className="mt-2 font-heading text-[clamp(2.5rem,5vw,4.5rem)] leading-[0.95] tracking-[-0.015em] text-mint uppercase">
+            <h1 className="font-heading text-[clamp(2.5rem,5vw,4.5rem)] leading-[0.95] tracking-[-0.015em] text-mint uppercase">
               <span className="ink-in block">Moving to New York?</span>
             </h1>
             <p className="ink-in mt-2 font-heading text-[clamp(2rem,3.6vw,3.25rem)] leading-[1] italic" style={{ animationDelay: "200ms" }}>

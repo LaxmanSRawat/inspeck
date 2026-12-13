@@ -17,4 +17,4 @@ export function Logo({ size = 22 }: { size?: number }) {
     </svg>
   );
 }
-export const APP_NAME = "[App name]";
+export { APP_NAME } from "@/lib/brand";

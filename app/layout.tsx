@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Script from "next/script";
 import { Hanken_Grotesk, IBM_Plex_Mono, Instrument_Sans, Instrument_Serif, Newsreader, Patrick_Hand, Schibsted_Grotesk } from "next/font/google";
 import { ThemeSwitcher } from "@/components/ThemeSwitcher";
+import { APP_NAME } from "@/lib/brand";
 import { DEFAULT_THEME, THEME_SWITCHER, themeBootScript } from "@/lib/theme";
 import "./globals.css";
 
@@ -23,7 +24,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://eeg-rental-finder.netlify.app"),
   openGraph: { images: [{ url: "/illustrations/og-art.webp", width: 1200, height: 630 }] },
   twitter: { card: "summary_large_image", images: ["/illustrations/og-art.webp"] },
-  title: "[App name] · Every NYC listing, fact-checked",
+  title: `${APP_NAME} · Every NYC listing, fact-checked`,
   description:
     "Paste a listing. We check its claims against city records, show you the building floor by floor, and walk you around the block before you sign.",
 };

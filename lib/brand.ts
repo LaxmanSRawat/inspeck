@@ -7,6 +7,8 @@ const SUFFIX: Record<BrandSet, string> = { bird: "d", cat: "a" };
 // The two sets differ in two poses: the cat walks where the pigeon flies, the pigeon pecks where the cat gives a thumbs up.
 const SWAP: Record<BrandSet, Record<string, string>> = { cat: { flying: "walk", pecking: "thumbsup" }, bird: { walk: "flying", thumbsup: "pecking" } };
 export const mascotSrc = (pose: string) => `/mascot/${MASCOT_SET}-${SWAP[MASCOT_SET][pose] ?? pose}.png`;
+// The app name goes with the brand set (ASSETS.md): Set D is InsPeck (inspect + peck), Set A is Stoop.
+export const APP_NAME = MASCOT_SET === "cat" ? "Stoop" : "InsPeck";
 export const logoSrc = () => `/brand/logo-mark-${SUFFIX[MASCOT_SET]}.png`;
 
 // Browser tab and home-screen icons are app/icon.png and app/apple-icon.png (Next.js file metadata).

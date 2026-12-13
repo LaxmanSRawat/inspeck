@@ -16,7 +16,7 @@ The references: [social-impact-capital.com](https://social-impact-capital.com/) 
 - Display: Newsreader (a Times-like serif with optical sizes), capitals for the hero, sentence case elsewhere. Body: Hanken Grotesk.
 - Square corners, hairline rules, no shadows. Buttons are cobalt bars with paper text, or hairline outlines.
 - The skyline line art is printed in cobalt (masked from the existing art), and Pecky is shown as a one-ink cobalt print, like an engraving plate.
-- The hero carries today's date in Roman numerals and a slow bottom ticker naming the live data sources.
+- A slow ticker naming the live data sources runs along the bottom of the home page. (The Roman-numeral date was tried and removed at Laxman's request.)
 - Maps use Mapbox's day, monochrome look so they sit on paper.
 
 ## 2. Riso ("Morning print"), from the Pinterest pin
