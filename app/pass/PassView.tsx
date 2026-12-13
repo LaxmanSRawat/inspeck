@@ -6,6 +6,7 @@ import { MaybeImage } from "@/components/brand/MaybeImage";
 import { Pidge } from "@/components/brand/Pidge";
 import { ScoreBadge } from "@/components/ScoreBadge";
 import { useSaved } from "@/lib/saved";
+import { setPassActive } from "@/lib/use-pass";
 import { cn } from "@/lib/utils";
 
 type Pass = { active: boolean; since?: string; event?: string };
@@ -17,6 +18,8 @@ export function PassView({ initial, welcome }: { initial: Pass; welcome: boolean
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const waiting = welcome && !pass.active;
+
+  useEffect(() => setPassActive(pass.active), [pass.active]);
 
   useEffect(() => {
     if (!waiting) return;

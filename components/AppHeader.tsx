@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { Logo } from "@/components/brand/Logo";
+import { PassLink } from "@/components/PassLink";
 import { APP_NAMES } from "@/lib/brand";
 import { cn } from "@/lib/utils";
 
@@ -14,7 +15,7 @@ const STEPS: { key: Step; label: string }[] = [
 
 export function SignInLink() {
   return (
-    <a href="/api/bilt/login" className="rounded-full border border-line px-3.5 py-1.5 text-[13px] text-muted-foreground hover:text-foreground">
+    <a href="/api/bilt/login" className="rounded-full border border-line px-3.5 py-1.5 text-[13px] whitespace-nowrap text-muted-foreground hover:text-foreground">
       Sign in with Bilt
     </a>
   );
@@ -23,7 +24,7 @@ export function SignInLink() {
 export function AppHeader({ step = "none", hrefs = {}, right }: { step?: Step; hrefs?: Partial<Record<Step, string>>; right?: ReactNode }) {
   return (
     <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-line bg-background/85 px-6 backdrop-blur md:px-10">
-      <Link href="/" className="flex shrink-0 items-center gap-2.5 text-foreground md:w-56">
+      <Link href="/" className="flex shrink-0 items-center gap-2.5 text-foreground md:min-w-56">
         <span className="brand-mark flex">
           <Logo />
         </span>
@@ -50,10 +51,8 @@ export function AppHeader({ step = "none", hrefs = {}, right }: { step?: Step; h
           );
         })}
       </nav>
-      <div className="flex items-center justify-end gap-4 md:w-56">
-        <Link href="/pass" className={cn("hidden text-[13px] whitespace-nowrap text-muted-foreground hover:text-foreground sm:inline", step === "search" && "pass-nudge font-medium text-mint")}>
-          Block Pass
-        </Link>
+      <div className="flex shrink-0 items-center justify-end gap-4 md:min-w-56">
+        <PassLink nudge={step === "search"} />
         {right ?? <SignInLink />}
       </div>
     </header>

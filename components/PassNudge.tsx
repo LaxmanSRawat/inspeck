@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { Pidge } from "@/components/brand/Pidge";
 import type { Saved } from "@/lib/saved";
 import { cn } from "@/lib/utils";
+import { usePassActive } from "@/lib/use-pass";
 
 /**
  * Pecky's Block Pass nudges. `toast`: pops up whenever a building is saved (mounted once in the layout).
@@ -32,7 +33,8 @@ export function PassNudge({ mode }: { mode: "toast" | "card" }) {
     };
   }, [mode]);
 
-  const open = mode === "toast" ? !!saved : !hidden;
+  const active = usePassActive();
+  const open = mode === "toast" ? !!saved && !active : !hidden && !active;
   if (!open) return null;
   const close = () => {
     if (mode === "card") {
