@@ -5,14 +5,16 @@ import { BUNDLE, usd, type BundleItem } from "@/lib/movein";
 import { MaybeImage } from "@/components/brand/MaybeImage";
 import { cn } from "@/lib/utils";
 
-const ART: Record<string, string> = { "movers-2br": "bundle-movers", "deep-clean": "bundle-cleaning", "renters-ins": "bundle-insurance" };
+// Spot art per service (ASSETS.md I06). Lock change and internet art are specified but not generated yet; until
+// they exist those two show a line icon drawn at the same size as the art, so the cards still line up.
+const ART: Record<string, string> = { "movers-2br": "bundle-movers", "deep-clean": "bundle-cleaning", "renters-ins": "bundle-insurance", "lock-change": "bundle-lock", "internet-setup": "bundle-internet" };
 
 const ICONS: Record<BundleItem["icon"], string> = {
   truck: "M2 6 H13 V16 H2 Z M13 9 H17 L20 12 V16 H13 M6 18.5 a1.5 1.5 0 1 0 0.01 0 M16 18.5 a1.5 1.5 0 1 0 0.01 0",
   sparkle: "M11 2 L12.6 8.4 L19 10 L12.6 11.6 L11 18 L9.4 11.6 L3 10 L9.4 8.4 Z M18 15 L18.7 17.3 L21 18 L18.7 18.7 L18 21 L17.3 18.7 L15 18 L17.3 17.3 Z",
   shield: "M11 2 L19 5 V11 C19 16 15.5 19 11 21 C6.5 19 3 16 3 11 V5 Z M7.5 11 L10 13.5 L14.5 9",
   wifi: "M2 9 C7 4 15 4 20 9 M5 12.5 C8.5 9.5 13.5 9.5 17 12.5 M8 16 C10 14.5 12 14.5 14 16 M11 19 V19.1",
-  key: "M7 14.5 a4 4 0 1 1 3.2 -6.4 L20 8 V11 H17 V13 H14 L12.5 14.5 M7 12.5 V12.6",
+  key: "M3 11 a4 4 0 1 0 8 0 a4 4 0 1 0 -8 0 M11 11 H20 M16.5 11 V14 M20 11 V15 M7 11 V11.1",
 };
 
 // Estimate only: Bilt doesn't publish an earn rate for Checkout purchases, so we assume 1 point per $1.
@@ -38,8 +40,8 @@ export function BundleGrid({ picked, onToggle, why }: { picked: Set<string>; onT
                 height={56}
                 className="size-14 shrink-0 object-contain"
                 fallback={
-                  <span className={cn("flex size-11 shrink-0 items-center justify-center rounded-xl border", on ? "border-mint text-mint" : "border-line text-muted-foreground")}>
-                    <svg viewBox="0 0 22 22" className="size-5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                  <span className="flex size-14 shrink-0 items-center justify-center text-mint">
+                    <svg viewBox="0 0 22 22" className="size-10" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
                       <path d={ICONS[b.icon]} />
                     </svg>
                   </span>

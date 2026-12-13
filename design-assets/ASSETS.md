@@ -151,6 +151,9 @@ Scenes leave the mascot out on purpose. The app places the set's mascot cutout o
   - Movers: "A spot illustration of a hand truck carrying two stacked moving boxes and a lamp, simple and iconic."
   - Cleaning: "A spot illustration of a bucket with a mop and a spray bottle, a few patina-green sparkle shapes, simple and iconic."
   - Insurance: "A spot illustration of a brownstone apartment door with a patina-green shield in front of it, simple and iconic."
+- Added 2026-12-12 (the two optional bundle items had no art, so they showed plain line icons beside the illustrated three):
+  - `bundle-lock.png`, Lock change: "A spot illustration of a brass door lock cylinder with three new keys on a patina-green ring, simple and iconic."
+  - `bundle-internet.png`, Internet setup: "A spot illustration of a small Wi-Fi router with a patina-green signal arc and a coiled cable, simple and iconic."
 
 **I07 · `illus-pass-card.webp`**
 - Where: S9 premium pass (Whop) card art; price and perks are UI text on top. 1200×760, Gen AR 3:2 cropped, opaque.
