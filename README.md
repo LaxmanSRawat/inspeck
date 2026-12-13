@@ -1,19 +1,29 @@
 # InsPeck
 
-**A listing lie detector for New York City renters.** Built for the EEG/HACK hackathon at NYU, December 2026.
+**One place to find, check and move into a New York City apartment.** Built for the EEG/HACK hackathon at NYU, December 2026.
 
 - **Demo video:** https://youtu.be/vWyFa0HN07Y
 - **Live site:** https://eeg-rental-finder.netlify.app
 
-## What it does
+## The problem: moving to NYC
 
-Apartment listings in NYC say "quiet", "newly renovated" and "well maintained". The city's own records often say otherwise. InsPeck reads a listing and checks each claim against public data, so a renter knows what they're walking into before they sign.
+Moving to New York is hard at every step, not just at the lease.
 
-1. **Search an area** (East Village, Lower East Side, Williamsburg, Astoria) on a map with listing cards, or paste a StreetEasy or Zillow link you already have.
+1. **The listings are scattered** across different rental websites and apps, so renters search the same blocks over and over.
+2. **A listing is an ad, not the reality.** Every one says "quiet", "newly renovated" and "heat included". The truth is in city records (HPD violations, 311 complaints, DOB permits, PLUTO building data), spread across datasets renters rarely open.
+3. **Moving in is a scramble.** Movers, cleaning, insurance, locks and internet get booked one by one, earning nothing.
+
+So renters sign a year-long lease on trust, then piece the move together on their own.
+
+## What InsPeck does
+
+InsPeck takes a renter through the whole move: it gathers listings in one place, checks each one against the city's records, and then handles moving in and settling into the block.
+
+1. **Search an area** (East Village, Lower East Side, Williamsburg, Astoria) on one map with StreetEasy and Zillow listings side by side, or paste a link you already have.
 2. **Check the listing.** Each claim gets a green or red mark, backed by the source record: HPD violations and complaints, 311 calls, DOB permits and complaints, and PLUTO building data from NYC Open Data.
 3. **See the building in 3D.** A Mapbox view shows where in the building the complaints come from, with the listing's floor highlighted.
 4. **Sign in with Bilt** to see your tier, points and what moving in would earn you.
-5. **Buy a move-in bundle** (lock change, internet setup and so on) through Bilt Checkout.
+5. **Book the move in one go.** A move-in bundle picked for the building (lock change, internet setup and so on), bought through Bilt Checkout, with an estimate of the Bilt points it earns.
 6. **Meet the block.** The Block Passport shows Bilt Dining partners nearby, with small quests to explore the neighborhood.
 7. **Upgrade to Block Pass** through Whop for alerts and full building reports. A Whop webhook unlocks it.
 
