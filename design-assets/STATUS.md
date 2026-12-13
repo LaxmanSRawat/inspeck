@@ -2,9 +2,11 @@
 
 Tracks generation and post-processing progress against [`ASSETS.md`](./ASSETS.md).
 
-**Last updated:** 2026-12-12 13:53 ET  
-**Blocker:** Image generation capacity quota reached again after generating 14 additional assets (`RESOURCE_EXHAUSTED`, HTTP 429; resets in ~4h58m from 13:51 ET).  
-**Summary:** **30 output files saved** in `public/` (23 generated source assets + derived crops/icon sizes). **All `Must` checklist items (1–4) for both Set A and Set D are 100% complete**, plus `G02` (`skyline-strip.webp`), `I01` (`neighborhood-east-village.webp`), and `bundle-cleaning.png`.
+**Last updated:** 2026-12-12 18:55 ET  
+**Blocker:** Image generation capacity quota reached again after generating 14 more assets (`RESOURCE_EXHAUSTED`, HTTP 429; resets in ~4h56m from 18:53 ET).  
+**Summary:** **44 output files saved** in `public/` (37 generated source assets + 7 derived crops/icon sizes).
+- **100% Complete:** All **Must** items (1–4), **all `Should` shared illustrations** (`I01`, `I05`, `I06` ×3, `I07`, `I08`), **all 7 quest stamps** (`S01`–`S05`, `A-S06`, `D-S06`), and `G02` (`skyline-strip.webp`).
+- **Remaining:** 4 Set D state poses (`M10`, `M12`–`M14`), 6 Set A state poses (`M09`–`M14`), and 4 optional `Could` assets (`G03`, `I02`–`I04`).
 
 ---
 
@@ -13,14 +15,14 @@ Tracks generation and post-processing progress against [`ASSETS.md`](./ASSETS.md
 | Category | Done | Remaining | Notes |
 |---|---|---|---|
 | Shared Backgrounds (`G01`–`G03`) | 2 | 1 (optional `G03`) | `skyline-hero.webp` & `skyline-strip.webp` ready |
-| Shared Illustrations (`I01`–`I08`) | 2 | 9 (6 Should, 3 Could) | `neighborhood-east-village.webp` & `bundle-cleaning.png` ready |
-| Shared Stamps (`S01`–`S05`) | 0 | 5 | Blocked by quota |
+| Shared Illustrations (`I01`–`I08`) | 7 (all Should) | 3 (`I02`–`I04` Could) | All `Should` illustrations 100% complete |
+| Shared Stamps (`S01`–`S05`) | 5 | 0 | 100% complete |
 | Set A: Brand (`A-B01`–`B02` + derived) | 5 PNGs | 1 SVG trace (`logo-mark-a.svg`) | PNG logo + icons ready |
 | Set A: Mascot (`A-M01`–`M14`) | 8 (all Must) | 6 (`M09`–`M14` Should) | `M01`–`M08` complete |
-| Set A: Stamp (`A-S06`) | 0 | 1 | Blocked by quota |
+| Set A: Stamp (`A-S06`) | 1 | 0 | 100% complete |
 | Set D: Brand (`D-B01`–`B02` + derived) | 5 PNGs | 1 SVG trace (`logo-mark-d.svg`) | PNG logo + icons ready |
-| Set D: Mascot (`D-M01`–`M14`) | 8 (all Must) | 6 (`M09`–`M14` Should) | `M01`–`M08` complete |
-| Set D: Stamp (`D-S06`) | 0 | 1 | Blocked by quota |
+| Set D: Mascot (`D-M01`–`M14`) | 10 | 4 (`M10`, `M12`–`M14` Should) | `M01`–`M09`, `M11` complete |
+| Set D: Stamp (`D-S06`) | 1 | 0 | 100% complete |
 
 ---
 
@@ -36,19 +38,19 @@ Tracks generation and post-processing progress against [`ASSETS.md`](./ASSETS.md
 - [ ] **I02** `public/illustrations/neighborhood-williamsburg.webp` — `1200×800` *(Could)*
 - [ ] **I03** `public/illustrations/neighborhood-astoria.webp` — `1200×800` *(Could)*
 - [ ] **I04** `public/illustrations/neighborhood-upper-west-side.webp` — `1200×800` *(Could)*
-- [ ] **I05** `public/illustrations/illus-move-in.webp` — `1600×600` *(Should)*
-- [ ] **I06** `public/illustrations/bundle-movers.png` — `512×512` transparent PNG *(Should)*
+- [x] **I05** `public/illustrations/illus-move-in.webp` — `1600×600` WebP (q82) *(Should)*
+- [x] **I06** `public/illustrations/bundle-movers.png` — `512×512` transparent PNG *(Should)*
 - [x] **I06** `public/illustrations/bundle-cleaning.png` — `512×512` transparent PNG *(Should)*
-- [ ] **I06** `public/illustrations/bundle-insurance.png` — `512×512` transparent PNG *(Should)*
-- [ ] **I07** `public/illustrations/illus-pass-card.webp` — `1200×760` *(Should)*
-- [ ] **I08** `public/illustrations/og-art.webp` — `1200×630` *(Should)*
+- [x] **I06** `public/illustrations/bundle-insurance.png` — `512×512` transparent PNG *(Should)*
+- [x] **I07** `public/illustrations/illus-pass-card.webp` — `1200×760` WebP (q82) *(Should)*
+- [x] **I08** `public/illustrations/og-art.webp` — `1200×630` WebP (q82) *(Should)*
 
 ### Quest Stamps (`public/stamps/`)
-- [ ] **S01** `public/stamps/stamp-first-slice.png` — `512×512` transparent PNG *(Should)*
-- [ ] **S02** `public/stamps/stamp-coffee.png` — `512×512` transparent PNG *(Should)*
-- [ ] **S03** `public/stamps/stamp-dining.png` — `512×512` transparent PNG *(Should)*
-- [ ] **S04** `public/stamps/stamp-park.png` — `512×512` transparent PNG *(Should)*
-- [ ] **S05** `public/stamps/stamp-laundromat.png` — `512×512` transparent PNG *(Should)*
+- [x] **S01** `public/stamps/stamp-first-slice.png` — `512×512` transparent PNG *(Should)*
+- [x] **S02** `public/stamps/stamp-coffee.png` — `512×512` transparent PNG *(Should)*
+- [x] **S03** `public/stamps/stamp-dining.png` — `512×512` transparent PNG *(Should)*
+- [x] **S04** `public/stamps/stamp-park.png` — `512×512` transparent PNG *(Should)*
+- [x] **S05** `public/stamps/stamp-laundromat.png` — `512×512` transparent PNG *(Should)*
 
 ---
 
@@ -60,7 +62,7 @@ Tracks generation and post-processing progress against [`ASSETS.md`](./ASSETS.md
 - [x] **A-B02** `public/brand/app-icon-a.png` — `1024×1024` opaque PNG *(Must)*
 - [x] **A-B02 (derived)** `public/brand/icon-512-a.png` (`512×512`), `apple-touch-icon-a.png` (`180×180`), `favicon-32-a.png` (`32×32`)
 
-### Mascot Poses (`public/mascot/`)
+### Mascot Poses & Stamp (`public/mascot/`, `public/stamps/`)
 > Reference image for remaining Set A poses: `public/mascot/cat-wave.png` (or `cat_wave_v2_1797065768566.jpg`)
 
 - [x] **A-M01** `public/mascot/cat-wave.png` — `1024×1024` transparent PNG *(Must)*
@@ -77,7 +79,7 @@ Tracks generation and post-processing progress against [`ASSETS.md`](./ASSETS.md
 - [ ] **A-M12** `public/mascot/cat-sleep.png` — *(Should)*
 - [ ] **A-M13** `public/mascot/cat-thumbsup.png` — *(Should)*
 - [ ] **A-M14** `public/mascot/cat-avatar.png` (`512×512`) — *(Should)*
-- [ ] **A-S06** `public/stamps/stamp-neighbor-a.png` (`512×512`) — *(Should)*
+- [x] **A-S06** `public/stamps/stamp-neighbor-a.png` (`512×512` transparent PNG, 8° tilt) — *(Should)*
 
 ---
 
@@ -89,7 +91,7 @@ Tracks generation and post-processing progress against [`ASSETS.md`](./ASSETS.md
 - [x] **D-B02** `public/brand/app-icon-d.png` — `1024×1024` opaque PNG *(Must)*
 - [x] **D-B02 (derived)** `public/brand/icon-512-d.png` (`512×512`), `apple-touch-icon-d.png` (`180×180`), `favicon-32-d.png` (`32×32`)
 
-### Mascot Poses (`public/mascot/`)
+### Mascot Poses & Stamp (`public/mascot/`, `public/stamps/`)
 > Reference image for remaining Set D poses: `public/mascot/bird-wave.png` (or `bird_wave_refined_1797065759785.jpg`)
 
 - [x] **D-M01** `public/mascot/bird-wave.png` — `1024×1024` transparent PNG *(Must)*
@@ -100,19 +102,18 @@ Tracks generation and post-processing progress against [`ASSETS.md`](./ASSETS.md
 - [x] **D-M06** `public/mascot/bird-box.png` — `1024×1024` transparent PNG *(Must)*
 - [x] **D-M07** `public/mascot/bird-map.png` — `1024×1024` transparent PNG *(Must)*
 - [x] **D-M08** `public/mascot/bird-pass.png` — `1024×1024` transparent PNG *(Must)*
-- [ ] **D-M09** `public/mascot/bird-flying.png` — *(Should)*
+- [x] **D-M09** `public/mascot/bird-flying.png` — `1024×1024` transparent PNG *(Should)*
 - [ ] **D-M10** `public/mascot/bird-celebrate.png` — *(Should)*
-- [ ] **D-M11** `public/mascot/bird-confused.png` — *(Should)*
+- [x] **D-M11** `public/mascot/bird-confused.png` — `1024×1024` transparent PNG *(Should)*
 - [ ] **D-M12** `public/mascot/bird-sleep.png` — *(Should)*
 - [ ] **D-M13** `public/mascot/bird-pecking.png` — *(Should)*
 - [ ] **D-M14** `public/mascot/bird-avatar.png` (`512×512`) — *(Should)*
-- [ ] **D-S06** `public/stamps/stamp-neighbor-d.png` (`512×512`) — *(Should)*
+- [x] **D-S06** `public/stamps/stamp-neighbor-d.png` (`512×512` transparent PNG) — *(Should)*
 
 ---
 
-## Remaining Work Once Quota Resets (~18:50 ET)
+## Remaining Work Once Quota Resets (~23:50 ET)
 
-1. Pick your winner between Set A (`cat-M01..M08`) and Set D (`bird-M01..M08`) via `NEXT_PUBLIC_BRAND_SET` / `lib/brand.ts`.
-2. Generate remaining shared illustrations (`illus-move-in.webp`, `bundle-movers.png`, `bundle-insurance.png`, `illus-pass-card.webp`, `og-art.webp`) and stamps (`S01`–`S05` + winning `S06`).
-3. Generate `M09`–`M14` state poses (prioritizing the winning mascot set first).
-4. Optional (`Could`): `checking-bg.webp`, `neighborhood-williamsburg.webp`, `neighborhood-astoria.webp`, `neighborhood-upper-west-side.webp`.
+1. Generate the last 4 Set D state poses (`bird-celebrate`, `bird-sleep`, `bird-pecking`, `bird-avatar`).
+2. Generate the 6 Set A state poses (`cat-walk`, `cat-celebrate`, `cat-confused`, `cat-sleep`, `cat-thumbsup`, `cat-avatar`) if still comparing both sets.
+3. Optional (`Could`): `checking-bg.webp`, `neighborhood-williamsburg.webp`, `neighborhood-astoria.webp`, `neighborhood-upper-west-side.webp`.
