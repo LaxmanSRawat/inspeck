@@ -72,24 +72,26 @@ export function MoveInFlow({
         </ul>
       </section>
 
-      {/* 2. Why move in through us */}
-      <section className="flex flex-col gap-5">
-        <MaybeImage src="/illustrations/illus-move-in.webp" alt="" width={1600} height={600} className="aspect-[8/3] w-full rounded-3xl border border-line object-cover" />
-        <div className="flex items-end justify-between gap-6">
-          <div className="flex flex-col gap-2">
-            <h2 className="font-heading text-3xl leading-tight md:text-4xl">Why move in with us</h2>
-            <p className="text-muted-foreground">We already know this building from its city record, so your move is planned around it.</p>
+      {/* 2. Why move in through us: the reasons on the left, the moving-day picture on the right (stacked on phones) */}
+      <section className="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
+        <div className="flex flex-col gap-5">
+          <div className="flex items-end justify-between gap-6">
+            <div className="flex flex-col gap-2">
+              <h2 className="font-heading text-3xl leading-tight md:text-4xl">Why move in with us</h2>
+              <p className="text-muted-foreground">We already know this building from its city record, so your move is planned around it.</p>
+            </div>
+            <Pidge pose="box" size={72} className="hidden md:inline-block" />
           </div>
-          <Pidge pose="box" size={72} className="hidden md:inline-block" />
+          <ul className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-1">
+            {reasons.map((r) => (
+              <li key={r.title} className="flex flex-col gap-1 rounded-2xl border border-line p-4">
+                <span className="font-semibold">{r.title}</span>
+                <span className="text-sm text-muted-foreground">{r.body}</span>
+              </li>
+            ))}
+          </ul>
         </div>
-        <ul className="grid grid-cols-1 gap-3 md:grid-cols-2">
-          {reasons.map((r) => (
-            <li key={r.title} className="flex flex-col gap-1 rounded-2xl border border-line p-4">
-              <span className="font-semibold">{r.title}</span>
-              <span className="text-sm text-muted-foreground">{r.body}</span>
-            </li>
-          ))}
-        </ul>
+        <MaybeImage src="/illustrations/illus-move-in.webp" alt="" width={1600} height={600} className="aspect-[16/10] w-full rounded-3xl border border-line object-cover object-[78%_center] lg:aspect-auto lg:h-full" />
       </section>
 
       {/* 3. Sequential steps in one block: got it → bundle → move details + checkout */}
