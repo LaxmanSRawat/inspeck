@@ -1,12 +1,16 @@
 import crypto from "node:crypto";
 import { cookies } from "next/headers";
-import { AUTH, CLIENT_ID, REDIRECT } from "@/lib/bilt/member";
+import { AUTH, CLIENT_ID, DEMO_COOKIE, REDIRECT } from "@/lib/bilt/member";
 
 export async function GET(req: Request) {
-  // Bilt's hackathon client only accepts http://localhost:45454/callback, so sign-in can only finish
-  // on a local run on that port. Elsewhere, explain instead of sending people to a dead end.
+  // Bilt's hackathon client only accepts http://localhost:45454/callback, so real sign-in only finishes
+  // on a local run on that port. Anywhere else, sign in as the read-only demo member (see lib/bilt/member.ts).
   const here = new URL(req.url);
-  if (here.host !== new URL(REDIRECT).host) return Response.redirect(new URL("/?signin=local-only", here), 302);
+  if (here.host !== new URL(REDIRECT).host) {
+    (await cookies()).set(DEMO_COOKIE, "1", { httpOnly: true, sameSite: "lax", path: "/", maxAge: 60 * 60 * 24 * 7 });
+    const back = req.headers.get("referer");
+    return Response.redirect(back && new URL(back).host === here.host ? back : new URL("/", here), 302);
+  }
   const verifier = crypto.randomBytes(32).toString("base64url");
   const state = crypto.randomBytes(12).toString("base64url");
   const challenge = crypto.createHash("sha256").update(verifier).digest("base64url");

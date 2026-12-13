@@ -91,8 +91,27 @@ export async function callTool<T = unknown>(name: string, args: Record<string, u
 
 export type MemberContext = { tier: string; nextTier: string | null; points: number; nextTierPoints: number | null; leases: number };
 
+// ---- Demo member (deployed site) ---------------------------------------------------------------
+// Bilt's hackathon sign-in can only finish on localhost:45454, so the public site can't sign anyone in.
+// Instead, "Sign in with Bilt" there sets a cookie and the site shows a read-only snapshot of the demo
+// member's account (tier, points, Bilt Dining near each cached listing), built by /api/bilt/snapshot on a
+// local run. No Bilt token ever leaves the demo machine.
+export type DemoSnapshot = { context: MemberContext; dining: Record<string, DiningSpot[]>; at: string };
+export const DEMO_COOKIE = "bilt_demo";
+const diningKey = (lat: number, lng: number) => `dining-${lat.toFixed(3)}-${lng.toFixed(3)}`;
+
+async function demoSnapshot(): Promise<DemoSnapshot | null> {
+  try {
+    const { cookies } = await import("next/headers");
+    if ((await cookies()).get(DEMO_COOKIE)?.value !== "1") return null;
+  } catch {
+    return null;
+  }
+  return cacheGet<DemoSnapshot>("bilt-demo", "snapshot");
+}
+
 export async function memberContext(): Promise<MemberContext | null> {
-  if (!(await loadTokens())) return null;
+  if (!(await loadTokens())) return (await demoSnapshot())?.context ?? null;
   return cached("bilt", "member-context", 10 * 60_000, async () => {
     const [u, l] = await Promise.all([
       callTool<{ data?: Record<string, unknown> }>("get_loyalty_user"),
@@ -112,7 +131,8 @@ export async function memberContext(): Promise<MemberContext | null> {
 export type DiningSpot = { id: string; name: string; description: string; street: string; neighborhood: string | null; miles: number | null; link: string };
 
 export async function diningNear(lat: number, lng: number): Promise<DiningSpot[]> {
-  return cached("bilt", `dining-${lat.toFixed(3)}-${lng.toFixed(3)}`, 6 * 3600_000, async () => {
+  if (!(await loadTokens())) return (await demoSnapshot())?.dining[diningKey(lat, lng)] ?? [];
+  return cached("bilt", diningKey(lat, lng), 6 * 3600_000, async () => {
     const r = await callTool<{ data?: { merchants?: Record<string, unknown>[] } }>("omnisearch", {
       query: "neighborhood restaurants and cafes",
       latitude: lat,
@@ -133,4 +153,22 @@ export async function diningNear(lat: number, lng: number): Promise<DiningSpot[]
       };
     });
   }).catch(() => []);
+}
+
+/** Local only: build the read-only demo snapshot from the signed-in member's real data. */
+export async function buildDemoSnapshot(points: { lat: number; lng: number }[], onProgress?: (n: number) => void): Promise<DemoSnapshot> {
+  const context = await memberContext();
+  if (!context) throw new Error("Sign in with Bilt locally first (scripts/bilt-login.mjs).");
+  const dining: Record<string, DiningSpot[]> = {};
+  let n = 0;
+  for (const p of points) {
+    const k = diningKey(p.lat, p.lng);
+    if (dining[k]) continue;
+    dining[k] = await diningNear(p.lat, p.lng);
+    onProgress?.(++n);
+    await new Promise((r) => setTimeout(r, 1100)); // MCP allows 60 calls a minute
+  }
+  const snap = { context, dining, at: new Date().toISOString() };
+  await cacheSet("bilt-demo", "snapshot", snap);
+  return snap;
 }
