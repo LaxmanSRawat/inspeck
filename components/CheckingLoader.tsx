@@ -79,7 +79,7 @@ export function CheckingLoader({ title, kicker, lines, bare = false }: { title: 
         <div className="flex max-w-md flex-col gap-6">
           <div className="flex flex-col gap-2">
             {kicker && <span className="text-[13px] text-muted-foreground">{kicker}</span>}
-            <h1 className="font-heading text-5xl leading-[1.05]">
+            <h1 className="font-heading text-4xl leading-[1.05] md:text-5xl">
               {title.split(" ").slice(0, -2).join(" ")} <em className="text-mint">{title.split(" ").slice(-2).join(" ")}</em>
             </h1>
           </div>

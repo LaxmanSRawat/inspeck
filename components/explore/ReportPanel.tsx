@@ -140,8 +140,8 @@ function Findings({ claims }: { claims: ClaimResult[] }) {
   const [open, setOpen] = useState<string | null>(null);
   if (!claims.length) return null;
   return (
-    <table className="w-full text-left text-sm">
-      <thead className="text-xs text-muted-foreground">
+    <table className="w-full text-left text-sm max-md:block">
+      <thead className="text-xs text-muted-foreground max-md:hidden">
         <tr className="border-b border-line">
           <th className="py-2 pr-3 font-normal">Topic</th>
           <th className="py-2 pr-3 font-normal">Listing says</th>
@@ -149,7 +149,7 @@ function Findings({ claims }: { claims: ClaimResult[] }) {
           <th className="py-2 font-normal">Verdict</th>
         </tr>
       </thead>
-      <tbody>
+      <tbody className="max-md:block">
         {claims.map((c) => (
           <FindingRow key={c.id} c={c} open={open === c.id} onToggle={() => setOpen(open === c.id ? null : c.id)} />
         ))}
@@ -162,24 +162,24 @@ function FindingRow({ c, open, onToggle }: { c: ClaimResult; open: boolean; onTo
   const v = VERDICT[c.verdict];
   return (
     <>
-      <tr onClick={onToggle} className="cursor-pointer border-b border-line align-top hover:bg-card">
-        <td className="py-2.5 pr-3 font-semibold whitespace-nowrap">{c.topic}</td>
-        <td className="max-w-40 py-2.5 pr-3 text-muted-foreground">
+      <tr onClick={onToggle} className="cursor-pointer border-b border-line align-top hover:bg-card max-md:grid max-md:grid-cols-[1fr_auto] max-md:gap-x-3 max-md:gap-y-1 max-md:py-3">
+        <td className="py-2.5 pr-3 font-semibold whitespace-nowrap max-md:p-0">{c.topic}</td>
+        <td className={cn("max-w-40 py-2.5 pr-3 text-muted-foreground max-md:col-span-2 max-md:row-start-2 max-md:max-w-none max-md:p-0", c.verdict === "undisclosed" && "max-md:hidden")}>
           <span className="line-clamp-2">{c.verdict === "undisclosed" ? "—" : `“${c.claim}”`}</span>
         </td>
-        <td className="py-2.5 pr-3">{c.summary}</td>
-        <td className={cn("py-2.5 whitespace-nowrap", v.cls)}>{v.label}</td>
+        <td className="py-2.5 pr-3 max-md:col-span-2 max-md:row-start-3 max-md:p-0">{c.summary}</td>
+        <td className={cn("py-2.5 whitespace-nowrap max-md:col-start-2 max-md:row-start-1 max-md:p-0 max-md:text-right", v.cls)}>{v.label}</td>
       </tr>
       {open && (
-        <tr className="border-b border-line">
-          <td colSpan={4} className="pb-3">
+        <tr className="border-b border-line max-md:block">
+          <td colSpan={4} className="pb-3 max-md:block">
             <p className="py-2 text-[13px] text-muted-foreground">{c.meaning}</p>
             <ul className="flex flex-col text-xs">
               {c.evidence.slice(0, 5).map((e) => (
-                <li key={e.id} className="flex gap-3 py-0.5">
+                <li key={e.id} className="flex flex-wrap gap-x-3 py-1 md:flex-nowrap md:py-0.5">
                   <span className="w-20 shrink-0 tabular-nums text-muted-foreground">{e.date}</span>
                   <span className="w-24 shrink-0 text-muted-foreground">{e.source}</span>
-                  <span className="truncate">
+                  <span className="max-md:w-full max-md:order-last md:truncate">
                     {e.floor != null ? `F${e.floor} · ` : ""}
                     {e.text.toLowerCase()}
                   </span>
@@ -206,7 +206,7 @@ function Ask({ r }: { r: FullReport }) {
   const say = bad ? "Ask these before you sign." : thin ? "Not much on record here. Ask for the last inspection." : "All good on record!";
   return (
     <div className="flex flex-col gap-3">
-      <div className="flex items-end gap-3">
+      <div className="flex flex-wrap items-end gap-3">
         {r.questions.length > 0 ? (
           <button type="button" onClick={() => setShow((s) => !s)} aria-expanded={show} className="rounded-full bg-foreground px-5 py-3 font-semibold text-background hover:brightness-95">
             {show ? "Hide questions" : `Ask the broker (${r.questions.length})`}
@@ -255,7 +255,7 @@ export function ReportPanel({ r, sources, kind, onClose }: { r: FullReport; sour
   const saved = useSaved().some((s) => s.url === l.url);
   const q = `?url=${encodeURIComponent(l.url)}`;
   return (
-    <div className="flex flex-col gap-5 p-6">
+    <div className="flex flex-col gap-5 p-4 md:p-6">
       <div className="flex items-center justify-between">
         <button type="button" onClick={onClose} className="text-sm text-muted-foreground hover:text-foreground">
           ← Back to the map
@@ -265,7 +265,7 @@ export function ReportPanel({ r, sources, kind, onClose }: { r: FullReport; sour
       <Carousel images={l.images} alt={`Photo of ${l.name}`} />
       <div className="flex items-start justify-between gap-4">
         <div className="flex flex-col gap-1">
-          <h2 className="font-heading text-3xl leading-tight">{l.name}</h2>
+          <h2 className="font-heading text-2xl leading-tight md:text-3xl">{l.name}</h2>
           <div className="flex flex-wrap items-center gap-2 text-[15px] text-muted-foreground">
             {l.price ? <b className={cn("font-semibold", rentTone(r.comp?.diff))}>{$(l.price)} / month</b> : "Price on request"}
             {l.price && r.comp ? <RentDelta comp={r.comp} price={l.price} /> : null}
@@ -288,11 +288,11 @@ export function ReportPanel({ r, sources, kind, onClose }: { r: FullReport; sour
         </button>
       </div>
 
-      <div className="flex flex-col gap-3 rounded-3xl border border-line bg-card p-5">
+      <div className="flex flex-col gap-3 rounded-3xl border border-line bg-card p-4 md:p-5">
         <div className="flex items-center gap-4">
           <span className={cn("flex size-14 shrink-0 items-center justify-center rounded-2xl border-2 font-heading text-2xl tabular-nums", scoreColor(r.score.score))}>{r.score.score}</span>
           <div className="flex flex-col">
-            <span className="font-heading text-2xl leading-none">{r.headline.title}</span>
+            <span className="font-heading text-xl leading-tight md:text-2xl md:leading-none">{r.headline.title}</span>
             <span className="text-sm text-muted-foreground">
               {r.score.grade} building · {r.headline.sub}
             </span>

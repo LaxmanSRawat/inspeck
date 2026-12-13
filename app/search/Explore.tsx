@@ -95,39 +95,39 @@ export function Explore({ area, areas, listings, initialUrl }: { area: Area; are
   return (
     <div className="flex min-h-0 flex-1 flex-col">
       {!openUrl && (
-        <div className="flex flex-wrap items-center gap-3 px-6 pt-4 pb-3 md:px-10">
-          <div role="search" className="flex flex-1 flex-wrap items-center gap-x-6 gap-y-2 rounded-3xl border border-input bg-card py-2 pr-2 pl-6 md:rounded-full">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-2 px-4 pt-3 pb-3 md:px-10 md:pt-4">
+          <div role="search" className="grid w-full grid-cols-3 items-center gap-x-3 gap-y-2 rounded-3xl border border-input bg-card px-4 py-2 md:flex md:w-auto md:flex-1 md:flex-wrap md:gap-x-6 md:rounded-full md:py-2 md:pr-2 md:pl-6">
             <FieldSelect label="Where" value={area.slug} options={areas.map((a) => ({ value: a.slug, label: a.label }))} onChange={(v) => router.push(`/search?area=${v}`)} />
-            <span className="hidden h-8 w-px bg-line sm:block" />
+            <span className="hidden h-8 w-px bg-line md:block" />
             <FieldSelect label="Size" value={beds} options={BEDS} onChange={setBeds} />
-            <span className="hidden h-8 w-px bg-line sm:block" />
+            <span className="hidden h-8 w-px bg-line md:block" />
             <FieldSelect label="Budget" value={budget} options={BUDGETS} onChange={setBudget} />
             <button
               type="button"
               onClick={() => setGoodOnly((v) => !v)}
               aria-pressed={goodOnly}
-              className={cn("ml-auto rounded-full border px-4 py-2.5 text-sm transition-colors", goodOnly ? "border-mint bg-mint text-background" : "border-input hover:border-mint")}
+              className={cn("col-span-3 rounded-full border px-4 py-2.5 text-sm transition-colors md:ml-auto", goodOnly ? "border-mint bg-mint text-background" : "border-input hover:border-mint")}
             >
               Fair or better buildings
             </button>
           </div>
-          <a href="/check" className="border-b border-input pb-0.5 text-sm text-muted-foreground hover:text-foreground">
+          <a href="/check" className="ml-auto border-b border-input pb-0.5 text-sm text-muted-foreground hover:text-foreground md:ml-0">
             Have a link? Paste it
           </a>
         </div>
       )}
 
-      <div className={cn("flex min-h-0 flex-1", !openUrl && "px-6 pb-6 md:px-10")}>
+      <div className={cn("flex min-h-0 flex-1 flex-col md:flex-row", !openUrl && "px-4 pb-4 md:px-10 md:pb-6")}>
         <section
           aria-label="Map"
-          className={cn("relative min-h-[420px] overflow-hidden border-line transition-[width] duration-700 ease-out", openUrl ? "w-1/2 border-r" : "w-full rounded-3xl border")}
+          className={cn("relative overflow-hidden border-line transition-[width] duration-700 ease-out", openUrl ? "h-[42vh] w-full shrink-0 border-b md:h-auto md:w-1/2 md:border-r md:border-b-0" : "min-h-[420px] w-full flex-1 rounded-3xl border")}
         >
           <ExploreMap center={area.center} listings={shown} active={hover ?? picked} focus={focus} onPick={onPick} onHoverPin={setHover} />
           {!openUrl && (
-            <div className="pointer-events-none absolute top-4 left-4 flex items-center gap-3 rounded-2xl bg-background/85 p-2.5 pr-4 backdrop-blur">
-              <MaybeImage src={`/illustrations/neighborhood-${area.slug}.webp`} width={96} height={64} className="h-16 w-24 rounded-xl object-cover" />
+            <div className="pointer-events-none absolute top-3 right-3 left-3 flex items-center gap-3 rounded-2xl bg-background/85 p-2.5 pr-4 backdrop-blur md:top-4 md:right-auto md:left-4">
+              <MaybeImage src={`/illustrations/neighborhood-${area.slug}.webp`} width={96} height={64} className="hidden h-16 w-24 rounded-xl object-cover sm:block" />
               <div>
-              <h1 className="font-heading text-2xl leading-tight">
+              <h1 className="font-heading text-lg leading-tight md:text-2xl">
                 {shown.length} listings in {area.label}, <em className="text-mint">fact-checked</em>
               </h1>
               <p className="text-xs text-muted-foreground">{shown.filter((l) => (l.flags ?? 0) > 0).length} with problems the listing leaves out · tap a price</p>
@@ -148,7 +148,7 @@ export function Explore({ area, areas, listings, initialUrl }: { area: Area; are
           )}
         </section>
         {openUrl && (
-          <aside aria-label="Listing report" className="min-h-0 w-1/2 overflow-y-auto">
+          <aside aria-label="Listing report" className="w-full md:min-h-0 md:w-1/2 md:overflow-y-auto">
             {report ? (
               <ReportPanel r={report} sources={openListing?.sources} kind={openListing?.kind} onClose={close} />
             ) : error ? (

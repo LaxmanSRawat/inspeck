@@ -212,10 +212,12 @@ export function ExploreMap({
       m.getCanvas().style.cursor = n ? "pointer" : "";
     };
     m.on("mousemove", move);
+    m.on("click", move); // phones have no hover: a tap picks the floor
     return () => {
       clearTimeout(settle);
       if (blink) clearInterval(blink);
       m.off("mousemove", move);
+      m.off("click", move);
     };
     } catch (e) {
       console.warn("3D view skipped:", (e as Error).message);
@@ -260,7 +262,7 @@ export function ExploreMap({
         <div className="pointer-events-none absolute bottom-4 left-4 flex items-center gap-2 rounded-full bg-background/80 px-3 py-1.5 text-xs text-muted-foreground">
           Fewer
           <span className="h-1.5 w-20 rounded-full" style={{ background: `linear-gradient(90deg, ${heatCss(0)}, ${heatCss(0.5)}, ${heatCss(1)})` }} />
-          More complaints · hover a floor
+          More complaints · tap a floor
         </div>
       )}
     </div>

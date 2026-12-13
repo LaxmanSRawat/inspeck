@@ -15,12 +15,12 @@ export function FieldSelect<T extends string | number>({
   onChange: (v: T) => void;
 }) {
   return (
-    <div className="flex min-w-32 flex-col">
+    <div className="flex min-w-0 flex-col md:min-w-32">
       <span className="text-[11px] text-muted-foreground">{label}</span>
       <Select items={options} value={value} onValueChange={(v) => v != null && onChange(v as T)}>
         <SelectTrigger
           aria-label={label}
-          className="h-auto w-full border-0 bg-transparent p-0 text-[15px] shadow-none hover:bg-transparent focus-visible:ring-0 dark:bg-transparent dark:hover:bg-transparent"
+          className="h-auto w-full min-w-0 border-0 bg-transparent p-0 text-[15px] [&_span]:truncate shadow-none hover:bg-transparent focus-visible:ring-0 dark:bg-transparent dark:hover:bg-transparent"
         >
           <SelectValue />
         </SelectTrigger>
