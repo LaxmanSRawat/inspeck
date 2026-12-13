@@ -67,7 +67,7 @@ export function PassView({ initial, welcome }: { initial: Pass; welcome: boolean
             Payment sent. Waiting for Whop to confirm…
           </p>
         ) : (
-          <button type="button" onClick={join} disabled={busy} className="rounded-full bg-mint py-3.5 font-semibold text-background hover:brightness-110 disabled:opacity-60">
+          <button type="button" data-track="blockpass_checkout" onClick={join} disabled={busy} className="rounded-full bg-mint py-3.5 font-semibold text-background hover:brightness-110 disabled:opacity-60">
             {busy ? "Opening Whop…" : "Join with Whop"}
           </button>
         )}

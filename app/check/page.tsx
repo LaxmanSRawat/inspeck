@@ -28,7 +28,7 @@ export default function CheckPage() {
             pattern="https://streeteasy\.com/.*"
             className="min-w-0 flex-1 bg-transparent text-base outline-none placeholder:text-muted-foreground/60"
           />
-          <button type="submit" className="rounded-full bg-mint px-6 py-3 font-semibold text-background hover:brightness-110">
+          <button type="submit" data-track="paste_listing" className="rounded-full bg-mint px-6 py-3 font-semibold text-background hover:brightness-110">
             Check it
           </button>
         </form>
