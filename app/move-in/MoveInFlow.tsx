@@ -72,8 +72,9 @@ export function MoveInFlow({
         </ul>
       </section>
 
-      {/* 2. Why move in through us: the reasons on the left, the moving-day picture on the right (stacked on phones) */}
-      <section className="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
+      {/* 2. Why move in through us: the reasons on the left, the moving-day picture on the right. On phones the
+          picture becomes the section's background, zoomed toward the van and the house, under a paper wash. */}
+      <section className="relative isolate grid grid-cols-1 items-stretch gap-6 overflow-hidden rounded-3xl border border-line p-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:overflow-visible lg:rounded-none lg:border-0 lg:p-0">
         <div className="flex flex-col gap-5">
           <div className="flex items-end justify-between gap-6">
             <div className="flex flex-col gap-2">
@@ -84,14 +85,17 @@ export function MoveInFlow({
           </div>
           <ul className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-1">
             {reasons.map((r) => (
-              <li key={r.title} className="flex flex-col gap-1 rounded-2xl border border-line p-4">
+              <li key={r.title} className="flex flex-col gap-1 rounded-2xl border border-line bg-background/85 p-4 backdrop-blur-[2px] lg:bg-transparent lg:backdrop-blur-none">
                 <span className="font-semibold">{r.title}</span>
                 <span className="text-sm text-muted-foreground">{r.body}</span>
               </li>
             ))}
           </ul>
         </div>
-        <MaybeImage src="/illustrations/illus-move-in.webp" alt="" width={1600} height={600} className="aspect-[16/10] w-full rounded-3xl border border-line object-cover object-[78%_center] lg:aspect-auto lg:h-full" />
+        <div aria-hidden className="absolute inset-0 -z-10 overflow-hidden lg:relative lg:inset-auto lg:z-auto lg:rounded-3xl lg:border lg:border-line">
+          <MaybeImage src="/illustrations/illus-move-in.webp" alt="" width={1600} height={600} className="size-full origin-bottom-right scale-[1.35] object-cover object-[right_bottom] lg:scale-100 lg:object-[78%_center]" />
+          <div className="absolute inset-0 bg-gradient-to-b from-background/90 via-background/55 to-background/25 lg:hidden" />
+        </div>
       </section>
 
       {/* 3. Sequential steps in one block: got it → bundle → move details + checkout */}
