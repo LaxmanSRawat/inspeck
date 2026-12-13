@@ -146,6 +146,8 @@ export function CheckoutPanel({ picked, listingUrl, listingName, details }: { pi
       <button
         type="button"
         disabled={!chosen.length || busy || !!session}
+        data-track="bilt_checkout"
+        data-track-total={String(total)}
         onClick={checkout}
         className="flex items-center justify-center gap-2 rounded-full bg-foreground py-3.5 font-semibold text-background transition hover:brightness-95 disabled:opacity-50"
       >
