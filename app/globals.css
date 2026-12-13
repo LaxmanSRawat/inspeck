@@ -442,3 +442,8 @@ html { caret-color: var(--brand-mint); scrollbar-color: var(--brand-line-2) tran
 .mascot-only { display: none; }
 html:not([data-mascot="cat"]) .mascot-only[data-set="bird"],
 html[data-mascot="cat"] .mascot-only[data-set="cat"] { display: inline; }
+
+/* Block Pass link in the header gives a small nudge on Find and check */
+@keyframes pass-nudge { 0%, 86%, 100% { transform: rotate(0); } 88% { transform: rotate(-6deg); } 91% { transform: rotate(5deg); } 94% { transform: rotate(-3deg); } 97% { transform: rotate(2deg); } }
+.pass-nudge { display: inline-block; animation: pass-nudge 5s ease-in-out infinite; transform-origin: 50% 100%; }
+@media (prefers-reduced-motion: reduce) { .pass-nudge { animation: none; } }

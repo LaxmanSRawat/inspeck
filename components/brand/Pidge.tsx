@@ -57,9 +57,10 @@ export function Pidge({ pose = "wave", size = 96, className }: { pose?: PidgePos
     <span className={cn("pidge relative inline-block shrink-0", className)} style={{ width: size, height: h }}>
       {png ? (
         <Image src={src} alt="" width={size * 2} height={h * 2} sizes={`${size}px`} className="absolute inset-0 size-full object-contain" />
-      ) : (
+      ) : ownOk === false && nearOk === false ? (
+        // only when neither pose has art: never flash the old line drawing on loading screens while we check
         <PidgeSvg pose={FALLBACK[pose]} size={size} className="absolute inset-0" />
-      )}
+      ) : null}
     </span>
   );
 }

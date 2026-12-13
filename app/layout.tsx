@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Script from "next/script";
 import { Hanken_Grotesk, IBM_Plex_Mono, Instrument_Sans, Instrument_Serif, Newsreader, Patrick_Hand, Schibsted_Grotesk } from "next/font/google";
+import { PassNudge } from "@/components/PassNudge";
 import { ThemeSwitcher } from "@/components/ThemeSwitcher";
 import { APP_NAME } from "@/lib/brand";
 import { DEFAULT_THEME, THEME_SWITCHER, themeBootScript } from "@/lib/theme";
@@ -38,6 +39,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </Script>
         {children}
         <InkFilters />
+        <PassNudge mode="toast" />
         {THEME_SWITCHER && <ThemeSwitcher />}
       </body>
     </html>

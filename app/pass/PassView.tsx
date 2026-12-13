@@ -68,7 +68,6 @@ export function PassView({ initial, welcome }: { initial: Pass; welcome: boolean
           </button>
         )}
         {error && <p className="text-sm text-flag">{error}</p>}
-        <p className="text-xs text-muted-foreground">Premium opens the moment Whop&apos;s webhook lands.</p>
       </section>
 
       <section className="flex flex-col gap-4">

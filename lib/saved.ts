@@ -40,4 +40,6 @@ export function toggleSaved(s: Saved) {
   const next = all.some((x) => x.url === s.url) ? all.filter((x) => x.url !== s.url) : [s, ...all];
   localStorage.setItem(KEY, JSON.stringify(next));
   listeners.forEach((l) => l());
+  // tells the Block Pass nudge (components/PassNudge.tsx) that a building was just saved
+  if (next.length > all.length) window.dispatchEvent(new CustomEvent("listing-saved", { detail: s }));
 }

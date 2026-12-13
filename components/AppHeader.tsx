@@ -51,7 +51,7 @@ export function AppHeader({ step = "none", hrefs = {}, right }: { step?: Step; h
         })}
       </nav>
       <div className="flex items-center justify-end gap-4 md:w-56">
-        <Link href="/pass" className="hidden text-[13px] whitespace-nowrap text-muted-foreground hover:text-foreground sm:inline">
+        <Link href="/pass" className={cn("hidden text-[13px] whitespace-nowrap text-muted-foreground hover:text-foreground sm:inline", step === "search" && "pass-nudge font-medium text-mint")}>
           Block Pass
         </Link>
         {right ?? <SignInLink />}

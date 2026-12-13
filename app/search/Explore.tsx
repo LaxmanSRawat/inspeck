@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useState, useTransition } from "react";
 import { Pidge } from "@/components/brand/Pidge";
+import { PassNudge } from "@/components/PassNudge";
 import { CheckingLoader } from "@/components/CheckingLoader";
 import { ExploreMap, type Focus } from "@/components/explore/ExploreMap";
 import { PinCard } from "@/components/explore/PinCard";
@@ -158,6 +159,7 @@ export function Explore({ area, areas, listings, initialUrl }: { area: Area; are
               <p className="max-w-sm text-sm text-muted-foreground">Checking every listing there against city records. A neighborhood we haven&apos;t visited today can take up to half a minute.</p>
             </div>
           )}
+          {!openUrl && !pickedListing && !switching && <PassNudge mode="card" />}
           {!openUrl && pickedListing && (
             <PinCard
               l={pickedListing}
